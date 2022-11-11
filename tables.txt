@@ -1,0 +1,46 @@
+<<Setup>>
+#StoreType -> id, name (Store, Sales Centre) predefined
+#Store -> id, name, store_type_id
+#ItemCategory -> id, name
+#Itme -> Item id, name, category_id, unit, purchase_price, sales_price, reorder, opening_qty, current_qty
+#Balance -> store_id, item_id, opening_qty, current_qty
+#Suppiler -> id, name, phone, email, address, credit_amt, credit_day, opening_credit_amt, current_credit_amt
+#Customer -> id, name, phone, email, address, credit_amt, credit_day, opening_credit_amt, current_credit_amt
+#Cash_Bank_Type -> id, name (Cash, Bank) predefined
+#Cash_Bank -> id, cash_bank_type_id, name, opening_amt, current_amt
+#Expense_Type -> id, name
+#Stockout_Type -> id, name
+#PaymentType -> id, name (Credit, Cash Down) predefined
+#User -> id, name, store_id, role_id
+#Role ->
+#Permission ->
+
+<<Entry>>
+#Sales -> id, store_id, date, invoice_no, customer_id, sub_total, discount, discount_amount, tax, tax_amount, total, due_date, is_paid, payment_date, payment_type_id, cash_bank_id
+#SalesDetail -> id, sales_id, item_id, price, qty
+
+
+#Purchase -> id, store_id, date, invoice_no, supplier_id, sub_total, discount, amount, due_date, is_paid, payment_date, payment_type_id, cash_bank_id
+#PurchaseDetail -> id, purchase_id, item_id, price, qty
+#StockOut -> id, store_id, date, item_id, price, qty, stockout_type_id, remark
+#StockTransfer -> id, from_store_id, to_store_id, item_id, qty
+#CashTransfer -> id, from_cash_bank_id, to_cash_bank_id, amount, remark
+#PurchaseOpeningCreditSettle -> id, date, supplier_id, cash_bank_id, amount, remark
+#SalesOpeningCreditSettle -> id, date, customer_id, cash_bank_id, amount, remark
+#PurchaseCreditSettle -> id, date, purchase_id, supplier_id, cash_bank_id, amount
+#SalesCreditSettle -> id, date, sales_id, customer_id, cash_bank_id, amount
+#BadDebts -> id, date, store_id, sales_id, customer_id, amount, remark
+#Expense -> id, date, store_id, expense_type_id, description, price, qty
+
+<<Report>>
+Sales Info
+Purchase Info
+Stock Balance
+Receivable List
+Payable List
+Reorder List
+Expense List
+Cash Transfer List
+Cash and Bank Balance
+Net Profit
+Dashboard
