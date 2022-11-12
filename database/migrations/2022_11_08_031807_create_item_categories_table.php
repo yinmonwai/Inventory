@@ -14,7 +14,7 @@ return new class () extends Migration {
     {
         Schema::create('item_categories', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('parent_id')->nullable();
+            $table->foreignId('main_item_category_id')->constrained()->restrictOnDelete();
             $table->string('item_category_name');
             $table->unsignedInteger('created_user_id');
             $table->unsignedInteger('updated_user_id')->nullable();

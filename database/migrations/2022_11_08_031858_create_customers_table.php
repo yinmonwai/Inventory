@@ -18,10 +18,10 @@ return new class () extends Migration {
             $table->string('phone')->nullable();
             $table->string('email')->nullable();
             $table->string('address')->nullable();
-            $table->bigInteger('credit_amt')->nullable();
+            $table->bigInteger('credit_amt')->default(0);
             $table->unsignedInteger('credit_day')->nullable();
-            $table->bigInteger('opening_credit_amt')->nullable();
-            $table->bigInteger('current_credit_amt')->nullable();
+            $table->bigInteger('opening_credit_amt')->default(0);
+            $table->bigInteger('current_credit_amt')->default(0);
             $table->unsignedInteger('created_user_id');
             $table->unsignedInteger('updated_user_id')->nullable();
             $table->timestamps();

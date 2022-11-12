@@ -23,8 +23,8 @@ class CustomerFactory extends Factory
             'address' => fake()->address,
             'credit_amt' => fake()->randomElement([ 0, 50000, 300000, 500000 , 50000000]),
             'credit_day' => fake()->randomElement([30, 15, 90]),
-            'opening_credit_amt' => fake()->randomElement([ 0, 50000, 300000 ]),
-            'current_credit_amt' => fake()->randomElement([0, 20000, 250000, 500000, 300000, 10000000]),
+            // 'opening_credit_amt' => fake()->randomElement([ 0, 50000, 300000 ]),
+            // 'current_credit_amt' => fake()->randomElement([0, 20000, 250000, 500000, 300000, 10000000]),
             'created_user_id' => 1
         ];
     }

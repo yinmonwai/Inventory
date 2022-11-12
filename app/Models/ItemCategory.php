@@ -9,14 +9,12 @@ class ItemCategory extends Model
 {
     use HasFactory;
 
+    public function mainItemCategory()
+    {
+        return $this->belongsTo(MainItemCategory::class);
+    }
     public function items()
     {
-        // return $this->hasMany(Item::class);
-        return $this->belongsToMany(Item::class);
-    }
-
-    public function itemSubCategory()
-    {
-        return $this->hasMany(ItemCategory::class, 'parent_id');
+        return $this->hasMany(Item::class);
     }
 }

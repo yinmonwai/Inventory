@@ -12,10 +12,11 @@ return new class () extends Migration {
      */
     public function up()
     {
-        Schema::create('item_item_categories', function (Blueprint $table) {
+        Schema::create('main_item_categories', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('item_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('item_category_id')->constrained()->cascadeOnDelete();
+            $table->string('main_item_category_name');
+            $table->unsignedInteger('created_user_id');
+            $table->unsignedInteger('updated_user_id')->nullable();
             $table->timestamps();
         });
     }
@@ -27,6 +28,6 @@ return new class () extends Migration {
      */
     public function down()
     {
-        Schema::dropIfExists('item_item_categories');
+        Schema::dropIfExists('main_item_categories');
     }
 };

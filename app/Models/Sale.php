@@ -17,6 +17,16 @@ class Sale extends Model
         return $this->hasMany(SaleDetail::class);
     }
 
+    public function customer()
+    {
+        return $this->belongsTo(Customer::class);
+    }
+
+    public function paymentType()
+    {
+        return $this->belongsTo(PaymentType::class);
+    }
+
     // public function invoiceNo(): Attribute
     // {
     //     return Attribute::make(

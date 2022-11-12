@@ -218,42 +218,4 @@
         </div>
     </div>
 
-    <div wire:key="1-qty-edit">
-        <div x-data="{
-            showQtyEditModal: @entangle('showQtyEditModal'),
-        }">
-            <div x-show="showQtyEditModal" x-cloak x-trap="showQtyEditModal" class="absolute grid inset-0 place-items-center z-10">
-                <form wire:submit.prevent="updateQty" @click.outside="showQtyEditModal = false"
-                      class="bg-white border flex flex-col max-w-sm rounded-lg w-full overflow-hidden">
-                    <div class="bg-primary font-semibold px-4 py-3.5 text-white">
-                        @isset($editingItem['item_name'])
-                            Item: {{ $editingItem['item_name'] }}
-                        @endisset
-                    </div>
-                    <div class="flex flex-1 gap-x-3 px-4 py-5 text-sm">
-                        @isset($editingItem['recipe_unit'])
-                            <x-display-info-comp class="w-full" label="Unit"
-                                                 displayValue="{{ ucwords($editingItem['recipe_unit']) }}" />
-                        @endisset
-
-                        <x-form-input-comp class="w-full" wire:model.defer="editingQty" label="Qty" for="editingQty"
-                                           type="text" />
-                    </div>
-
-                    <div class="py-3 bg-gray-200 px-6">
-                        <div class="flex justify-end space-x-3 bg-gray-200">
-                            <button wire:click="$set('showQtyEditModal', false)" type="button"
-                                    class="inline-flex items-center rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none">
-                                Cancel
-                            </button>
-                            <button type="submit"
-                                    class="inline-flex items-center rounded border border-transparent bg-primary px-2.5 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none">
-                                Change
-                            </button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
 </x-page-layout>
