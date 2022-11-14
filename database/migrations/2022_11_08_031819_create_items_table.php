@@ -13,8 +13,9 @@ return new class () extends Migration {
     public function up()
     {
         Schema::create('items', function (Blueprint $table) {
+            #item -> id, item_code, item_name, item_sub_id, unit, purchase_price, sales_price, reorder, opening_qty, current_qty
             $table->id();
-            $table->foreignId('item_category_id')->constrained()->restrictOnDelete();
+            $table->foreignId('item_sub_id')->constrained()->restrictOnDelete();
             $table->string('item_code')->unique();
             $table->string('item_name');
             $table->string('unit');

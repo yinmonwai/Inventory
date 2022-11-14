@@ -18,10 +18,15 @@ class LiveSaleCreate extends Component
     use WithInvoicing;
     use WithPrinting;
 
-    // Sale table
-    public $sale_id;
+    public $customers;
+    public $paymentTypes;
+    public $itemSearch = '';
+    public $items;
+    public $saleDetails = [];
 
-    // Sales Details Table Fill
+
+    // Sales Table Fill
+    public $sale_id;
     public $store_id;
     public $sale_date;
     public $invoice_no;
@@ -30,7 +35,6 @@ class LiveSaleCreate extends Component
     public $is_paid;
     public $payment_date;
     public $payment_type_id;
-    public $cash_bank_id;
     public $sub_total = 0;
     public $discount = 0;
     public $discount_amount = 0;
@@ -38,6 +42,7 @@ class LiveSaleCreate extends Component
     public $tax_amount = 0;
     public $total = 0;
     public $created_user_id;
+    public $updated_user_id;
 
     // Customer fills
     public $customer_name;
@@ -45,48 +50,18 @@ class LiveSaleCreate extends Component
     public $credit_amt = 0;
     public $current_credit_amt = 0;
 
-
-    public $item;
-    public $itemSearch = '';
-    public $searchedItemQty = 1;
-
-    public $customers;
-    public $paymentTypes;
-    public $cashBanks;
-
-    // Sale Detail
-    public $saleDetails = [];
-
-    public $creditAmountWarning;
-
-    public $showQtyEditModal = false;
     public $editingIndex;
-    public $editingItem;
-    public $editingQty;
-
-
-    public $discountDisabled = false;
+    public $editingKey;
 
     public $showSaleCreateForm = false;
+
+    public $creditAmountWarning;
 
     protected $listeners = ['createSale'];
 
     protected $rules = [
-        'store_id' => 'required|numeric',
-        'invoice_no' => 'required|max:50',
-        'customer_id' => 'nullable|numeric',
-        'sale_date' => 'required|date',
-        'due_date' => 'nullable|date',
-        'payment_type_id' => 'required|numeric',
-        'cash_bank_id' => 'required|numeric',
-        'sub_total' => 'required|numeric|between:0,999999999.99',
-        'discount' => 'required|numeric|between:0,999999999.99',
-        'discount_amount' => 'required|numeric|between:0,999999999.99',
-        'tax' => 'required|numeric|between:0,999999999.99',
-        'tax_amount' => 'required|numeric|between:0,999999999.99',
-        'total' => 'required|numeric|between:0,999999999.99',
-        'is_paid' => 'required|boolean',
-        'created_user_id' => 'required|numeric',
+        'saleDetails.*.itemCode' => 'string',
+        'saleDetails.*.qty' => 'string',
     ];
 
     public function print()
@@ -94,7 +69,7 @@ class LiveSaleCreate extends Component
         $data = [];
         $data['invoice_no'] = $this->invoice_no;
         $data['customer_name'] = $this->customer_name;
-        $data['date'] = now()->format('d-m-Y g:i A');
+        $data['date'] = $this->sale_date;
         $data['sub_total'] = $this->sub_total;
         $data['discount_amount'] = $this->discount_amount;
         $data['tax_amount'] = $this->tax_amount;
@@ -107,13 +82,14 @@ class LiveSaleCreate extends Component
     public function save()
     {
         if (empty($this->saleDetails)) {
-            $this->creditAmountWarning = 'Error in Transaction. Items are empty.';
-            return $this->dispatchBrowserEvent('focus-search');
+            return $this->creditAmountWarning = 'Error in Transaction. Items are empty.';
         }
+
+        $this->removeEmptySaleDetails();
 
         $this->checkPaymentType();
 
-        $validated = $this->validate();
+        $validated = $this->customValidate();
 
         DB::transaction(function () use ($validated) {
             $sale = Sale::create($validated);
@@ -131,6 +107,8 @@ class LiveSaleCreate extends Component
             if ($this->payment_type_id == 2) {
                 Customer::find($validated['customer_id'])->increment('current_credit_amt', $validated['total']);
             }
+            // $this->sale_id = $sale->id;
+            $this->fill($sale);
             $this->sale_id = $sale->id;
         });
 
@@ -138,25 +116,28 @@ class LiveSaleCreate extends Component
         $this->emit('saleCreated');
     }
 
-    protected function checkPaymentType()
-    {
-        if ($this->payment_type_id == 1) {
-            $this->is_paid = true;
-        } else {
-            $this->is_paid = false;
-        }
-    }
 
-    public function updatedPaymentTypeId()
-    {
-        $this->checkAndNotifyOnCustomerCredit();
-    }
 
     public function updatedSaleDate()
     {
         if ($this->credit_day) {
             $this->due_date = Carbon::parse($this->sale_date)->addDays($this->credit_day);
         }
+    }
+
+    public function updatedTax()
+    {
+        $this->updateAmountAndTotal();
+    }
+
+    public function updatedDiscountAmount()
+    {
+        $this->updateAmountAndTotal();
+    }
+
+    public function updatedPaymentTypeId()
+    {
+        $this->checkAndNotifyOnCustomerCredit();
     }
 
     public function updatedCustomerId()
@@ -169,6 +150,147 @@ class LiveSaleCreate extends Component
         } else {
             $this->reset(['credit_day', 'credit_amt', 'current_credit_amt', 'due_date', 'customer_id', 'creditAmountWarning']);
         }
+    }
+
+    public function updatedSaleDetails($val, $key)
+    {
+        $exploded = explode('.', $key);
+        $this->editingIndex = $exploded[0];
+        $this->editingKey = $exploded[1];
+
+        if ($this->editingKey === 'item_code') {
+            $this->itemSearch = $val;
+        }
+
+        if ($this->editingKey === 'qty') {
+            if (empty($val) || !is_numeric($val)) {
+                $this->saleDetails[$this->editingIndex]['qty'] = 1;
+            };
+        }
+
+        $this->updateAmountAndTotal();
+    }
+
+    public function removeFromSale($index)
+    {
+        unset($this->saleDetails[$index]);
+        $this->saleDetails = array_values($this->saleDetails);
+    }
+
+
+    public function addFirstItem()
+    {
+        if ($this->items && $this->items->count() > 0) {
+            $item = $this->items->first();
+            return $this->setItem($item);
+        } else {
+            return false;
+        }
+    }
+
+    public function addItem(Item $item)
+    {
+        return $this->setItem($item);
+    }
+
+    public function addNewRowToBottom()
+    {
+        $this->pushEmptyRow();
+    }
+
+    public function addNewRow($index)
+    {
+        if (empty($this->saleDetails[$index]['item_code'])) {
+            return false;
+        }
+
+        if (($index + 1) < count($this->saleDetails)) {
+            return false;
+        }
+        $this->pushEmptyRow();
+
+        return true;
+    }
+
+    public function mount()
+    {
+        $this->resetValidation();
+        $this->reset();
+        $this->pushEmptyRow();
+
+        $this->store_id = session('store_id');
+        $this->invoice_no = $this->getInvoiceNo();
+        $this->sale_date = today()->toDateString();
+        $this->payment_type_id = 1;
+
+        $this->created_user_id = auth()->id();
+
+        $this->customers = Customer::select('id', 'customer_name')->orderBy('customer_name')->get();
+        $this->paymentTypes = PaymentType::all('id', 'payment_type_name');
+    }
+
+    public function render()
+    {
+        if (strlen($this->itemSearch) > 1) {
+            $filteringIds = [];
+            if (count($this->saleDetails) > 0) {
+                $new = array_column($this->saleDetails, 'item_id');
+                $filteringIds = array_filter($new, fn ($item) => !empty($item));
+            }
+            $this->items = Item::where(function ($query) {
+                $query->where('item_code', 'like', '%' .$this->itemSearch. '%')
+                ->orWhere('item_name', 'like', '%' . $this->itemSearch . '%');
+            })
+                ->whereNotIn('id', $filteringIds)
+                ->get();
+        } else {
+            $this->items = null;
+        }
+
+        return view('livewire.live-sale-create');
+    }
+
+    protected function setItem($item)
+    {
+        $this->saleDetails[$this->editingIndex]['item_id'] = $item->id;
+        $this->saleDetails[$this->editingIndex]['item_code'] = $item->item_code;
+        $this->saleDetails[$this->editingIndex]['item_name'] = $item->item_name;
+        $this->saleDetails[$this->editingIndex]['unit'] = $item->unit;
+        $this->saleDetails[$this->editingIndex]['price'] = $item->sales_price;
+        $this->saleDetails[$this->editingIndex]['qty'] = 1;
+        $this->reset('itemSearch');
+        $this->updateAmountAndTotal();
+        return true;
+    }
+
+    protected function pushEmptyRow()
+    {
+        array_push($this->saleDetails, [
+            'sale_detail_id' => '',
+            'item_id' => '',
+            'item_code' => '',
+            'item_name' => '',
+            'unit' => '',
+            'price' => 0,
+            'qty' => 0,
+        ]);
+    }
+
+    protected function updateAmountAndTotal()
+    {
+        $this->tax = empty($this->tax) ? 0 : $this->tax;
+        $this->discount_amount = empty($this->discount_amount) ? 0 : $this->discount_amount;
+
+        $this->sub_total = 0;
+        $this->total = 0;
+        foreach ($this->saleDetails	as  $pd) {
+            $this->sub_total+= ($pd['price'] * $pd['qty']);
+        }
+
+        $this->tax_amount = round(($this->sub_total * $this->tax) / 100);
+
+        $this->total = ($this->sub_total + $this->tax_amount) - $this->discount_amount;
+        $this->checkAndNotifyOnCustomerCredit();
     }
 
     protected function checkAndNotifyOnCustomerCredit()
@@ -189,148 +311,43 @@ class LiveSaleCreate extends Component
         }
     }
 
-    public function updateQty()
+    protected function checkPaymentType()
     {
-        $this->validate([
-            'editingQty' => 'required|numeric|between:0,1000',
-        ]);
-        $this->saleDetails[$this->editingIndex]['qty'] = $this->editingQty;
-        $this->saleDetails[$this->editingIndex]['amount'] = $this->saleDetails[$this->editingIndex]['qty'] * $this->saleDetails[$this->editingIndex]['price'];
-        $this->showQtyEditModal = false;
-        $this->reset(['editingIndex', 'editingItem', 'editingQty']);
-        $this->updateAmountAndTotal();
-    }
-
-    public function editSaleItem($index)
-    {
-        $this->itemSearch = $this->saleDetails[$index]['item_name'];
-        $this->searchedItemQty = $this->saleDetails[$index]['qty'];
-
-        $this->editingIndex = $index;
-        unset($this->saleDetails[$index]);
-        $this->saleDetails = array_values($this->saleDetails);
-
-        $this->dispatchBrowserEvent('focus-search');
-    }
-
-    public function removeFromSale($index)
-    {
-        unset($this->saleDetails[$index]);
-        $this->saleDetails = array_values($this->saleDetails);
-
-        $this->updateAmountAndTotal();
-    }
-
-    public function addToSale()
-    {
-        if (!$this->item) {
-            return $this->dispatchBrowserEvent('focus-search');
-        }
-
-        $itemExist = false;
-        for ($i=0; $i < count($this->saleDetails); $i++) {
-            if (!isset($this->saleDetails[$i]['id'])) {
-                if ($this->saleDetails[$i]['item_id'] == $this->item->id) {
-                    $itemExist = true;
-
-                    $this->saleDetails[$i]['qty']+= $this->searchedItemQty;
-                    $this->saleDetails[$i]['amount'] = $this->saleDetails[$i]['qty'] * $this->saleDetails[$i]['price'];
-                }
-            }
-        }
-
-        if (!$itemExist) {
-            array_push($this->saleDetails, [
-                'sale_detail_id' => null,
-                'item_id' => $this->item->id,
-                'item_name' => $this->item->item_name,
-                'unit' => $this->item->unit,
-                'price' => $this->item->sales_price,
-                'qty' => $this->searchedItemQty,
-                'amount' => $this->item->sales_price * $this->searchedItemQty,
-            ]);
-        }
-
-        $this->reset(['item', 'itemSearch', 'searchedItemQty']);
-
-        $this->updateAmountAndTotal();
-        $this->dispatchBrowserEvent('focus-search');
-    }
-
-    public function createSale()
-    {
-        $this->resetValidation();
-        $this->reset();
-        $this->loadDefaultValues();
-        $this->dispatchBrowserEvent('focus-search');
-        $this->showSaleCreateForm = true;
-    }
-
-    public function render()
-    {
-        if ($this->showSaleCreateForm) {
-            $this->customers = Customer::select('id', 'customer_name')->orderBy('customer_name')->get();
-            $this->paymentTypes = PaymentType::all('id', 'payment_type_name');
-            $this->cashBanks = CashBank::all('id', 'cash_bank_name');
-        }
-
-        if (strlen($this->itemSearch) > 2) {
-            $this->item = Item::where('item_code', $this->itemSearch)
-                ->orWhere('item_name', 'like', '%' . $this->itemSearch . '%')->first();
+        if ($this->payment_type_id == 1) {
+            $this->is_paid = true;
         } else {
-            $this->item = null;
+            $this->is_paid = false;
         }
-        return view('livewire.live-sale-create');
     }
 
-    public function updatedTax()
+    protected function customValidate()
     {
+        return $this->validate([
+            'store_id' => 'required|numeric',
+            'invoice_no' => 'required|max:50',
+            'customer_id' => 'nullable|numeric',
+            'sale_date' => 'required|date',
+            'due_date' => 'nullable|date',
+            'payment_type_id' => 'required|numeric',
+            'sub_total' => 'required|numeric|between:0,999999999.99',
+            'discount_amount' => 'required|numeric|between:0,999999999.99',
+            'tax' => 'required|numeric|between:0,999999999.99',
+            'tax_amount' => 'required|numeric|between:0,999999999.99',
+            'total' => 'required|numeric|between:0,999999999.99',
+            'is_paid' => 'required|boolean',
+            'created_user_id' => 'nullable|numeric',
+            'updated_user_id' => 'nullable|numeric',
+        ]);
+    }
+
+    protected function removeEmptySaleDetails()
+    {
+        $filtered = array_filter($this->saleDetails, function ($detail) {
+            return !empty($detail['item_id']);
+        });
+
+        $this->saleDetails = [];
+        $this->saleDetails = array_values($filtered);
         $this->updateAmountAndTotal();
-    }
-
-    public function updatedDiscount()
-    {
-        $this->discount_amount = 0;
-        $this->discountDisabled = false;
-        $this->updateAmountAndTotal();
-    }
-
-    public function updatedDiscountAmount()
-    {
-        $this->discount = 0;
-        $this->discountDisabled = true;
-        $this->discount_amount = empty($this->discount_amount) ? 0 : $this->discount_amount;
-        $this->updateAmountAndTotal();
-    }
-
-    public function updateAmountAndTotal()
-    {
-        $this->tax = empty($this->tax) ? 0 : $this->tax;
-        $this->discount = empty($this->discount) ? 0 : $this->discount;
-
-        $this->sub_total = 0;
-        $this->total = 0;
-        foreach ($this->saleDetails	as  $pd) {
-            $this->sub_total+= ($pd['price'] * $pd['qty']);
-        }
-
-        $this->tax_amount = round(($this->sub_total * $this->tax) / 100);
-
-        if (!$this->discountDisabled) {
-            $this->discount_amount = round(($this->sub_total * $this->discount) / 100, 5);
-        }
-
-        $this->total = ($this->sub_total + $this->tax_amount) - $this->discount_amount;
-        $this->checkAndNotifyOnCustomerCredit();
-    }
-
-    protected function loadDefaultValues()
-    {
-        $this->store_id = session('store_id');
-        $this->invoice_no = $this->getInvoiceNo();
-        $this->sale_date = today()->toDateString();
-        $this->payment_type_id = 1;
-        $this->cash_bank_id = 1;
-        $this->created_user_id = auth()->id();
     }
 }

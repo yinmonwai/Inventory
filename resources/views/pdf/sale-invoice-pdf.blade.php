@@ -22,11 +22,11 @@
     <div style="padding-bottom: 3px">
         <div style="float: left; width: 50%;" class="text-xs">
             <div>
-                @isset($data['customer_name'])
-                    <div>
-                        <span style="margin-right: 12px">Customer: </span> {{ $data['customer_name'] }}
-                    </div>
-                @endisset
+                {{-- @isset($data['customer_name']) --}}
+                <div>
+                    <span style="margin-right: 12px">Customer: </span> {{ isset($data['customer_name']) ? $data['customer_name'] : '' }}
+                </div>
+                {{-- @endisset --}}
                 <div>
                     Invoice No: {{ $data['invoice_no'] }}
                 </div>
@@ -34,7 +34,12 @@
         </div>
 
         <div style="float: right; width: 50%;" class="text-right text-xs">
-            Date: {{ $data['date'] }}
+            <div>
+                Date: {{ $data['date'] }}
+            </div>
+            <div>
+                Print Date Time: {{ now()->format('d-m-Y g:i A') }}
+            </div>
         </div>
         <div style="clear: both; margin: 0pt; padding: 0pt; "></div>
     </div>
@@ -67,7 +72,7 @@
                     <x-td-mpdf>{{ $detail['item_name'] }}</x-td-mpdf>
                     <x-td-mpdf align="right">{{ number_format($detail['price'], 0, '.', ',') }}</x-td-mpdf>
                     <x-td-mpdf align="center">{{ $detail['qty'] }}</x-td-mpdf>
-                    <x-td-mpdf align="right">{{ number_format($detail['amount'], 0, '.', ',') }}</x-td-mpdf>
+                    <x-td-mpdf align="right">{{ number_format($detail['price'] * $detail['qty'], 0, '.', ',') }}</x-td-mpdf>
                 </tr>
             @endforeach
 
@@ -80,7 +85,7 @@
                 <x-td-mpdf style="border: none" align="right">{{ number_format($data['discount_amount'], 0, '.', ',') }}</x-td-mpdf>
             </tr>
             <tr style="">
-                <x-td-mpdf style="border: none" colspan="4" align="right">Service Tax:</x-td-mpdf>
+                <x-td-mpdf style="border: none" colspan="4" align="right">Tax:</x-td-mpdf>
                 <x-td-mpdf style="border-top: none; border-right: none; border-left: none" align="right">
                     {{ number_format($data['tax_amount'], 0, '.', ',') }}
                 </x-td-mpdf>

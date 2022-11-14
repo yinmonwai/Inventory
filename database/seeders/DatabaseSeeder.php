@@ -31,10 +31,9 @@ class DatabaseSeeder extends Seeder
 
         $this->call(UserSeeder::class);
 
-        $this->call(MainItemCategorySeeder::class);
-        $this->call(ItemCategorySeeder::class);
+        $this->call(ItemMainSeeder::class);
+        $this->call(ItemSubSeeder::class);
 
-        // Item::factory(50)->create();
         $this->call(ItemSeeder::class);
 
         Supplier::factory(20)->create();

@@ -28,7 +28,7 @@ return new class () extends Migration {
             $table->boolean('is_paid')->default(false);
             $table->date('payment_date')->nullable();
             $table->foreignId('payment_type_id')->constrained()->restrictOnDelete();
-            $table->foreignId('cash_bank_id')->constrained()->restrictOnDelete();
+            $table->foreignId('cash_bank_id')->nullable()->constrained()->restrictOnDelete();
             $table->unsignedInteger('created_user_id');
             $table->unsignedInteger('updated_user_id')->nullable();
             $table->timestamps();

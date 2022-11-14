@@ -44,3 +44,8 @@ Cash Transfer List
 Cash and Bank Balance
 Net Profit
 Dashboard
+
+
+#item_main -> id, item_main_name, item_main_code
+#item_sub -> id, item_sub_name, item_sub_code, item_main_id
+#item -> id, item_code, item_name, item_sub_id, unit, purchase_price, sales_price, reorder, opening_qty, current_qty

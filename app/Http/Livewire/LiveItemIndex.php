@@ -4,6 +4,8 @@ namespace App\Http\Livewire;
 
 use App\Models\Item;
 use App\Models\ItemCategory;
+use App\Models\ItemMain;
+use App\Models\ItemSub;
 use App\Models\MainItemCategory;
 use App\Traits\WithPrinting;
 use Livewire\Component;
@@ -73,7 +75,7 @@ class LiveItemIndex extends Component
     {
         $ids = [];
         if ($this->selectedCategoryTypeIsParent) {
-            $ids = MainItemCategory::find($this->parentCategoryId)->itemCategories->pluck('id');
+            $ids = ItemMain::find($this->parentCategoryId)->itemSubs->pluck('id');
         } else {
             array_push($ids, $this->selectedCategoryId);
         }
@@ -91,56 +93,39 @@ class LiveItemIndex extends Component
         ->when($this->selectedItemCategoryId, function ($query) {
             $query->where('item_category_id', $this->selectedItemCategoryId);
         })
-        ->whereIn('item_category_id', $ids)
+        ->whereIn('item_sub_id', $ids)
         ->orderBy('item_name')
         ->get();
-
-        // $category = Item
-
-        // $this->ids = collect();
-        // $ic = ItemCategory::where('id', $this->selectedCategoryId)->first();
-        // if ($ic->parent_id) { // if has parent then is a child
-        //     $this->ids = collect($this->selectedCategoryId);
-        // } else {  // is a parent
-        //     $this->ids = $ic->itemSubCategory->pluck('id');
-        // }
-
-        // $this->items = Item::whereHas('itemCategories', function ($query) {
-        //     $query->whereIn('item_categories.id', $this->ids);
-        // })->get();
-
-
-
-        // $this->items =  Item::when(strlen($this->search) >= 2 ? $this->search : false, function ($query) {
-        //     $query->where(function ($query) {
-        //         $query->where('item_code', $this->search);
-        //         $query->orWhere('item_name', 'like', '%' . $this->search . '%');
-        //     });
-        // })
-        // ->when($this->reorderOnly, function ($query) {
-        //     $query->whereColumn('current_qty', '<=', 'reorder');
-        // })
-        // ->when($this->selectedItemCategoryId, function ($query) {
-        //     $query->where('item_category_id', $this->selectedItemCategoryId);
-        // })
-        // ->orderBy('item_name')
-        // ->get();
 
         return view('livewire.live-item-index');
     }
 
     public function loadCategories()
     {
-        $mainCategories = MainItemCategory::select('id', 'main_item_category_name')
-        ->with(['itemCategories' => function ($query) {
-            $query->select('id', 'main_item_category_id', 'item_category_name')
+        $itemMains = ItemMain::select('id', 'item_main_name')
+        ->with(['itemSubs' => function ($query) {
+            $query->select('id', 'item_main_id', 'item_sub_name')
             ->withCount('items');
         }])->get();
 
-        foreach ($mainCategories as $mc) {
-            $mc->items_count = $mc->itemCategories->sum('items_count');
+        foreach ($itemMains as $itemMain) {
+            $itemMain->items_count = $itemMain->itemSubs->sum('items_count');
         }
 
-        $this->mainItemCategories = $mainCategories;
+        $this->mainItemCategories = $itemMains;
+
+
+
+        // $mainCategories = MainItemCategory::select('id', 'main_item_category_name')
+        // ->with(['itemCategories' => function ($query) {
+        //     $query->select('id', 'main_item_category_id', 'item_category_name')
+        //     ->withCount('items');
+        // }])->get();
+
+        // foreach ($mainCategories as $mc) {
+        //     $mc->items_count = $mc->itemCategories->sum('items_count');
+        // }
+
+        // $this->mainItemCategories = $mainCategories;
     }
 }

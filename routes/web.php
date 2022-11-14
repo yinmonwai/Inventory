@@ -3,10 +3,12 @@
 use App\Http\Livewire\LiveCustomerIndex;
 use App\Http\Livewire\LiveItemCategoryIndex;
 use App\Http\Livewire\LiveItemIndex;
+use App\Http\Livewire\LiveSaleCreate;
 use App\Http\Livewire\LiveSaleEntry;
 use App\Http\Livewire\LiveSaleIndex;
 use App\Models\Item;
 use App\Models\ItemCategory;
+use App\Models\ItemMain;
 use App\Models\MainItemCategory;
 use Illuminate\Broadcasting\Broadcasters\AblyBroadcaster;
 use Illuminate\Support\Facades\Route;
@@ -24,6 +26,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth')->group(function () {
     Route::get('/', LiveSaleIndex::class)->name('home');
+    Route::get('/sale/create', LiveSaleCreate::class)->name('home.create');
 
 
     Route::get('/items', LiveItemIndex::class)->name('item.index');
@@ -43,6 +46,19 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::get('/test', function () {
+    $itemMains = ItemMain::select('id', 'item_main_name')
+    ->with(['itemSubs' => function ($query) {
+        $query->select('id', 'item_main_id', 'item_sub_name')
+        ->withCount('items');
+    }])->get();
+
+    foreach ($itemMains as $itemMain) {
+        $itemMain->items_count = $itemMain->itemSubs->sum('items_count');
+    }
+
+    return $itemMains;
+
+    return MainItemCategory::select('id', 'main_item_category_name')->withCount('itemCategories')->get();
     return Item::whereIn('item_category_id', [1,2])->get();
 
 

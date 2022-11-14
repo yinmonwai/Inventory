@@ -64,19 +64,19 @@
                                         wire:key="{{ $category->id }}"
                                         class="py-2 cursor-pointer flex-1 flex justify-between px-3 font-semibold">
 
-                                    <span>{{ $category->main_item_category_name }}</span>
+                                    <span>{{ $category->item_main_name }}</span>
                                     <span>{{ $category->items_count }}</span>
                                 </button>
                             </div>
 
                             <ul x-show="show" class="ml-12 flex flex-col space-y-1">
-                                @foreach ($category->itemCategories as $child)
+                                @foreach ($category->itemSubs as $child)
                                     <li :class="child == '{{ $child->id }}' ? '' : 'opacity-60'">
                                         <button type="button"
                                                 wire:click="switchChildCategory('{{ $child->id }}')" wire:key="{{ $child->id }}"
                                                 class="cursor-pointer flex justify-between flex-1 px-4 py-2 w-full font-semibold">
                                             <span
-                                                  :class="{ 'text-secondary': child == '{{ $child->id }}' }">{{ $child->item_category_name }}</span>
+                                                  :class="{ 'text-secondary': child == '{{ $child->id }}' }">{{ $child->item_sub_name }}</span>
                                             <span>{{ $child->items_count }}</span>
                                         </button>
                                     </li>
@@ -121,15 +121,15 @@
                                 {{ $item->current_qty }}
                             </x-td-slim-with-align>
                             <x-td>
-                                @can('update', $item)
-                                    <button type="button" wire:click="$emit('editItem', {{ $item->id }})"
-                                            class="text-primary hover:text-blue-900">Edit</button>
-                                @endcan
+                                {{-- @can('update', $item) --}}
+                                <button type="button" wire:click="$emit('editItem', {{ $item->id }})"
+                                        class="text-primary hover:text-blue-900">Edit</button>
+                                {{-- @endcan --}}
 
-                                @can('delete', $item)
-                                    <button type="button" wire:click="$emit('deleteItem', {{ $item->id }})"
-                                            class="ml-3 text-primary hover:text-blue-900">Delete</button>
-                                @endcan
+                                {{-- @can('delete', $item) --}}
+                                <button type="button" wire:click="$emit('deleteItem', {{ $item->id }})"
+                                        class="ml-3 text-primary hover:text-blue-900">Delete</button>
+                                {{-- @endcan --}}
                             </x-td>
                         </tr>
                     @endforeach

@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Item;
 use App\Models\ItemCategory;
+use App\Models\ItemSub;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -17,11 +18,12 @@ class ItemSeeder extends Seeder
     public function run()
     {
         // $categories = ItemCategory::whereHas('itemParentCategory')->pluck('id');
+        $subs = ItemSub::all('id');
         // $categories = ItemCategory::pluck('id');
 
-        for ($i=1; $i <= 30; $i++) {
+        for ($i=1; $i <= 500; $i++) {
             Item::create([
-                'item_category_id' => $i,
+                'item_sub_id' => $subs->random()->id,
                 'item_code' => fake()->ean8(),
                 'item_name' => fake()->name,
                 'unit' => fake()->randomElement(['Kg', 'Litre', 'Pound', 'Gram']),
@@ -34,49 +36,49 @@ class ItemSeeder extends Seeder
             ]);
         }
 
-        for ($i=1; $i <= 30; $i++) {
-            Item::create([
-                'item_category_id' => $i,
-                'item_code' => fake()->ean8(),
-                'item_name' => fake()->name,
-                'unit' => fake()->randomElement(['Kg', 'Litre', 'Pound', 'Gram']),
-                'purchase_price' => fake()->randomFloat(0, 2000, 20000),
-                'sales_price' => fake()->randomFloat(0, 2000, 20000),
-                'reorder' => 50,
-                'opening_qty' => 0,
-                'current_qty' => fake()->randomElement([40, 100, 50, 300, 500, 75, 30]),
-                'created_user_id' => 1
-            ]);
-        }
+        // for ($i=1; $i <= 30; $i++) {
+        //     Item::create([
+        //         'item_category_id' => $i,
+        //         'item_code' => fake()->ean8(),
+        //         'item_name' => fake()->name,
+        //         'unit' => fake()->randomElement(['Kg', 'Litre', 'Pound', 'Gram']),
+        //         'purchase_price' => fake()->randomFloat(0, 2000, 20000),
+        //         'sales_price' => fake()->randomFloat(0, 2000, 20000),
+        //         'reorder' => 50,
+        //         'opening_qty' => 0,
+        //         'current_qty' => fake()->randomElement([40, 100, 50, 300, 500, 75, 30]),
+        //         'created_user_id' => 1
+        //     ]);
+        // }
 
-        for ($i=1; $i <= 30; $i++) {
-            Item::create([
-                'item_category_id' => $i,
-                'item_code' => fake()->ean8(),
-                'item_name' => fake()->name,
-                'unit' => fake()->randomElement(['Kg', 'Litre', 'Pound', 'Gram']),
-                'purchase_price' => fake()->randomFloat(0, 2000, 20000),
-                'sales_price' => fake()->randomFloat(0, 2000, 20000),
-                'reorder' => 50,
-                'opening_qty' => 0,
-                'current_qty' => fake()->randomElement([40, 100, 50, 300, 500, 75, 30]),
-                'created_user_id' => 1
-            ]);
-        }
+        // for ($i=1; $i <= 30; $i++) {
+        //     Item::create([
+        //         'item_category_id' => $i,
+        //         'item_code' => fake()->ean8(),
+        //         'item_name' => fake()->name,
+        //         'unit' => fake()->randomElement(['Kg', 'Litre', 'Pound', 'Gram']),
+        //         'purchase_price' => fake()->randomFloat(0, 2000, 20000),
+        //         'sales_price' => fake()->randomFloat(0, 2000, 20000),
+        //         'reorder' => 50,
+        //         'opening_qty' => 0,
+        //         'current_qty' => fake()->randomElement([40, 100, 50, 300, 500, 75, 30]),
+        //         'created_user_id' => 1
+        //     ]);
+        // }
 
-        for ($i=1; $i <= 30; $i++) {
-            Item::create([
-                'item_category_id' => $i,
-                'item_code' => fake()->ean8(),
-                'item_name' => fake()->name,
-                'unit' => fake()->randomElement(['Kg', 'Litre', 'Pound', 'Gram']),
-                'purchase_price' => fake()->randomFloat(0, 2000, 20000),
-                'sales_price' => fake()->randomFloat(0, 2000, 20000),
-                'reorder' => 50,
-                'opening_qty' => 0,
-                'current_qty' => fake()->randomElement([40, 100, 50, 300, 500, 75, 30]),
-                'created_user_id' => 1
-            ]);
-        }
+        // for ($i=1; $i <= 30; $i++) {
+        //     Item::create([
+        //         'item_category_id' => $i,
+        //         'item_code' => fake()->ean8(),
+        //         'item_name' => fake()->name,
+        //         'unit' => fake()->randomElement(['Kg', 'Litre', 'Pound', 'Gram']),
+        //         'purchase_price' => fake()->randomFloat(0, 2000, 20000),
+        //         'sales_price' => fake()->randomFloat(0, 2000, 20000),
+        //         'reorder' => 50,
+        //         'opening_qty' => 0,
+        //         'current_qty' => fake()->randomElement([40, 100, 50, 300, 500, 75, 30]),
+        //         'created_user_id' => 1
+        //     ]);
+        // }
     }
 }
