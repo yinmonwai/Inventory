@@ -16,7 +16,7 @@ return new class () extends Migration {
             $table->id();
             $table->foreignId('store_id')->constrained()->restrictOnDelete();
             $table->date('sale_date');
-            $table->string('invoice_no');
+            $table->string('invoice_no')->index();
             $table->foreignId('customer_id')->nullable()->constrained()->restrictOnDelete();
             $table->bigInteger('sub_total')->default(0);
             $table->float('discount')->default(0);

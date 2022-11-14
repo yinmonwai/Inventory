@@ -14,7 +14,7 @@ return new class () extends Migration {
     {
         Schema::create('sale_details', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('sale_id');
+            $table->foreignId('sale_id')->constrained()->cascadeOnDelete();
             $table->foreignId('item_id');
             $table->bigInteger('price');
             $table->float('qty');

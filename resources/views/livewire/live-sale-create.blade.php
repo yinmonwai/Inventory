@@ -1,5 +1,6 @@
 <x-page-layout>
     <x-slot:staticSidebarContent>
+        <x-sales-page-links />
     </x-slot:staticSidebarContent>
 
     <x-content-header-section>
@@ -7,21 +8,31 @@
             <x-display-info-comp class="col-span-2" label="Invoice No"
                                  displayValue="{{ isset($invoice_no) ? $invoice_no : '' }}" />
 
-            <x-form-onlydate-picker-comp wire:key="1-sale_date" class="col-span-2"
-                                         isDisabled="{{ false }}"
-                                         wire:model.lazy="sale_date"
-                                         label="Sale Date"
-                                         for="sale_date" />
+            @if ($transactionCompleted)
+                <x-display-info-comp class="col-span-2" label="Sale Date"
+                                     displayValue="{{ $sale_date }}" />
+            @else
+                <x-form-onlydate-picker-comp wire:key="1-sale_date" class="col-span-2"
+                                             isDisabled="{{ false }}"
+                                             wire:model.lazy="sale_date"
+                                             label="Sale Date"
+                                             for="sale_date" />
+            @endif
 
             <x-form-select-comp class="col-span-2" wire:model="customer_id" :options="$customers" optionValue="id"
-                                isDisabled="{{ false }}"
+                                isDisabled="{{ $transactionCompleted }}"
                                 optionDisplay="customer_name" label="Customer*" for="customer_id" />
 
-            <x-form-onlydate-picker-comp wire:key="2-due_date" class="col-span-2"
-                                         isDisabled="{{ false }}"
-                                         wire:model.lazy="due_date"
-                                         label="Due Date"
-                                         for="due_date" />
+            @if ($transactionCompleted)
+                <x-display-info-comp class="col-span-2" label="Due Date"
+                                     displayValue="{{ $due_date }}" />
+            @else
+                <x-form-onlydate-picker-comp wire:key="2-due_date" class="col-span-2"
+                                             isDisabled="{{ false }}"
+                                             wire:model.lazy="due_date"
+                                             label="Due Date"
+                                             for="due_date" />
+            @endif
 
             <x-form-select-comp class="col-span-2" wire:model="payment_type_id" :options="$paymentTypes" optionValue="id"
                                 isDisabled="{{ isset($customer_id) ? false : true }}"
@@ -37,6 +48,8 @@
                 </div>
             </div>
         </div>
+        {{-- @endif --}}
+
     </x-content-header-section>
 
     <div
@@ -44,10 +57,9 @@
              scope: true
          }"
          x-init="$focus.focus($refs.codeInput)"
-         {{-- x-on:focus-search.window="$focus.focus($refs.codeInput)" --}}
          class="grid grid-cols-12 gap-x-8 gap-y-6">
         <div class="col-span-12">
-            <div class="h-[60vh] border overflow-y-auto relative rounded-md overflow-hidden shadow-md">
+            <div class="h-[50vh] border overflow-y-auto relative rounded-md overflow-hidden shadow-md">
                 <table class="min-w-full border-separate " style="border-spacing: 0">
                     <thead class="bg-gray-50">
                         <tr class="divide-x">
@@ -71,7 +83,6 @@
                         </tr>
                     </thead>
                     <tbody
-                           {{-- @click.outside="scope = 0" --}}
                            class="bg-white">
                         @foreach ($saleDetails as $index => $detail)
                             <tr class="divide-x">
@@ -80,7 +91,6 @@
                                         <input type="text" wire:model="saleDetails.{{ $index }}.item_code"
                                                {{ $detail['item_id'] ? 'disabled' : '' }}
                                                x-ref="codeInput"
-                                               {{-- onfocus="this.select()" --}}
                                                x-trap.noreturn="scope"
                                                @keydown.enter="$wire.addFirstItem().then(result => result ? $focus.focus($refs.priceInput) : '')"
                                                placeholder="Item code or name..."
@@ -147,7 +157,7 @@
         <div
              x-on:mouseenter="scope = false"
              x-on:mouseleave="scope = true"
-             class="col-span-12 grid grid-cols-7 space-x-3 px-3">
+             class="col-span-12 grid grid-cols-7 space-x-3">
             <div class="col-span-2">
                 @if ($customer_id)
                     <div class="col-span-2 w-full">
@@ -180,22 +190,20 @@
             <x-display-info-comp class="col-span-1" label="Total"
                                  displayValue="{{ number_format($total, 0, '.', ',') }}" />
         </div>
-    </div>
 
+        <div class="col-span-12 flex justify-between">
+            <div class="flex font-extrabold h-full items-center text-red-400">
+                @if ($creditAmountWarning)
+                    {{ $creditAmountWarning }}
+                @endif
+            </div>
 
-    {{-- <x-slot name="modalLeftAction"> --}}
-    @if ($creditAmountWarning)
-        <div class="flex font-extrabold h-full items-center text-red-400">
-            {{ $creditAmountWarning }}
+            <button type="submit" wire:click="save"
+                    {{ $isDirty ? '' : 'disabled' }}
+                    class="ml-3 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md disabled:bg-gray-300 disabled:text-gray-500 enabled:text-white enabled:bg-primary enabled:hover:bg-blue-900 focus:outline-none">
+                Save
+            </button>
+
         </div>
-    @endif
-    {{-- </x-slot> --}}
-
-    {{-- <x-slot name="modalAction"> --}}
-    <button type="submit" wire:click="save"
-            class="ml-3 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md disabled:bg-gray-300 disabled:text-gray-500 enabled:text-white enabled:bg-primary enabled:hover:bg-blue-900 focus:outline-none">
-        Save
-    </button>
-    {{-- </x-slot> --}}
-
+    </div>
 </x-page-layout>

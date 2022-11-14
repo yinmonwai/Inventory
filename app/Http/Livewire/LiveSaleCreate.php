@@ -53,15 +53,15 @@ class LiveSaleCreate extends Component
     public $editingIndex;
     public $editingKey;
 
-    public $showSaleCreateForm = false;
+    public $isDirty = false;
+    public $transactionCompleted = false;
 
     public $creditAmountWarning;
 
-    protected $listeners = ['createSale'];
-
     protected $rules = [
-        'saleDetails.*.itemCode' => 'string',
-        'saleDetails.*.qty' => 'string',
+        'saleDetails.*.item_code' => 'required|string',
+        'saleDetails.*.price' => 'required|numeric|between:0,999999999.99',
+        'saleDetails.*.qty' => 'required|integer',
     ];
 
     public function print()
@@ -81,18 +81,22 @@ class LiveSaleCreate extends Component
 
     public function save()
     {
+        if (! $this->isDirty) {
+            return $this->creditAmountWarning = 'Error in Transaction.';
+        }
+
         if (empty($this->saleDetails)) {
             return $this->creditAmountWarning = 'Error in Transaction. Items are empty.';
         }
 
         $this->removeEmptySaleDetails();
 
-        $this->checkPaymentType();
+        $this->checkPaymentTypeAndUpdateIsPaid();
 
-        $validated = $this->customValidate();
+        $validatedSale = $this->validateSale();
 
-        DB::transaction(function () use ($validated) {
-            $sale = Sale::create($validated);
+        DB::transaction(function () use ($validatedSale) {
+            $sale = Sale::create($validatedSale);
 
             foreach ($this->saleDetails as $detail) {
                 $sale->saleDetails()->create([
@@ -105,15 +109,13 @@ class LiveSaleCreate extends Component
             }
 
             if ($this->payment_type_id == 2) {
-                Customer::find($validated['customer_id'])->increment('current_credit_amt', $validated['total']);
+                Customer::find($validatedSale['customer_id'])->increment('current_credit_amt', $validatedSale['total']);
             }
-            // $this->sale_id = $sale->id;
-            $this->fill($sale);
-            $this->sale_id = $sale->id;
-        });
 
-        // $this->showSaleCreateForm = false;
-        $this->emit('saleCreated');
+            $this->resetExcept([ 'sale_id', 'customers', 'paymentTypes', 'saleDetails']);
+            $this->loadComponentData($sale);
+            $this->transactionCompleted = true;
+        });
     }
 
 
@@ -182,6 +184,7 @@ class LiveSaleCreate extends Component
     {
         if ($this->items && $this->items->count() > 0) {
             $item = $this->items->first();
+            $this->isDirty = true;
             return $this->setItem($item);
         } else {
             return false;
@@ -190,6 +193,7 @@ class LiveSaleCreate extends Component
 
     public function addItem(Item $item)
     {
+        $this->isDirty = true;
         return $this->setItem($item);
     }
 
@@ -311,7 +315,7 @@ class LiveSaleCreate extends Component
         }
     }
 
-    protected function checkPaymentType()
+    protected function checkPaymentTypeAndUpdateIsPaid()
     {
         if ($this->payment_type_id == 1) {
             $this->is_paid = true;
@@ -320,7 +324,7 @@ class LiveSaleCreate extends Component
         }
     }
 
-    protected function customValidate()
+    protected function validateSale()
     {
         return $this->validate([
             'store_id' => 'required|numeric',
@@ -349,5 +353,14 @@ class LiveSaleCreate extends Component
         $this->saleDetails = [];
         $this->saleDetails = array_values($filtered);
         $this->updateAmountAndTotal();
+    }
+
+    protected function loadComponentData($sale)
+    {
+        $this->fill($sale);
+        $this->sale_id = $sale->id;
+        if ($sale->customer_id) {
+            $this->fill(Customer::find($sale->customer_id));
+        }
     }
 }

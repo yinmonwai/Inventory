@@ -3,16 +3,54 @@
 namespace App\Http\Livewire;
 
 use App\Models\Sale;
+use App\Traits\WithPrinting;
 use Livewire\Component;
 
 class LiveSaleIndex extends Component
 {
-    protected $listeners = ['saleCreated' => '$refresh'];
+    use WithPrinting;
+
+    public $search = '';
+    public $fromDate;
+    public $toDate;
+
+    protected $listeners = ['reloadSales' => '$refresh'];
+
+    public function printInvoice(Sale $sale)
+    {
+        $data = [];
+        $data['invoice_no'] = $sale->invoice_no;
+        $data['customer_name'] = $sale->customer_id ? $sale->customer->customer_name : null;
+        $data['date'] = $sale->sale_date;
+        $data['sub_total'] = $sale->sub_total;
+        $data['discount_amount'] = $sale->discount_amount;
+        $data['tax_amount'] = $sale->tax_amount;
+        $data['total'] = $sale->total;
+        $data['saleDetails'] = $sale->saleDetails;
+
+        return $this->printToPDF('pdf.index-sale-invoice-pdf', $data, today()->toDateString(), "Invoice_{$sale->invoice_no}", 'P', 'A5');
+    }
+
+    public function mount()
+    {
+        $this->fromDate = today()->toDateString();
+        $this->toDate = today()->toDateString();
+    }
 
     public function render()
     {
         return view('livewire.live-sale-index', [
-            'sales' => Sale::all()
+            'sales' => Sale::with('customer')->when(strlen($this->search) > 1 ? $this->search : false, function ($query) {
+                $query->where(function ($query) {
+                    $query->where('invoice_no', 'like', '%' . $this->search . '%')
+                    ->orWhereHas('customer', function ($query) {
+                        $query->where('customer_name', 'like', '%'.$this->search . '%');
+                    });
+                });
+            })
+            ->whereDate('sale_date', '>=', $this->fromDate)
+            ->whereDate('sale_date', '<=', $this->toDate)
+            ->get()
         ]);
     }
 }
