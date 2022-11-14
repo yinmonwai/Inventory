@@ -2,13 +2,13 @@
     @if ($category)
         <x-slot name="modalHeader">
             <h1 class="text-2xl font-semibold">
-                Delete {{ $category->item_category_name }}
+                Delete {{ $category->item_main_name }}
             </h1>
         </x-slot>
 
         <div class="text-gray-700">
             <p class="text-base font-semibold">
-                Are you sure you want to delete {{ $category->item_category_name }}?
+                Are you sure you want to delete {{ $category->item_main_name }}?
             </p>
             <p class="text-sm max-w-xs mt-1">
                 This action will delete the record from the database and is irreversible.

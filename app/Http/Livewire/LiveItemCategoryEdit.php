@@ -2,7 +2,7 @@
 
 namespace App\Http\Livewire;
 
-use App\Models\ItemCategory;
+use App\Models\ItemMain;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Component;
 
@@ -13,10 +13,11 @@ class LiveItemCategoryEdit extends Component
     public $category;
     public $showItemCategoryEditForm = false;
 
-    protected $listeners = ['editItemCategory'];
+    protected $listeners = ['editItemMain'];
 
     protected $rules = [
-        'category.item_category_name' => 'required|string',
+        'category.item_main_name' => 'required|string',
+        'category.item_main_code' => 'nullable|string',
         'category.updated_user_id' => 'required|integer',
     ];
 
@@ -30,10 +31,10 @@ class LiveItemCategoryEdit extends Component
 
         $this->showItemCategoryEditForm = false;
 
-        $this->emit('itemCategoryUpdated');
+        $this->emit('itemMainUpdated');
     }
 
-    public function editItemCategory(ItemCategory $itemCategory)
+    public function editItemMain(ItemMain $itemMain)
     {
         // $this->authorize('update', $itemCategory);
 
@@ -41,13 +42,8 @@ class LiveItemCategoryEdit extends Component
 
         $this->reset();
 
-        $this->category = $itemCategory;
+        $this->category = $itemMain;
 
         $this->showItemCategoryEditForm = true;
-    }
-
-    public function render()
-    {
-        return view('livewire.live-item-category-edit');
     }
 }

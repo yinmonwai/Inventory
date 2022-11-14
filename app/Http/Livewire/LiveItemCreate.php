@@ -3,7 +3,8 @@
 namespace App\Http\Livewire;
 
 use App\Models\Item;
-use App\Models\ItemCategory;
+use App\Models\ItemMain;
+use App\Models\ItemSub;
 use App\Models\ItemType;
 use App\Models\Store;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
@@ -14,16 +15,20 @@ class LiveItemCreate extends Component
     use AuthorizesRequests;
 
     public $itemCategories;
+    public $selectedItemMainId;
+    public $itemSubcategories = [];
     public $item;
     public $showItemCreateForm = false;
 
     protected $listeners = ['createItem'];
 
     protected $rules = [
-        'item.item_category_id' => 'required|integer',
+        'selectedItemMainId' => 'required|integer',
+        'item.item_sub_id' => 'required|integer',
         'item.item_code' => 'required|string|unique:items,item_code',
         'item.item_name' => 'required|string',
         'item.unit' => 'required|string',
+        'item.sales_price' => 'required|integer',
         'item.reorder' => 'required|integer',
         'item.created_user_id' => 'required|integer',
     ];
@@ -40,15 +45,26 @@ class LiveItemCreate extends Component
         $this->showItemCreateForm = false;
     }
 
-    public function createItem()
+    function updatingSelectedItemMainId($value)
+    {
+        $this->itemSubcategories = ItemSub::select('id', 'item_sub_name')->where('item_main_id', $value)->get();
+        unset($this->item->item_sub_id);
+    }
+
+    public function createItem($itemMainId, $itemSubId = null)
     {
         // $this->authorize('create', Item::class);
 
         $this->resetValidation();
         $this->reset();
 
-        $this->itemCategories = ItemCategory::all('id', 'item_category_name');
+        $this->itemCategories = ItemMain::all('id', 'item_main_name');
+        $this->selectedItemMainId = $itemMainId;
+        $this->updatingSelectedItemMainId($itemMainId);
+
         $this->item = new Item();
+        $this->item->item_sub_id = $itemSubId;
+
         $this->showItemCreateForm = true;
     }
 }

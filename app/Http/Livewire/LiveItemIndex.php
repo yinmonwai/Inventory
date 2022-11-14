@@ -31,6 +31,14 @@ class LiveItemIndex extends Component
         'itemCreated' => '$refresh',
         'itemUpdated' => '$refresh',
         'itemDeleted' => '$refresh',
+
+        'itemMainCreated' => '$refresh',
+        'itemMainUpdated' => '$refresh',
+        'itemMainDeleted' => '$refresh',
+
+        'itemSubCreated' => '$refresh',
+        'itemSubUpdated' => '$refresh',
+        'itemSubDeleted' => '$refresh',
     ];
 
 

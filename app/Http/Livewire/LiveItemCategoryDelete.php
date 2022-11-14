@@ -3,6 +3,7 @@
 namespace App\Http\Livewire;
 
 use App\Models\ItemCategory;
+use App\Models\ItemMain;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Component;
@@ -14,13 +15,13 @@ class LiveItemCategoryDelete extends Component
     public $category;
     public $showItemCategoryDeleteModal = false;
 
-    protected $listeners = ['deleteItemCategory'];
+    protected $listeners = ['deleteItemMain'];
 
     public function delete()
     {
         try {
             $this->category->delete();
-            $this->emit('itemCategoryDeleted');
+            $this->emit('itemMainDeleted', $this->category->id);
             $this->showItemCategoryDeleteModal = false;
         } catch (QueryException $queryException) {
             $this->showItemCategoryDeleteModal = false;
@@ -30,16 +31,11 @@ class LiveItemCategoryDelete extends Component
         }
     }
 
-    public function deleteItemCategory(ItemCategory $itemCategory)
+    public function deleteItemMain(ItemMain $itemMain)
     {
         // $this->authorize('delete', $item);
 
-        $this->category = $itemCategory;
+        $this->category = $itemMain;
         $this->showItemCategoryDeleteModal = true;
-    }
-
-    public function render()
-    {
-        return view('livewire.live-item-category-delete');
     }
 }
