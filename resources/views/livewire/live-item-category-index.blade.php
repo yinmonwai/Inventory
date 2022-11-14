@@ -4,21 +4,27 @@
     </x-slot:staticSidebarContent>
 
 
-    {{-- <x-content-header-section>
-        <div class="flex items-center space-x-5">
-            <x-table-filter-input class="w-72" wire:model="search" placeholder="Search items..." />
-            @can('create', App\Models\Item::class)
-            <button wire:click="$emit('createItemMain')" type="button"
-                class="inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto">
-                Add Category
-            </button>
-            <button wire:click="$emit('createItemSub')" type="button"
-                class="inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto">
-                Add Sub Category
-            </button>
-            @endcan
+    <x-content-header-section>
+        <div class="grid grid-cols-12 gap-x-8 w-full">
+            <div class="col-span-6 flex">
+                <x-table-filter-input class="w-96" wire:model="searchCategory" placeholder="Search categories..." />
+                <button wire:click="$emit('createItemMain')" type="button"
+                    class="ml-auto inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto">
+                    Add Category
+                </button>
+            </div>
+
+            <div class="col-span-6 flex">
+                <x-table-filter-input class="w-96" wire:model="searchSubcategory"
+                    placeholder="Search subcategories..." />
+                <button wire:click="$emit('createItemSub', {{ $selectedItemMainId }})" type="button"
+                    class="ml-auto inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto">
+                    Add Sub Category
+                </button>
+            </div>
+
         </div>
-    </x-content-header-section> --}}
+    </x-content-header-section>
 
 
     <div class="grid grid-cols-12 gap-x-8">
@@ -30,13 +36,7 @@
                         <x-th class="w-full">Category</x-th>
                         <x-th>Code</x-th>
                         <x-th width="100px" align="center">Subcategory Count</x-th>
-                        <x-th width="200px">
-                            <button wire:click="$emit('createItemMain')" type="button"
-                                class="inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto">
-                                Add Category
-                            </button>
-                        </x-th>
-
+                        <x-th width="200px"></x-th>
                     </tr>
                 </thead>
                 <tbody class="bg-white">
@@ -74,13 +74,7 @@
                         <x-th class="w-full">Sub Category</x-th>
                         <x-th>Code</x-th>
                         <x-th width="100px" align="center">Items Count</x-th>
-                        <x-th width="200px">
-                            <button wire:click="$emit('createItemSub', {{ $selectedItemMainId }})" type="button"
-                                class="inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto">
-                                Add Sub Category
-                            </button>
-                        </x-th>
-
+                        <x-th width="200px"></x-th>
                     </tr>
                 </thead>
                 <tbody class="bg-white">

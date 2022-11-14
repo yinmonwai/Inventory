@@ -4,7 +4,7 @@
 
     </x-slot:staticSidebarContent>
 
-    <div class="grid grid-cols-12 gap-x-8">
+    <div class="grid grid-cols-12 gap-x-4">
         <div class="col-span-12">
             <x-content-header-section>
                 <div class="flex items-center space-x-8">
@@ -25,10 +25,10 @@
                     {{-- @endcan --}}
 
                     {{-- @can('viewAny', App\Models\Item::class) --}}
-                    <button wire:click="print" type="button"
+                    {{-- <button wire:click="print" type="button"
                         class="ml-3 inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto">
                         Print
-                    </button>
+                    </button> --}}
                     {{-- @endcan --}}
                 </div>
             </x-content-header-section>
@@ -36,21 +36,19 @@
 
 
         <div style="height: calc(100vh - 175px)"
-            class="col-span-3 border overflow-y-auto relative rounded-xl shadow-md bg-gray-50 py-2 px-3">
+            class="col-span-3 border overflow-y-auto relative rounded-xl shadow-md p-3">
             <div x-data="{
                 parent: @entangle('parentCategoryId'),
                 child: @entangle('childCategoryId'),
             }" class="text-sm">
-                <ul class="flex flex-col">
+                <ul class="flex flex-col space-y-2">
                     @foreach ($mainItemCategories as $category)
                         <li x-data="{
                             show: false,
                         }">
                             <div class="flex items-center px-1"
-                                :class="parent == '{{ $category->id }}' ? '' : 'opacity-60'">
-                                <button @click="show = !show; parent = '{{ $category->id }}'"
-                                    class="rounded-full bg-opacity-30 p-1.5 px-2 hover:bg-gray-400"
-                                    :class="show ? 'bg-opacity-50 bg-gray-800' : ''">
+                                :class="parent == '{{ $category->id }}' ? 'text-primary font-bold' : 'opacity-60'">
+                                <button @click="show = !show; parent = '{{ $category->id }}'" class="">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
                                         :class="show ? 'rotate-90' : ''" class="w-3 h-4">
                                         <path
@@ -62,7 +60,8 @@
                                         <button type="button"
                                             @click="parent = '{{ $category->id }}' ; $wire.switchParentCategory('{{ $category->id }}')"
                                             wire:key="{{ $category->id }}"
-                                            class="py-2 cursor-pointer flex-1 flex justify-between px-3 font-semibold">
+                                            :class="parent == '{{ $category->id }}' ? 'bg-primary/10 rounded-md' : ''"
+                                            class="px-2 py-1 ml-2 cursor-pointer flex-1 flex justify-between">
 
                                             <span>{{ $category->item_main_name }}</span>
                                             <span>{{ $category->items_count }}</span>
@@ -96,15 +95,17 @@
                                 </x-context-menu>
                             </div>
 
-                            <ul x-show="show" class="ml-12 flex flex-col space-y-1">
+                            <ul x-show="show" class="ml-2 mt-2 border-l-2 pl-6 flex flex-col space-y-2">
                                 @foreach ($category->itemSubs as $child)
-                                    <li :class="child == '{{ $child->id }}' ? '' : 'opacity-60'">
+                                    <li
+                                        :class="child == '{{ $child->id }}' ?
+                                            'bg-primary/10 rounded-md text-primary font-bold' : 'opacity-60'">
                                         <x-context-menu>
                                             <x-slot:trigger>
                                                 <button type="button"
                                                     wire:click="switchChildCategory('{{ $child->id }}')"
                                                     wire:key="{{ $child->id }}"
-                                                    class="cursor-pointer flex justify-between flex-1 px-4 py-2 w-full font-semibold">
+                                                    class="cursor-pointer flex justify-between flex-1 px-2 py-1 w-full font-semibold">
                                                     <span
                                                         :class="{ 'text-secondary': child == '{{ $child->id }}' }">{{ $child->item_sub_name }}</span>
                                                     <span>{{ $child->items_count }}</span>
@@ -148,8 +149,6 @@
         </div>
 
         <div class="col-span-9">
-
-
             <x-sticky-table-wrapper>
                 <thead class="bg-gray-50">
                     <tr class="divide-x">

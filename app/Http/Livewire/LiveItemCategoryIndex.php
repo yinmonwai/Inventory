@@ -8,7 +8,8 @@ use Livewire\Component;
 
 class LiveItemCategoryIndex extends Component
 {
-    public $search = '';
+    public $searchCategory = '';
+    public $searchSubcategory = '';
     public $selectedItemMainId;
     public $rules = [
         'selectedItemMainId' => 'required|number',
@@ -26,6 +27,10 @@ class LiveItemCategoryIndex extends Component
         'itemSubUpdated' => '$refresh',
         'itemSubDeleted' => '$refresh',
     ];
+
+    function updatingSelectedItemMainId() {
+        $this->reset('searchCategory', 'searchSubcategory');
+    }
 
     function mount()
     {
@@ -45,10 +50,12 @@ class LiveItemCategoryIndex extends Component
         return view('livewire.live-item-category-index', [
             'categories' => ItemMain::select('id', 'item_main_name', 'item_main_code')
                 ->withCount('itemSubs')
+                ->where('item_main_name', 'like', '%' . $this->searchCategory . '%')
                 ->get(),
             'subCategories' => ItemSub::select('id', 'item_sub_name', 'item_sub_code')
                 ->withCount('items')
                 ->where('item_main_id', $this->selectedItemMainId)
+                ->where('item_sub_name', 'like', '%' . $this->searchSubcategory . '%')
                 ->get()
         ]);
     }
