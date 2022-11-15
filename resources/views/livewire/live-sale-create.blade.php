@@ -198,7 +198,7 @@
                 @endif
             </div>
 
-            <button type="submit" wire:click="save"
+            <button type="submit" @click="$wire.save().then(open).then($wire.redirectToHome())"
                     {{ $isDirty ? '' : 'disabled' }}
                     class="ml-3 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md disabled:bg-gray-300 disabled:text-gray-500 enabled:text-white enabled:bg-primary enabled:hover:bg-blue-900 focus:outline-none">
                 Save

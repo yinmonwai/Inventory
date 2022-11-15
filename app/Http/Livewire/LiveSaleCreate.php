@@ -64,6 +64,11 @@ class LiveSaleCreate extends Component
         'saleDetails.*.qty' => 'required|integer',
     ];
 
+    public function redirectToHome()
+    {
+        return redirect()->route('home');
+    }
+
     public function print()
     {
         $data = [];
@@ -95,7 +100,7 @@ class LiveSaleCreate extends Component
 
         $validatedSale = $this->validateSale();
 
-        DB::transaction(function () use ($validatedSale) {
+        return DB::transaction(function () use ($validatedSale) {
             $sale = Sale::create($validatedSale);
 
             foreach ($this->saleDetails as $detail) {
@@ -115,6 +120,7 @@ class LiveSaleCreate extends Component
             $this->resetExcept([ 'sale_id', 'customers', 'paymentTypes', 'saleDetails']);
             $this->loadComponentData($sale);
             $this->transactionCompleted = true;
+            return $this->print();
         });
     }
 
