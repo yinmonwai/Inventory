@@ -157,9 +157,11 @@ class LiveSaleEdit extends Component
                 // Credit :-(
                 if ($this->customerChanged) {
                     if ($this->original_customer_id) {
-                        Customer::find($this->original_customer_id)->decrement('current_credit_amt', $this->original_total);
+                        if (!$this->paymentTypeChanged) {
+                            Customer::find($this->original_customer_id)->decrement('current_credit_amt', $this->original_total);
+                        }
                     }
-                    Customer::find($this->customer_id)->increment('current_credit_amt', $diffInAmount);
+                    Customer::find($this->customer_id)->increment('current_credit_amt', $this->total);
                 } else {
                     if ($this->paymentTypeChanged) {
                         Customer::find($this->customer_id)->increment('current_credit_amt', $diffInAmount);
