@@ -22,17 +22,17 @@ class LiveCustomerCreate extends Component
         'customer.address' => 'nullable|string',
         'customer.credit_day' => 'nullable|integer',
         'customer.credit_amt' => 'nullable|numeric|between:0,999999999.99',
-        'customer.opening_credit_amt' => 'nullable|numeric|between:0,999999999.99',
-        'customer.current_credit_amt' => 'nullable|numeric|between:0,999999999.99',
+        // 'customer.opening_credit_amt' => 'nullable|numeric|between:0,999999999.99',
+        // 'customer.current_credit_amt' => 'nullable|numeric|between:0,999999999.99',
         'customer.created_user_id' => 'required|nullable'
     ];
 
     public function create()
     {
         $this->validate();
-        if (empty($this->customer->discount)) {
-            $this->customer->discount = 0;
-        }
+        // if (empty($this->customer->discount)) {
+        //     $this->customer->discount = 0;
+        // }
         $this->customer->save();
         $this->emit('customerCreated');
         $this->showCustomerCreateForm = false;

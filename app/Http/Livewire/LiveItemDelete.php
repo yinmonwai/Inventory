@@ -37,9 +37,4 @@ class LiveItemDelete extends Component
         $this->item = $item;
         $this->showItemDeleteModal = true;
     }
-
-    public function render()
-    {
-        return view('livewire.live-item-delete');
-    }
 }

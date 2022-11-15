@@ -10,40 +10,40 @@
             <div class="grid grid-cols-1 gap-x-6">
                 <div class="space-y-8 sm:space-y-5">
                     <div class="space-y-6 sm:space-y-1">
-                        <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
-                            <x-form-input-comp class="col-span-2" wire:model.defer="customer.customer_name"
+                        <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-5">
+                            <x-form-input-comp class="sm:col-span-3" wire:model.defer="customer.customer_name"
                                                label="Name*"
                                                for="customer.customer_name"
                                                type="text" />
-                            <x-form-input-comp class="col-span-2" wire:model.defer="customer.phone"
+                            <x-form-input-comp class="sm:col-span-2" wire:model.defer="customer.phone"
                                                label="Phone"
                                                for="customer.phone"
                                                type="tel" />
 
-                            <x-form-input-comp class="col-span-2" wire:model.defer="customer.email"
+                            <x-form-input-comp class="sm:col-span-2" wire:model.defer="customer.email"
                                                label="Email"
                                                for="customer.email"
                                                type="email" />
 
-                            <x-form-number-input-comp class="col-span-2" wire:model.defer="customer.credit_day"
+                            <x-form-number-input-comp class="sm:col-span-1" wire:model.defer="customer.credit_day"
                                                       label="Credit Day"
                                                       min="0"
                                                       for="customer.credit_day"
                                                       type="number" />
 
-                            <x-form-number-input-comp class="col-span-2" wire:model.defer="customer.credit_amt"
+                            <x-form-number-input-comp class="sm:col-span-2" wire:model.defer="customer.credit_amt"
                                                       label="Credit Amount"
                                                       min="0"
                                                       for="customer.credit_amt"
                                                       type="number" />
 
-                            <x-form-number-input-comp class="col-span-2" wire:model.defer="customer.current_credit_amt"
+                            {{-- <x-form-number-input-comp class="sm:col-span-2" wire:model.defer="customer.current_credit_amt"
                                                       label="Current Credit Amount"
                                                       min="0"
                                                       for="customer.current_credit_amt"
-                                                      type="number" />
+                                                      type="number" /> --}}
 
-                            <x-form-textarea-comp class="col-span-6" wire:model.defer="customer.address"
+                            <x-form-textarea-comp class="sm:col-span-5" wire:model.defer="customer.address"
                                                   label="Address"
                                                   rows="2"
                                                   for="customer.address"

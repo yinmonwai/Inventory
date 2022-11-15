@@ -4,6 +4,8 @@ namespace App\Http\Livewire;
 
 use App\Models\Item;
 use App\Models\ItemCategory;
+use App\Models\ItemMain;
+use App\Models\ItemSub;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Component;
 
@@ -12,6 +14,8 @@ class LiveItemEdit extends Component
     use AuthorizesRequests;
 
     public $itemCategories;
+    public $selectedItemMainId;
+    public $itemSubcategories = [];
     public $item;
     public $showItemEditForm = false;
 
@@ -21,13 +25,20 @@ class LiveItemEdit extends Component
     protected function rules()
     {
         return [
-            'item.item_category_id' => 'required|integer',
-            'item.item_code' => 'required|string|unique:items,item_code,'.$this->item->id,
+            'item.item_sub_id' => 'required|integer',
+            'item.item_code' => 'required|string|unique:items,item_code,' . $this->item->id,
             'item.item_name' => 'required|string',
             'item.unit' => 'required|string',
             'item.reorder' => 'required|integer',
+            'item.sales_price' => 'required|integer',
             'item.updated_user_id' => 'required|integer',
         ];
+    }
+
+    function updatingSelectedItemMainId($value)
+    {
+        unset($this->item->item_sub_id);
+        $this->itemSubcategories = ItemSub::select('id', 'item_sub_name')->where('item_main_id', $value)->get();
     }
 
     public function update()
@@ -49,7 +60,9 @@ class LiveItemEdit extends Component
         $this->resetValidation();
         $this->reset();
 
-        $this->itemCategories = ItemCategory::all('id', 'item_category_name');
+        $this->itemCategories = ItemMain::all('id', 'item_main_name');
+        $this->selectedItemMainId = ItemSub::find($item->item_sub_id)->itemMain->id;
+        $this->updatingSelectedItemMainId($this->selectedItemMainId);
         $this->item = $item;
 
         $this->showItemEditForm = true;

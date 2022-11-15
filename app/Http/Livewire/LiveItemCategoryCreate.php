@@ -2,7 +2,7 @@
 
 namespace App\Http\Livewire;
 
-use App\Models\ItemCategory;
+use App\Models\ItemMain;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Component;
 
@@ -13,10 +13,11 @@ class LiveItemCategoryCreate extends Component
     public $category;
     public $showItemCategoryCreateForm = false;
 
-    protected $listeners = ['createItemCategory'];
+    protected $listeners = ['createItemMain'];
 
     protected $rules = [
-        'category.item_category_name' => 'required|string',
+        'category.item_main_name' => 'required|string',
+        'category.item_main_code' => 'string|nullable',
         'category.created_user_id' => 'required|integer',
     ];
 
@@ -28,12 +29,12 @@ class LiveItemCategoryCreate extends Component
 
         $this->category->save();
 
-        $this->emit('itemCategoryCreated');
+        $this->emit('itemMainCreated');
 
         $this->showItemCategoryCreateForm = false;
     }
 
-    public function createItemCategory()
+    public function createItemMain()
     {
         // $this->authorize('create', ItemCategory::class);
 
@@ -41,13 +42,8 @@ class LiveItemCategoryCreate extends Component
 
         $this->reset();
 
-        $this->category = new ItemCategory();
+        $this->category = new ItemMain();
 
         $this->showItemCategoryCreateForm = true;
-    }
-
-    public function render()
-    {
-        return view('livewire.live-item-category-create');
     }
 }
