@@ -14,7 +14,7 @@ return new class () extends Migration {
     {
         Schema::create('sales', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('store_id')->constrained()->restrictOnDelete();
+            $table->foreignId('store_id')->constrained('store')->restrictOnDelete();
             $table->date('sale_date');
             $table->string('invoice_no')->index();
             $table->foreignId('customer_id')->nullable()->constrained()->restrictOnDelete();

@@ -49,7 +49,8 @@
                 </div>
 
                 <div class="flex-shrink-0 flex items-center justify-center px-4 h-16">
-                    <h1 class="text-white text-lg">{{ config('app.name') }}</h1>
+                    {{-- <h1 class="text-white text-lg">{{ config('app.name') }}</h1> --}}
+                    <h1 class="text-white text-lg">{{ app('Store')->store_name }}</h1>
                 </div>
 
                 <div class="my-6 flex-1 h-0 overflow-y-auto">
@@ -78,7 +79,8 @@
         <!-- Sidebar component, swap this element with another sidebar if you like -->
         <div class="flex items-center flex-shrink-0 px-4 h-16">
             {{-- <h1 class="text-white text-lg font-normal">KTV POS System</h1> --}}
-            <h1 class="text-white text-lg font-normal">{{ config('app.name') }}</h1>
+            {{-- <h1 class="text-white text-lg font-normal">{{ config('app.name') }}</h1> --}}
+            <h1 class="text-white text-lg font-normal">{{ app('Store')->store_name }}</h1>
         </div>
 
         <div class="flex flex-col flex-grow overflow-y-auto">

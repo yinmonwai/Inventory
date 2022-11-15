@@ -9,6 +9,7 @@ use App\Http\Livewire\LiveSaleEntry;
 use App\Http\Livewire\LiveSaleIndex;
 use App\Http\Livewire\LiveSalesDetailReport;
 use App\Http\Livewire\LiveSalesSummaryReport;
+use App\Http\Livewire\LiveUserView;
 use App\Models\Item;
 use App\Models\ItemCategory;
 use App\Models\ItemMain;
@@ -43,6 +44,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/reports/sales-details', LiveSalesDetailReport::class)->name('report.sales-detail');
     Route::get('/reports/sales-summary', LiveSalesSummaryReport::class)->name('report.sales-summary');
 
+    Route::get('/users', LiveUserView::class)->name('users');
+
     Route::get('/download/{file}', function ($file) {
         $path = storage_path("app/$file");
 
@@ -55,8 +58,7 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::get('/test', function () {
-    return Sale::with(['saleDetails.item', 'customer', 'paymentType'])->get();
-    return SaleDetail::with(['sale.customer', 'item'])->get();
+    // for testing
 });
 
 require __DIR__.'/auth.php';

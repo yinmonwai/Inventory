@@ -25,7 +25,7 @@ class DatabaseSeeder extends Seeder
         //     'email' => 'test@example.com',
         // ]);
 
-        $this->call(StoreTypeSeeder::class);
+        // $this->call(StoreTypeSeeder::class);
 
         $this->call(StoreSeeder::class);
 

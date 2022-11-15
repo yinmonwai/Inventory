@@ -228,7 +228,7 @@ class LiveSaleCreate extends Component
         $this->reset();
         $this->pushEmptyRow();
 
-        $this->store_id = session('store_id');
+        $this->store_id = app('Store')->store_id;
         $this->invoice_no = $this->getInvoiceNo();
         $this->sale_date = today()->toDateString();
         $this->payment_type_id = 1;

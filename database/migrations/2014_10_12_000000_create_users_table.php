@@ -14,7 +14,6 @@ return new class () extends Migration {
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('store_id')->constrained()->restrictOnDelete();
             $table->string('user_code')->unique();
             $table->string('name');
             $table->string('username')->unique();

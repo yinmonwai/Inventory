@@ -16,7 +16,6 @@ class UserSeeder extends Seeder
     public function run()
     {
         User::firstOrCreate([
-            'store_id' => 1,
             'name' => 'Zayar Tun',
             'user_code' => 'ZT',
             'username' => 'zayar-tun',

@@ -12,12 +12,14 @@ return new class () extends Migration {
      */
     public function up()
     {
-        Schema::create('stores', function (Blueprint $table) {
+        Schema::create('store', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('store_type_id')->constrained()->restrictOnDelete();
+            $table->unsignedInteger('store_id');
             $table->string('store_name');
-            $table->unsignedInteger('created_user_id');
-            $table->unsignedInteger('updated_user_id')->nullable();
+            $table->string('phone')->nullable();
+            $table->string('email')->nullable();
+            $table->string('address')->nullable();
+            $table->boolean('is_visible')->default(false);
             $table->timestamps();
         });
     }
@@ -29,6 +31,6 @@ return new class () extends Migration {
      */
     public function down()
     {
-        Schema::dropIfExists('stores');
+        Schema::dropIfExists('store');
     }
 };

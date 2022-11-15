@@ -191,6 +191,16 @@
                                  displayValue="{{ number_format($total, 0, '.', ',') }}" />
         </div>
 
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
         <div class="col-span-12 flex justify-between">
             <div class="flex font-extrabold h-full items-center text-red-400">
                 @if ($creditAmountWarning)
@@ -198,7 +208,14 @@
                 @endif
             </div>
 
-            <button type="submit" @click="$wire.save().then(open).then($wire.redirectToHome())"
+            <button type="submit"
+                    @click="$wire.save().then(result => {
+						if (result) {
+							open(result);
+							$wire.redirectToHome();
+						}
+					})"
+                    {{-- .then($wire.redirectToHome())" --}}
                     {{ $isDirty ? '' : 'disabled' }}
                     class="ml-3 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md disabled:bg-gray-300 disabled:text-gray-500 enabled:text-white enabled:bg-primary enabled:hover:bg-blue-900 focus:outline-none">
                 Save

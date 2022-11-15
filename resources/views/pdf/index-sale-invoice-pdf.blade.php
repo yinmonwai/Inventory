@@ -13,7 +13,7 @@
 </head>
 
 <body class="text-gray-700" style="background: white">
-    {{-- <x-header-mpdf appName="{{ config('app.name') }}" appAddress="{{ config('app.address') }}" /> --}}
+    <x-header-auto-mpdf />
 
     <div class="text-center mt-8">
         <p>Invoice</p>

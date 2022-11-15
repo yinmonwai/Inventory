@@ -4,6 +4,7 @@
     <x-nav-link :href="route('item.index')" :active="request()->routeIs('item.index')">Items</x-nav-link>
     <x-nav-link :href="route('customer.index')" :active="request()->routeIs('customer.index')">Customers</x-nav-link>
     <x-nav-link :href="route('report.sales-detail')" :active="request()->routeIs('report.sales-detail') || request()->routeIs('report.*')">Reports</x-nav-link>
+    <x-nav-link :href="route('users')" :active="request()->routeIs('users') || request()->routeIs('users.*')">Users</x-nav-link>
     {{-- @endcan --}}
     {{-- @can('view food and beverages')
         <x-nav-link :href="route('fnb.menu-view')" :active="request()->routeIs('fnb.menu-view') || request()->routeIs('fnb.*')">F&B</x-nav-link>
