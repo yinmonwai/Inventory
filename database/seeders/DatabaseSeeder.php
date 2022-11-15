@@ -57,9 +57,11 @@ class DatabaseSeeder extends Seeder
 
         $this->call(ItemSeeder::class);
 
-        Supplier::factory(20)->create();
+        // Supplier::factory(20)->create();
+        $this->call(SupplierSeeder::class);
 
-        Customer::factory(20)->create();
+        // Customer::factory(20)->create();
+        $this->call(CustomerSeeder::class);
 
         $this->call(CashBankTypeSeeder::class);
 
