@@ -19,6 +19,7 @@ class LiveUserEdit extends Component
     public $role;
     public $roles = [];
 
+    public $user_id;
     public $name;
     public $username;
     public $user_code;
@@ -86,6 +87,7 @@ class LiveUserEdit extends Component
         $this->reset();
 
         $this->fill($user);
+        $this->user_id = $user->id;
 
         // $this->user = $user->load('roles');
         $this->user = $user;

@@ -179,13 +179,13 @@
             <x-display-info-comp class="col-span-1" label="Sub Total"
                                  displayValue="{{ number_format($sub_total, 0, '.', ',') }}" />
 
-            <x-form-input-comp class="col-span-1" wire:model.lazy="discount_amount" label="Discount Amt %" for="discount"
+            <x-form-input-comp class="col-span-1" wire:model.lazy="discount_amount" label="Discount Amount" for="discount"
                                type="text" />
 
             <x-form-input-comp class="col-span-1" wire:model.lazy="tax" label="Tax %" for="tax"
                                type="text" />
 
-            <x-display-info-comp class="col-span-1" label="Tax Amt"
+            <x-display-info-comp class="col-span-1" label="Tax Amount"
                                  displayValue="{{ number_format($tax_amount, 0, '.', ',') }}" />
             <x-display-info-comp class="col-span-1" label="Total"
                                  displayValue="{{ number_format($total, 0, '.', ',') }}" />

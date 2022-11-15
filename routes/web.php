@@ -5,18 +5,10 @@ use App\Http\Livewire\LiveItemCategoryIndex;
 use App\Http\Livewire\LiveItemIndex;
 use App\Http\Livewire\LiveSaleCreate;
 use App\Http\Livewire\LiveSaleEdit;
-use App\Http\Livewire\LiveSaleEntry;
 use App\Http\Livewire\LiveSaleIndex;
 use App\Http\Livewire\LiveSalesDetailReport;
 use App\Http\Livewire\LiveSalesSummaryReport;
 use App\Http\Livewire\LiveUserView;
-use App\Models\Item;
-use App\Models\ItemCategory;
-use App\Models\ItemMain;
-use App\Models\MainItemCategory;
-use App\Models\Sale;
-use App\Models\SaleDetail;
-use Illuminate\Broadcasting\Broadcasters\AblyBroadcaster;
 use Illuminate\Support\Facades\Route;
 
 /*

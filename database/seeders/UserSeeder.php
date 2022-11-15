@@ -19,7 +19,7 @@ class UserSeeder extends Seeder
             'name' => 'Zayar Tun',
             'user_code' => 'ZT',
             'username' => 'zayar-tun',
-            'gender' => 'male',
+            'gender' => 'Male',
             'nrc' => '12/ABC(N)123456',
             'dob' => '1982-06-29',
             'email' => 'zay@exm.com',

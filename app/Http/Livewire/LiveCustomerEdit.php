@@ -30,6 +30,18 @@ class LiveCustomerEdit extends Component
     public function update()
     {
         $this->validate();
+        if (empty($this->customer->credit_day)) {
+            $this->customer->credit_day = null;
+        }
+
+        if (empty($this->customer->credit_amt)) {
+            $this->customer->credit_amt = 0;
+        }
+
+        if (empty($this->customer->current_credit_amt)) {
+            $this->customer->current_credit_amt = 0;
+        }
+
         $this->customer->update();
         $this->emit('customerUpdated');
         $this->showCustomerEditForm = false;

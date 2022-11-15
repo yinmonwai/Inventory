@@ -30,9 +30,9 @@ class LiveCustomerCreate extends Component
     public function create()
     {
         $this->validate();
-        // if (empty($this->customer->discount)) {
-        //     $this->customer->discount = 0;
-        // }
+        if (empty($this->customer->credit_amt)) {
+            $this->customer->credit_amt = 0;
+        }
         $this->customer->save();
         $this->emit('customerCreated');
         $this->showCustomerCreateForm = false;
