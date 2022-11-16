@@ -1,18 +1,14 @@
 <?php
 
-use App\Http\Livewire\LiveCustomerIndex;
-use App\Http\Livewire\LiveItemCategoryIndex;
-use App\Http\Livewire\LiveItemIndex;
-use App\Http\Livewire\LivePurchaseCreate;
-use App\Http\Livewire\LivePurchaseEdit;
-use App\Http\Livewire\LivePurchaseIndex;
-use App\Http\Livewire\LiveItemPriceIndex;
-use App\Http\Livewire\LiveSaleCreate;
-use App\Http\Livewire\LiveSaleEdit;
-use App\Http\Livewire\LiveSaleIndex;
-use App\Http\Livewire\LiveSalesDetailReport;
-use App\Http\Livewire\LiveSalesSummaryReport;
-use App\Http\Livewire\LiveUserView;
+use App\Http\Livewire\Customer;
+use App\Http\Livewire\ItemMain;
+use App\Http\Livewire\Item;
+use App\Http\Livewire\Purchase;
+use App\Http\Livewire\ItemPrice;
+use App\Http\Livewire\Sale;
+use App\Http\Livewire\SalesDetailReport;
+use App\Http\Livewire\SalesSummaryReport;
+use App\Http\Livewire\User;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -27,25 +23,25 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::middleware('auth')->group(function () {
-    Route::get('/', LiveSaleIndex::class)->name('home');
-    Route::get('/sale/create', LiveSaleCreate::class)->name('home.create');
-    Route::get('/sale/{sale}/edit', LiveSaleEdit::class)->name('home.edit');
+    Route::get('/', Sale\Index::class)->name('home');
+    Route::get('/sale/create', Sale\Create::class)->name('home.create');
+    Route::get('/sale/{sale}/edit', Sale\Edit::class)->name('home.edit');
 
 
-    Route::get('/purchase', LivePurchaseIndex::class)->name('purchase.index');
-    Route::get('/purchase/create', LivePurchaseCreate::class)->name('purchase.create');
-    Route::get('/purchase/{purchase}/edit', LivePurchaseEdit::class)->name('purchase.edit');
+    Route::get('/purchase', Purchase\Index::class)->name('purchase.index');
+    Route::get('/purchase/create', Purchase\Create::class)->name('purchase.create');
+    Route::get('/purchase/{purchase}/edit', Purchase\Edit::class)->name('purchase.edit');
 
-    Route::get('/items', LiveItemIndex::class)->name('item.index');
-    Route::get('/items/categories', LiveItemCategoryIndex::class)->name('item.category.index');
-    Route::get('/items/prices', LiveItemPriceIndex::class)->name('item.price.index');
+    Route::get('/items', Item\Index::class)->name('item.index');
+    Route::get('/items/categories', ItemMain\Index::class)->name('item.category.index');
+    Route::get('/items/prices', ItemPrice::class)->name('item.price.index');
 
-    Route::get('/customers', LiveCustomerIndex::class)->name('customer.index');
+    Route::get('/customers', Customer\Index::class)->name('customer.index');
 
-    Route::get('/reports/sales-details', LiveSalesDetailReport::class)->name('report.sales-detail');
-    Route::get('/reports/sales-summary', LiveSalesSummaryReport::class)->name('report.sales-summary');
+    Route::get('/reports/sales-details', SalesDetailReport::class)->name('report.sales-detail');
+    Route::get('/reports/sales-summary', SalesSummaryReport::class)->name('report.sales-summary');
 
-    Route::get('/users', LiveUserView::class)->name('users');
+    Route::get('/users', User\Index::class)->name('users');
 
     Route::get('/download/{file}', function ($file) {
         $path = storage_path("app/$file");

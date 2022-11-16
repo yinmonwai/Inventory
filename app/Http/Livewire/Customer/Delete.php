@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Http\Livewire\Customer;
+
+use App\Models\Customer;
+use Illuminate\Database\QueryException;
+use Livewire\Component;
+
+class Delete extends Component
+{
+    public $customer;
+    public $showCustomerDeleteModal = false;
+
+    protected $listeners = ['deleteCustomer'];
+
+    public function delete()
+    {
+        try {
+            $this->customer->delete();
+            $this->emit('customerDeleted');
+            $this->showCustomerDeleteModal = false;
+        } catch (QueryException $queryException) {
+            $this->showCustomerDeleteModal = false;
+            $this->dispatchBrowserEvent('failure-notify', ['title' => "Customer Delete Unsuccessful", 'body' => "Cannot delete customer cause other related data exist. Please delete related data first to delete this category."]);
+        } catch (\Exception $exception) {
+            dd(get_class($exception));
+        }
+    }
+
+    public function deleteCustomer(Customer $customer)
+    {
+        $this->customer = $customer;
+        $this->showCustomerDeleteModal = true;
+    }
+
+    public function render()
+    {
+        return view('livewire.customer.delete');
+    }
+}
