@@ -26,6 +26,8 @@ class LiveSaleIndex extends Component
         $data['discount_amount'] = $sale->discount_amount;
         $data['tax_amount'] = $sale->tax_amount;
         $data['total'] = $sale->total;
+        $data['payment'] = $sale->payment;
+        $data['balance'] = $sale->total - $sale->payment;
         $data['saleDetails'] = $sale->saleDetails;
 
         return $this->printToPDF('pdf.index-sale-invoice-pdf', $data, today()->toDateString(), "Invoice_{$sale->invoice_no}", 'P', 'A5');

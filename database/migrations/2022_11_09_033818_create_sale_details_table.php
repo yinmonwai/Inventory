@@ -16,8 +16,10 @@ return new class () extends Migration {
             $table->id();
             $table->foreignId('sale_id')->constrained()->cascadeOnDelete();
             $table->foreignId('item_id');
+            $table->bigInteger('original_price');
             $table->bigInteger('price');
             $table->float('qty');
+            $table->bigInteger('discount_amount')->default(0);
             $table->timestamps();
         });
     }

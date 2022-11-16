@@ -14,7 +14,7 @@ return new class () extends Migration {
     {
         Schema::create('store_types', function (Blueprint $table) {
             $table->id();
-            $table->string('store_type_name')->comment('Store, Sales Center');
+            $table->string('store_type_name')->comment('Main, Branch');
             $table->timestamps();
         });
     }

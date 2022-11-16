@@ -57,6 +57,7 @@
                             <x-th-slim-with-align align="center" width="150px">Price</x-th-slim-with-align>
                             <x-th-slim-with-align align="center" width="100px">Qty</x-th-slim-with-align>
                             <x-th-slim-with-align align="center" width="150px">Amount</x-th-slim-with-align>
+                            <x-th-slim-with-align align="center" width="150px">Discount</x-th-slim-with-align>
                             <x-th-slim-with-align align="center" width="60px">
                                 <button type="button"
                                         wire:click="addNewRowToBottom()"
@@ -114,12 +115,21 @@
                                 <x-td-input>
                                     <input x-ref="qtyInput" type="text" wire:model.lazy="saleDetails.{{ $index }}.qty"
                                            onfocus="this.select()"
-                                           @keydown.enter="$wire.addNewRow('{{ $index }}').then(result => result ? '' : $focus.focus($refs.codeInput))"
+                                           @keydown.enter="$focus.focus($refs.discInput)"
                                            class="text-right border-none focus:ring-transparent px-4 ring-0 w-full">
                                 </x-td-input>
+
                                 <x-td-slim-with-align align="right">
                                     {{ !empty($detail['qty']) ? $detail['qty'] * $detail['price'] : $detail['price'] }}
                                 </x-td-slim-with-align>
+
+                                <x-td-input>
+                                    <input x-ref="discInput" type="text"
+                                           wire:model.lazy="saleDetails.{{ $index }}.discount_amount"
+                                           onfocus="this.select()"
+                                           @keydown.enter="$wire.addNewRow('{{ $index }}').then(result => result ? '' : $focus.focus($refs.codeInput))"
+                                           class="text-right border-none focus:ring-transparent px-4 ring-0 w-full">
+                                </x-td-input>
 
                                 <x-td-slim-nopadding align="center">
                                     {{-- @if ($detail['item_code']) --}}
@@ -145,7 +155,7 @@
         <div
              x-on:mouseenter="scope = false"
              x-on:mouseleave="scope = true"
-             class="col-span-12 grid grid-cols-7 space-x-3">
+             class="col-span-12 grid grid-cols-8 space-x-3">
             <div class="col-span-2">
                 @if ($customer_id)
                     <div class="col-span-2 w-full">
@@ -177,6 +187,10 @@
                                  displayValue="{{ number_format($tax_amount, 0, '.', ',') }}" />
             <x-display-info-comp class="col-span-1" label="Total"
                                  displayValue="{{ number_format($total, 0, '.', ',') }}" />
+
+            <x-form-input-with-disable-comp class="col-span-1" wire:model.lazy="payment" label="Payment" for="payment"
+                                            isDisabled="{{ $payment_type_id == 2 ? '' : 'disabled' }}"
+                                            type="text" />
         </div>
 
         <div class="col-span-12 flex justify-between">
@@ -236,7 +250,7 @@
         </div>
     </div>
 
-    {{-- @if ($errors->any())
+    @if ($errors->any())
         <div class="alert alert-danger">
             <ul>
                 @foreach ($errors->all() as $error)
@@ -244,5 +258,5 @@
                 @endforeach
             </ul>
         </div>
-    @endif --}}
+    @endif
 </x-page-layout>

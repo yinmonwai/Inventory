@@ -14,6 +14,7 @@ return new class () extends Migration {
     {
         Schema::create('store', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('store_type_id')->constrained()->restrictOnDelete();
             $table->unsignedInteger('store_id');
             $table->string('store_name');
             $table->string('phone')->nullable();

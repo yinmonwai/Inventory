@@ -16,6 +16,7 @@ class StoreSeeder extends Seeder
     public function run()
     {
         Store::create([
+            'store_type_id' => 2,
             'store_id' => 1,
             'store_name' => 'Store 1',
             'phone' => fake()->phoneNumber,

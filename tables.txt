@@ -16,11 +16,11 @@
 #Permission ->
 
 <<Entry>>
-#Sales -> id, store_id, date, invoice_no, customer_id, sub_total, discount, discount_amount, tax, tax_amount, total, due_date, is_paid, payment_date, payment_type_id, cash_bank_id
+#Sales -> id, store_id, date, invoice_no, customer_id, sub_total, discount, discount_amount, tax, tax_amount, total, due_date, is_paid, payment_date, payment_type_id, payment
 #SalesDetail -> id, sales_id, item_id, price, qty
 
 
-#Purchase -> id, store_id, date, invoice_no, supplier_id, sub_total, discount, amount, due_date, is_paid, payment_date, payment_type_id, cash_bank_id
+#Purchase -> id, store_id, date, invoice_no, supplier_id, sub_total, discount, amount, due_date, is_paid, payment_date, payment_type_id,
 #PurchaseDetail -> id, purchase_id, item_id, price, qty
 #StockOut -> id, store_id, date, item_id, price, qty, stockout_type_id, remark
 #StockTransfer -> id, from_store_id, to_store_id, item_id, qty

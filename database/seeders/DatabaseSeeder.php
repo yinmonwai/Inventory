@@ -30,23 +30,27 @@ class DatabaseSeeder extends Seeder
 
         if ($this->command->confirm('Set store with default data?', true)) {
             $this->command->call('migrate:fresh');
+            $this->call(StoreTypeSeeder::class);
             $this->call(StoreSeeder::class);
         } else {
             $this->command->call('migrate:fresh');
+            $isBranch = $this->command->confirm('Is store type is "Branch"?', true);
             $store_id = $this->command->ask('Enter Store Id:');
             $store_name = $this->command->ask('Name:');
             $phone = $this->command->ask('Phone:');
             $email = $this->command->ask('Email:');
             $address = $this->command->ask('Address:');
-            $is_visible = $this->command->ask('Store Detail Visible?', true);
+            $is_visible = $this->command->confirm('Store Detail Visible?', true);
 
+            $this->call(StoreTypeSeeder::class);
             Store::create([
+                'store_type_id' => $isBranch ? 2 : 1,
                 'store_id' => $store_id,
                 'store_name' =>$store_name,
                 'phone' => $phone,
                 'email' => $email,
                 'address' => $address,
-                'is_visible' => $is_visible
+                'is_visible' => $is_visible ? true : false,
             ]);
         }
 

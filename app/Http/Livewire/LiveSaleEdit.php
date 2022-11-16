@@ -41,10 +41,12 @@ class LiveSaleEdit extends Component
     public $sub_total = 0;
     public $discount = 0;
     public $discount_amount = 0;
-    public $tax = 5;
+    public $tax = 0;
     public $tax_amount = 0;
     public $total = 0;
     public $original_total = 0;
+    public $payment = 0;
+    public $original_payment = 0;
     public $created_user_id;
     public $updated_user_id;
 
@@ -69,8 +71,10 @@ class LiveSaleEdit extends Component
 
     protected $rules = [
         'saleDetails.*.item_code' => 'required|string',
+        'saleDetails.*.original_price' => 'required|numeric|between:0,999999999.99',
         'saleDetails.*.price' => 'required|numeric|between:0,999999999.99',
         'saleDetails.*.qty' => 'required|integer',
+        'saleDetails.*.discount_amount' => 'required|numeric',
     ];
 
     public function print()
@@ -80,9 +84,11 @@ class LiveSaleEdit extends Component
         $data['customer_name'] = $this->customer_name;
         $data['date'] = $this->sale_date;
         $data['sub_total'] = $this->sub_total;
-        $data['discount_amount'] = $this->discount_amount;
+        $data['discount_amount'] = ($this->discount_amount + $this->saleDetailTotalDiscount()) * -1;
         $data['tax_amount'] = $this->tax_amount;
         $data['total'] = $this->total;
+        $data['payment'] = $this->payment;
+        $data['balance'] = $this->total - $this->payment;
         $data['saleDetails'] = $this->saleDetails;
 
         return $this->printToPDF('pdf.sale-invoice-pdf', $data, today()->toDateString(), "Invoice_{$this->invoice_no}", 'P', 'A5');
@@ -108,8 +114,9 @@ class LiveSaleEdit extends Component
             if (count($updatableSaleDetails) > 0) {
                 foreach ($updatableSaleDetails as $detail) {
                     SaleDetail::find($detail['sale_detail_id'])->update([
-                        'qty' => $detail['qty'],
                         'price' => $detail['price'],
+                        'qty' => $detail['qty'],
+                        'discount_amount' => $detail['discount_amount'],
                     ]);
                     Item::find($detail['item_id'])->increment('current_qty', ($detail['original_qty'] - $detail['qty']));
                 }
@@ -121,8 +128,10 @@ class LiveSaleEdit extends Component
                     SaleDetail::create([
                         'sale_id' => $this->sale_id,
                         'item_id' => $detail['item_id'],
+                        'original_price' => $detail['original_price'],
                         'price' => $detail['price'],
                         'qty' => $detail['qty'],
+                        'discount_amount' => $detail['discount_amount'],
                     ]);
 
                     Item::find($detail['item_id'])->decrement('current_qty', $detail['qty']);
@@ -140,28 +149,30 @@ class LiveSaleEdit extends Component
 
             $diffInAmount = 0;
             if ($this->total > $this->original_total) {
-                $diffInAmount = $this->total - $this->original_total;
+                $da = $this->total - $this->original_total;
+                $diffInAmount = $da - $this->payment;
             } elseif ($this->total < $this->original_total) {
-                $diffInAmount = ($this->original_total - $this->total) * -1;
+                $da = $this->original_total - $this->total;
+                $diffInAmount = ($da - $this->payment) * -1;
             } else {
-                $diffInAmount = $this->total;
+                $diffInAmount = $this->total - $this->payment;
             }
 
 
             if ($this->payment_type_id == 1) {
                 // Cash :-)
                 if ($this->paymentTypeChanged) {
-                    Customer::find($this->original_customer_id)->decrement('current_credit_amt', $this->original_total);
+                    Customer::find($this->original_customer_id)->decrement('current_credit_amt', $this->original_total - $this->original_payment);
                 }
             } else {
                 // Credit :-(
                 if ($this->customerChanged) {
                     if ($this->original_customer_id) {
                         if (!$this->paymentTypeChanged) {
-                            Customer::find($this->original_customer_id)->decrement('current_credit_amt', $this->original_total);
+                            Customer::find($this->original_customer_id)->decrement('current_credit_amt', $this->original_total - $this->original_payment);
                         }
                     }
-                    Customer::find($this->customer_id)->increment('current_credit_amt', $this->total);
+                    Customer::find($this->customer_id)->increment('current_credit_amt', $this->total - $this->payment);
                 } else {
                     if ($this->paymentTypeChanged) {
                         Customer::find($this->customer_id)->increment('current_credit_amt', $diffInAmount);
@@ -238,7 +249,6 @@ class LiveSaleEdit extends Component
     }
 
 
-
     public function updatedSaleDetails($val, $key)
     {
         $exploded = explode('.', $key);
@@ -255,6 +265,13 @@ class LiveSaleEdit extends Component
             };
         }
 
+        if ($this->editingKey === 'discount_amount') {
+            if (empty($val) || !is_numeric($val)) {
+                $this->saleDetails[$this->editingIndex]['discount_amount'] = 0;
+            } else {
+                $this->saleDetails[$this->editingIndex]['discount_amount'] = $this->saleDetails[$this->editingIndex]['discount_amount'] * -1;
+            };
+        }
 
         $this->isDirty = true;
         $this->updateAmountAndTotal();
@@ -342,8 +359,8 @@ class LiveSaleEdit extends Component
                 $filteringIds = array_filter($new, fn ($item) => !empty($item));
             }
             $this->items = Item::where(function ($query) {
-                $query->where('item_code', 'like', '%' .$this->itemSearch. '%')
-                ->orWhere('item_name', 'like', '%' . $this->itemSearch . '%');
+                $query->where('item_code', 'like', $this->itemSearch. '%')
+                ->orWhere('item_name', 'like', $this->itemSearch . '%');
             })
                 ->whereNotIn('id', $filteringIds)
                 ->get();
@@ -361,8 +378,10 @@ class LiveSaleEdit extends Component
         $this->saleDetails[$this->editingIndex]['item_code'] = $item->item_code;
         $this->saleDetails[$this->editingIndex]['item_name'] = $item->item_name;
         $this->saleDetails[$this->editingIndex]['unit'] = $item->unit;
+        $this->saleDetails[$this->editingIndex]['original_price'] = $item->sales_price;
         $this->saleDetails[$this->editingIndex]['price'] = $item->sales_price;
         $this->saleDetails[$this->editingIndex]['qty'] = 1;
+        $this->saleDetails[$this->editingIndex]['discount_amount'] = 0;
         $this->reset('itemSearch');
         $this->updateAmountAndTotal();
         return true;
@@ -376,8 +395,10 @@ class LiveSaleEdit extends Component
             'item_code' => '',
             'item_name' => '',
             'unit' => '',
+            'original_price' => 0,
             'price' => 0,
             'qty' => 0,
+            'discount_amount' => 0,
         ]);
     }
 
@@ -389,12 +410,17 @@ class LiveSaleEdit extends Component
         $this->sub_total = 0;
         $this->total = 0;
         foreach ($this->saleDetails	as  $pd) {
-            $this->sub_total+= ($pd['price'] * $pd['qty']);
+            $this->sub_total+= ($pd['price'] * $pd['qty']) + $pd['discount_amount'];
         }
 
         $this->tax_amount = round(($this->sub_total * $this->tax) / 100);
 
         $this->total = ($this->sub_total + $this->tax_amount) - $this->discount_amount;
+
+        if ($this->payment_type_id == 1) {
+            $this->payment = $this->total;
+        }
+
         $this->checkAndNotifyOnCustomerCredit();
     }
 
@@ -439,6 +465,7 @@ class LiveSaleEdit extends Component
             'tax' => 'required|numeric|between:0,999999999.99',
             'tax_amount' => 'required|numeric|between:0,999999999.99',
             'total' => 'required|numeric|between:0,999999999.99',
+            'payment' => 'required|numeric|between:0,999999999.99',
             'is_paid' => 'required|boolean',
             'created_user_id' => 'nullable|numeric',
             'updated_user_id' => 'nullable|numeric',
@@ -467,8 +494,10 @@ class LiveSaleEdit extends Component
                 'item_code' => $detail->item->item_code,
                 'item_name' => $detail->item->item_name,
                 'unit' => $detail->item->unit,
+                'original_price' => $detail->original_price,
                 'price' => $detail->price,
                 'qty' => $detail->qty,
+                'discount_amount' => $detail->discount_amount,
                 'original_qty' => $detail->qty,
             ]);
         }
@@ -481,9 +510,19 @@ class LiveSaleEdit extends Component
         $this->original_customer_id = $sale->customer_id;
         $this->original_payment_type_id = $sale->payment_type_id;
         $this->original_total = $sale->total;
+        $this->original_payment = $sale->payment;
         $this->loadSaleDetails($sale);
         if ($sale->customer_id) {
             $this->fill(Customer::find($sale->customer_id));
         }
+    }
+
+    protected function saleDetailTotalDiscount()
+    {
+        $td = 0;
+        foreach ($this->saleDetails as $detail) {
+            $td += $detail['discount_amount'];
+        }
+        return $td * -1;
     }
 }

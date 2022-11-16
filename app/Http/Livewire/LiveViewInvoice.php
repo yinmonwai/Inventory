@@ -38,6 +38,7 @@ class LiveViewInvoice extends Component
     public $tax = 5;
     public $tax_amount = 0;
     public $total = 0;
+    public $payment = 0;
     public $created_user_id;
     public $updated_user_id;
 
@@ -59,9 +60,11 @@ class LiveViewInvoice extends Component
         $data['customer_name'] = $this->customer_name;
         $data['date'] = $this->sale_date;
         $data['sub_total'] = $this->sub_total;
-        $data['discount_amount'] = $this->discount_amount;
+        $data['discount_amount'] = ($this->discount_amount + $this->saleDetailTotalDiscount()) * -1;
         $data['tax_amount'] = $this->tax_amount;
         $data['total'] = $this->total;
+        $data['payment'] = $this->payment;
+        $data['balance'] = $this->total - $this->payment;
         $data['saleDetails'] = $this->saleDetails;
 
         return $this->printToPDF('pdf.sale-invoice-pdf', $data, today()->toDateString(), "Invoice_{$this->invoice_no}", 'P', 'A5');
@@ -110,8 +113,18 @@ class LiveViewInvoice extends Component
                 'unit' => $detail->item->unit,
                 'price' => $detail->price,
                 'qty' => $detail->qty,
+                'discount_amount' => $detail->discount_amount,
                 'original_qty' => $detail->qty,
             ]);
         }
+    }
+
+    protected function saleDetailTotalDiscount()
+    {
+        $td = 0;
+        foreach ($this->saleDetails as $detail) {
+            $td += $detail['discount_amount'];
+        }
+        return $td * -1;
     }
 }

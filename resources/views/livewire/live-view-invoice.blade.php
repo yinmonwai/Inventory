@@ -100,7 +100,7 @@
                                             <x-th-slim-with-align align="center" width="150px">Price</x-th-slim-with-align>
                                             <x-th-slim-with-align align="center" width="100px">Qty</x-th-slim-with-align>
                                             <x-th-slim-with-align align="center" width="150px">Amount</x-th-slim-with-align>
-
+                                            <x-th-slim-with-align align="center" width="150px">Discount</x-th-slim-with-align>
                                         </tr>
                                     </thead>
                                     <tbody
@@ -124,6 +124,10 @@
 
                                                 <x-td-slim-with-align align="right">
                                                     {{ $detail['qty'] * $detail['price'] }}
+                                                </x-td-slim-with-align>
+
+                                                <x-td-slim-with-align align="right">
+                                                    {{ $detail['discount_amount'] }}
                                                 </x-td-slim-with-align>
                                             </tr>
                                         @endforeach
@@ -171,6 +175,16 @@
                                                 <div
                                                      class="bg-gray-100 block border border-gray-300 py-2 px-3 overflow-hidden rounded-md shadow-sm sm:text-sm text-gray-500 w-full">
                                                     <span>{{ number_format($total, 0, '.', ',') }}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-span-2">
+                                            <label class="block text-sm font-medium text-gray-700">Payment</label>
+                                            <div class="mt-1">
+                                                <div
+                                                     class="bg-gray-100 block border border-gray-300 py-2 px-3 overflow-hidden rounded-md shadow-sm sm:text-sm text-gray-500 w-full">
+                                                    <span>{{ number_format($payment, 0, '.', ',') }}</span>
                                                 </div>
                                             </div>
                                         </div>

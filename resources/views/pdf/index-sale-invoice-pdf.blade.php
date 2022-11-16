@@ -82,7 +82,9 @@
             </tr>
             <tr style="border: none">
                 <x-td-mpdf style="border: none" colspan="4" align="right"> Discount:</x-td-mpdf>
-                <x-td-mpdf style="border: none" align="right">{{ number_format($data['discount_amount'], 0, '.', ',') }}</x-td-mpdf>
+                <x-td-mpdf style="border: none" align="right">
+                    {{ number_format(($data['discount_amount'] + $data['saleDetails']->sum('discount_amount') * -1) * -1, 0, '.', ',') }}
+                </x-td-mpdf>
             </tr>
             <tr style="">
                 <x-td-mpdf style="border: none" colspan="4" align="right">Tax:</x-td-mpdf>
@@ -93,6 +95,17 @@
             <tr style="border: none">
                 <x-td-mpdf style="border: none" colspan="4" align="right">Total:</x-td-mpdf>
                 <x-td-mpdf style="border: none" align="right">{{ number_format($data['total'], 0, '.', ',') }}
+                </x-td-mpdf>
+            </tr>
+            <tr style="">
+                <x-td-mpdf style="border: none" colspan="4" align="right">Payment:</x-td-mpdf>
+                <x-td-mpdf style="border-top: none; border-right: none; border-left: none" align="right">
+                    {{ number_format($data['payment'], 0, '.', ',') }}
+                </x-td-mpdf>
+            </tr>
+            <tr style="border: none">
+                <x-td-mpdf style="border: none" colspan="4" align="right">Balance:</x-td-mpdf>
+                <x-td-mpdf style="border: none" align="right">{{ number_format($data['balance'], 0, '.', ',') }}
                 </x-td-mpdf>
             </tr>
         </tbody>

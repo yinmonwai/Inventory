@@ -79,9 +79,5 @@
     </x-sticky-table-wrapper>
 
 
-    <livewire:live-sale-entry />
-    {{-- <livewire:live-sale-create /> --}}
-    {{-- <livewire:live-sale-edit /> --}}
     <livewire:live-sale-delete />
-
 </x-page-layout>

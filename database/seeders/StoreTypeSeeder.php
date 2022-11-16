@@ -16,10 +16,10 @@ class StoreTypeSeeder extends Seeder
     public function run()
     {
         StoreType::create([
-            'store_type_name' => 'Store'
+            'store_type_name' => 'Main'
         ]);
         StoreType::create([
-            'store_type_name' => 'Sales Center'
+            'store_type_name' => 'Branch'
         ]);
     }
 }
