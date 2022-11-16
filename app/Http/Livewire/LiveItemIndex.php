@@ -15,7 +15,7 @@ class LiveItemIndex extends Component
     use WithPrinting;
 
     public $search = '';
-    public $selectedItemCategoryId;
+    public $allCount = 0;
     public $items;
     public $mainItemCategories;
     public $reorderOnly = false;
@@ -46,11 +46,11 @@ class LiveItemIndex extends Component
     {
         $date = now()->format('Y-m-d');
         $data = [
-            'list_type' => $this->reorderOnly ? 'Reorder Only' : 'All Items',
-            'data' => $this->items,
+            'list_type' => $this->reorderOnly ? 'Reorder' : 'All',
+            'items' => $this->items,
         ];
 
-        return $this->printToPDF('pdf.items-list-pdf', $data, $date, 'Items-List', 'P');
+        return $this->printToPDF('pdf.items-list-pdf', $data, $date, 'Items-List', 'L');
     }
 
     public function switchChildCategory($id)
@@ -58,6 +58,7 @@ class LiveItemIndex extends Component
         $this->childCategoryId = $id;
         $this->selectedCategoryId = $id;
         $this->selectedCategoryTypeIsParent = false;
+        $this->parentCategoryId = ItemSub::find($id)->itemMain->id;
     }
 
     public function switchParentCategory($id)
@@ -75,35 +76,38 @@ class LiveItemIndex extends Component
 
     public function mount()
     {
-        $this->loadCategories();
-        $this->parentCategoryId = $this->mainItemCategories->first()->id;
+        $this->allCount = $this->loadCategories();
+    }
+
+    function updatingParentCategoryId($v)
+    {
+        if ($v === null) {
+            $this->childCategoryId = $this->selectedCategoryId = null;
+        }
     }
 
     public function render()
     {
         $ids = [];
-        if ($this->selectedCategoryTypeIsParent) {
+        if ($this->parentCategoryId && $this->selectedCategoryTypeIsParent) {
             $ids = ItemMain::find($this->parentCategoryId)->itemSubs->pluck('id');
-        } else {
+        } else if ($this->selectedCategoryId) {
             array_push($ids, $this->selectedCategoryId);
         }
 
-
-        $this->items =  Item::when(strlen($this->search) >= 2 ? $this->search : false, function ($query) {
+        $this->items =  Item::when($this->search && strlen($this->search) >= 2, function ($query) {
             $query->where(function ($query) {
-                $query->where('item_code', $this->search);
+                $query->where('item_code', 'like', $this->search . '%');
                 $query->orWhere('item_name', 'like', '%' . $this->search . '%');
             });
         })
-        ->when($this->reorderOnly, function ($query) {
-            $query->whereColumn('current_qty', '<=', 'reorder');
-        })
-        ->when($this->selectedItemCategoryId, function ($query) {
-            $query->where('item_category_id', $this->selectedItemCategoryId);
-        })
-        ->whereIn('item_sub_id', $ids)
-        ->orderBy('item_name')
-        ->get();
+            ->when($this->reorderOnly, function ($query) {
+                $query->whereColumn('current_qty', '<=', 'reorder');
+            })
+            ->when(count($ids), fn ($q) => $q->whereIn('item_sub_id', $ids))
+            ->orderBy('item_name')
+            // ->take(10)
+            ->get();
 
         return view('livewire.live-item-index');
     }
@@ -111,17 +115,19 @@ class LiveItemIndex extends Component
     public function loadCategories()
     {
         $itemMains = ItemMain::select('id', 'item_main_name')
-        ->with(['itemSubs' => function ($query) {
-            $query->select('id', 'item_main_id', 'item_sub_name')
-            ->withCount('items');
-        }])->get();
+            ->with(['itemSubs' => function ($query) {
+                $query->select('id', 'item_main_id', 'item_sub_name')
+                    ->withCount('items');
+            }])->get();
+
+        $count = 0;
 
         foreach ($itemMains as $itemMain) {
-            $itemMain->items_count = $itemMain->itemSubs->sum('items_count');
+            $count += $itemMain->items_count = $itemMain->itemSubs->sum('items_count');
         }
 
         $this->mainItemCategories = $itemMains;
-
+        return $count;
 
 
         // $mainCategories = MainItemCategory::select('id', 'main_item_category_name')

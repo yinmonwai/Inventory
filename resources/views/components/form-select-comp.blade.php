@@ -1,5 +1,5 @@
-@props(['label', 'for', 'options', 'optionValue' => 'name', 'optionDisplay' => 'name', 'hasBlankOption' => true, 'isDisabled' => false])
-<div {{ $attributes->only('class') }}>
+@props(['label', 'for', 'options', 'optionValue' => 'name', 'optionDisplay' => 'name', 'blankOption' => '', 'isDisabled' => false])
+<div {{ $attributes->only('class') }} {{ $attributes->whereStartsWith('x-') }}>
     <div class="flex items-center space-x-3">
         <label for="{{ $for }}" class="block text-sm font-medium text-gray-700"> {{ $label }} </label>
     </div>
@@ -18,12 +18,12 @@
                         'border-red-400 z-10' => $errors->has($for),
                         'border-gray-300' => !$errors->has($for),
                     ])>
-                @if ($hasBlankOption)
-                    <option value=""></option>
+                @if ($blankOption)
+                    <option value="">{{ $blankOption }}</option>
                 @endif
                 @foreach ($options as $key => $option)
-                    <option value="{{ $option->$optionValue }}" wire:key="{{ $option->$optionValue . '-' . $option->$optionDisplay }}">
-                        {{ $option->$optionDisplay }}
+                    <option value="{{ $option[$optionValue] }}" wire:key="{{ $option[$optionValue] . '-' . $option[$optionDisplay] }}">
+                        {{ $option[$optionDisplay] }}
                     </option>
                 @endforeach
             </select>

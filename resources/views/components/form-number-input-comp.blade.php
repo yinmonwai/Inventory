@@ -4,8 +4,10 @@
         <input {{ $attributes->wire('model') }} type="number" name="{{ $for }}"
                {{ $attributes->only('min') }}
                {{ $attributes->only('max') }}
+               {{ $attributes->wire('loading') }}
+               {{ $attributes->whereStartsWith('x-') }}
                id="{{ $for }}"
                placeholder="{{ isset($placeholder) ? $placeholder : '' }}"
-               class="shadow-sm focus:ring-primary focus:border-primary @error($for) border-red-400 @else border-gray-300 @enderror block w-full sm:text-sm  rounded-md">
+               class="shadow-sm focus:ring-primary focus:border-primary @error($for) border-transparent ring-2 ring-red-400 @else border-gray-300 @enderror block w-full sm:text-sm  rounded-md">
     </div>
 </div>

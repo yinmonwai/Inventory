@@ -6,6 +6,7 @@ use App\Http\Livewire\LiveItemIndex;
 use App\Http\Livewire\LivePurchaseCreate;
 use App\Http\Livewire\LivePurchaseEdit;
 use App\Http\Livewire\LivePurchaseIndex;
+use App\Http\Livewire\LiveItemPriceIndex;
 use App\Http\Livewire\LiveSaleCreate;
 use App\Http\Livewire\LiveSaleEdit;
 use App\Http\Livewire\LiveSaleIndex;
@@ -37,6 +38,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/items', LiveItemIndex::class)->name('item.index');
     Route::get('/items/categories', LiveItemCategoryIndex::class)->name('item.category.index');
+    Route::get('/items/prices', LiveItemPriceIndex::class)->name('item.price.index');
 
     Route::get('/customers', LiveCustomerIndex::class)->name('customer.index');
 
