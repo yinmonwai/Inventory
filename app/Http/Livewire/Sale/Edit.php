@@ -2,7 +2,6 @@
 
 namespace App\Http\Livewire\Sale;
 
-use App\Models\CashBank;
 use App\Models\Customer;
 use App\Models\Item;
 use App\Models\PaymentType;
@@ -147,25 +146,11 @@ class Edit extends Component
                 $this->reset('deletingSaleDetails');
             }
 
-            $diffInAmount = 0;
-            if ($this->total > $this->original_total) {
-                $da = $this->total - $this->original_total;
-                $diffInAmount = $da - $this->payment;
-            } elseif ($this->total < $this->original_total) {
-                $da = $this->original_total - $this->total;
-                $diffInAmount = ($da - $this->payment) * -1;
-            } else {
-                $diffInAmount = $this->total - $this->payment;
-            }
-
-
             if ($this->payment_type_id == 1) {
-                // Cash :-)
                 if ($this->paymentTypeChanged) {
                     Customer::find($this->original_customer_id)->decrement('current_credit_amt', $this->original_total - $this->original_payment);
                 }
             } else {
-                // Credit :-(
                 if ($this->customerChanged) {
                     if ($this->original_customer_id) {
                         if (!$this->paymentTypeChanged) {
@@ -174,10 +159,19 @@ class Edit extends Component
                     }
                     Customer::find($this->customer_id)->increment('current_credit_amt', $this->total - $this->payment);
                 } else {
+                    $customer = Customer::find($this->customer_id);
+
                     if ($this->paymentTypeChanged) {
-                        Customer::find($this->customer_id)->increment('current_credit_amt', $diffInAmount);
+                        $customer->increment('current_credit_amt', $this->total - $this->payment);
                     } else {
-                        Customer::find($this->customer_id)->increment('current_credit_amt', $diffInAmount);
+                        $lastCustomerCredit = $this->original_total - $this->original_payment;
+                        $newCustomerCredit = $this->total - $this->payment;
+
+                        if ($newCustomerCredit > $lastCustomerCredit) {
+                            Customer::find($this->customer_id)->increment('current_credit_amt', $newCustomerCredit - $lastCustomerCredit);
+                        } elseif ($newCustomerCredit < $lastCustomerCredit) {
+                            Customer::find($this->customer_id)->decrement('current_credit_amt', $lastCustomerCredit - $newCustomerCredit);
+                        }
                     }
                 }
             }
@@ -187,6 +181,10 @@ class Edit extends Component
         });
     }
 
+    public function updatedPayment()
+    {
+        $this->isDirty = true;
+    }
 
 
     public function updatedSaleDate()
@@ -248,7 +246,6 @@ class Edit extends Component
         $this->updateAmountAndTotal();
     }
 
-
     public function updatedSaleDetails($val, $key)
     {
         $exploded = explode('.', $key);
@@ -257,6 +254,12 @@ class Edit extends Component
 
         if ($this->editingKey === 'item_code') {
             $this->itemSearch = $val;
+        }
+
+        if ($this->editingKey === 'price') {
+            if (empty($val) || !is_numeric($val)) {
+                $this->saleDetails[$this->editingIndex]['price'] = 0;
+            };
         }
 
         if ($this->editingKey === 'qty') {
@@ -269,7 +272,7 @@ class Edit extends Component
             if (empty($val) || !is_numeric($val)) {
                 $this->saleDetails[$this->editingIndex]['discount_amount'] = 0;
             } else {
-                $this->saleDetails[$this->editingIndex]['discount_amount'] = $this->saleDetails[$this->editingIndex]['discount_amount'] * -1;
+                $this->saleDetails[$this->editingIndex]['discount_amount'] = $this->saleDetails[$this->editingIndex]['discount_amount'];
             };
         }
 
@@ -410,7 +413,7 @@ class Edit extends Component
         $this->sub_total = 0;
         $this->total = 0;
         foreach ($this->saleDetails	as  $pd) {
-            $this->sub_total+= ($pd['price'] * $pd['qty']) + $pd['discount_amount'];
+            $this->sub_total+= ($pd['price'] * $pd['qty']) - $pd['discount_amount'];
         }
 
         $this->tax_amount = round(($this->sub_total * $this->tax) / 100);

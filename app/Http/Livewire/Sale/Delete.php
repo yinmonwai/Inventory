@@ -28,7 +28,7 @@ class Delete extends Component
             }
 
             if ($this->sale->payment_type_id == 2) {
-                $customer->decrement('current_credit_amt', $this->sale->total);
+                $customer->decrement('current_credit_amt', $this->sale->total - $this->sale->payment);
             }
 
             $this->sale->delete();

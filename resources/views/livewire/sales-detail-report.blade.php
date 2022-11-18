@@ -61,11 +61,8 @@
         <thead class="bg-gray-50">
             <tr class="divide-x">
                 <x-th width="80px" align="center">Sr. No</x-th>
-                <x-th width="80px" align="center">Invoice No</x-th>
-                <x-th width="80px" align="center">Date</x-th>
                 <x-th width="120px" align="center">Code</x-th>
                 <x-th>Item</x-th>
-                <x-th width="120px" align="center">Price</x-th>
                 <x-th width="80px" align="center">Qty</x-th>
                 <x-th width="120px" align="center">Amount</x-th>
             </tr>
@@ -74,13 +71,10 @@
             @foreach ($saleDetails as $index => $detail)
                 <tr class="divide-x hover:bg-gray-200 transition-colors ease-out duration-150 cursor-pointer">
                     <x-td-slim-with-align align="center">{{ $index + 1 }}</x-td-slim-with-align>
-                    <x-td-slim-with-align align="center">{{ $detail->sale->invoice_no }}</x-td-slim-with-align>
-                    <x-td-slim-with-align align="center">{{ $detail->sale->sale_date }}</x-td-slim-with-align>
                     <x-td-slim-with-align align="center">{{ $detail->item->item_code }}</x-td-slim-with-align>
                     <x-td>{{ $detail->item->item_name }}</x-td>
-                    <x-td-slim-with-align align="right">{{ $detail->price }}</x-td-slim-with-align>
-                    <x-td-slim-with-align align="center">{{ $detail->qty }}</x-td-slim-with-align>
-                    <x-td-slim-with-align align="right">{{ $detail->qty * $detail->price }}</x-td-slim-with-align>
+                    <x-td-slim-with-align align="center">{{ $detail->total_qty }}</x-td-slim-with-align>
+                    <x-td-slim-with-align align="right">{{ $detail->total_sale }}</x-td-slim-with-align>
                 </tr>
             @endforeach
         </tbody>

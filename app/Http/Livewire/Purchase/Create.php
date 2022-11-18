@@ -24,7 +24,7 @@ class Create extends Component
     public $purchaseDetails = [];
 
 
-    // Sales Table Fill
+    // Purchase Table Fill
     public $purchase_id;
     public $store_id;
     public $purchase_date;
@@ -44,7 +44,7 @@ class Create extends Component
     public $created_user_id;
     public $updated_user_id;
 
-    // Customer fills
+    // Supplier fills
     public $supplier_name;
     public $credit_day;
     public $credit_amt = 0;
@@ -171,6 +171,12 @@ class Create extends Component
 
         if ($this->editingKey === 'item_code') {
             $this->itemSearch = $val;
+        }
+
+        if ($this->editingKey === 'price') {
+            if (empty($val) || !is_numeric($val)) {
+                $this->saleDetails[$this->editingIndex]['price'] = 0;
+            };
         }
 
         if ($this->editingKey === 'qty') {

@@ -188,6 +188,12 @@ class Create extends Component
             $this->itemSearch = $val;
         }
 
+        if ($this->editingKey === 'price') {
+            if (empty($val) || !is_numeric($val)) {
+                $this->saleDetails[$this->editingIndex]['price'] = 0;
+            };
+        }
+
         if ($this->editingKey === 'qty') {
             if (empty($val) || !is_numeric($val)) {
                 $this->saleDetails[$this->editingIndex]['qty'] = 1;
@@ -198,7 +204,7 @@ class Create extends Component
             if (empty($val) || !is_numeric($val)) {
                 $this->saleDetails[$this->editingIndex]['discount_amount'] = 0;
             } else {
-                $this->saleDetails[$this->editingIndex]['discount_amount'] = $this->saleDetails[$this->editingIndex]['discount_amount'] * -1;
+                $this->saleDetails[$this->editingIndex]['discount_amount'] = $this->saleDetails[$this->editingIndex]['discount_amount'];
             };
         }
 
@@ -324,7 +330,7 @@ class Create extends Component
         $this->sub_total = 0;
         $this->total = 0;
         foreach ($this->saleDetails	as  $pd) {
-            $this->sub_total+= ($pd['price'] * $pd['qty']) + $pd['discount_amount'];
+            $this->sub_total+= ($pd['price'] * $pd['qty']) - $pd['discount_amount'];
         }
 
         $this->tax_amount = round(($this->sub_total * $this->tax) / 100);
