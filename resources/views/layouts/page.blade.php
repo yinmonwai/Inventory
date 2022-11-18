@@ -147,6 +147,7 @@
 
                     {{-- Shared Components --}}
                     {{-- <livewire:live-user-password-change /> --}}
+                    <livewire:printer-setup />
 
                     {{-- Notifaction Toaster --}}
                     <x-success-notification />

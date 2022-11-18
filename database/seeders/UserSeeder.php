@@ -16,17 +16,10 @@ class UserSeeder extends Seeder
     public function run()
     {
         User::firstOrCreate([
-            'name' => 'Zayar Tun',
-            'user_code' => 'ZT',
-            'username' => 'zayar-tun',
-            'gender' => 'Male',
-            'nrc' => '12/ABC(N)123456',
-            'dob' => '1982-06-29',
-            'email' => 'zay@exm.com',
-            'email_verified_at' => now(),
-            'phone' => fake()->phoneNumber,
-            'address' => fake()->address,
-            'password' => bcrypt('password'), // password
+            'name' => 'user',
+            'user_code' => 'us',
+            'username' => 'user',
+            'password' => bcrypt('user'), // password
             'remember_token' => Str::random(10),
         ]);
     }

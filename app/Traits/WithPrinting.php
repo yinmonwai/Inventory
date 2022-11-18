@@ -31,4 +31,13 @@ trait WithPrinting
 
         return route('pdf', $name);
     }
+
+    public function getPrintSize()
+    {
+        if (app('Store')->is_slip_printer) {
+            return [80, 100];
+        } else {
+            return 'A5';
+        }
+    }
 }
