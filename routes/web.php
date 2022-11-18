@@ -51,7 +51,7 @@ Route::middleware('auth')->group(function () {
         } else {
             abort(404);
         }
-    })->name('pdf');
+    })->name('download');
 });
 
 Route::get('/test', function () {

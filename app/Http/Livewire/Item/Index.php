@@ -2,13 +2,13 @@
 
 namespace App\Http\Livewire\Item;
 
+use App\Exports\ItemsExport;
 use App\Models\Item;
-use App\Models\ItemCategory;
 use App\Models\ItemMain;
 use App\Models\ItemSub;
-use App\Models\MainItemCategory;
 use App\Traits\WithPrinting;
 use Livewire\Component;
+use Maatwebsite\Excel\Facades\Excel;
 
 class Index extends Component
 {
@@ -51,6 +51,34 @@ class Index extends Component
         ];
 
         return $this->printToPDF('pdf.items-list-pdf', $data, $date, 'Items-List', 'L');
+    }
+
+    function export()
+    {
+
+
+
+        $labels = [
+            'Sr. No',
+            'Item Code',
+            'Item',
+            'Unit',
+            'Sales Price',
+            'Reorder',
+            'Qty',
+        ];
+
+        $date = now()->format('Y-m-d');
+        $data = [
+            'list_type' => $this->reorderOnly ? 'Reorder' : 'All',
+            'items' => $this->items,
+        ];
+
+        $name = 'Items-List';
+        $printOutTime = now()->format('Y_m_d_Hi');
+        $name = "{$printOutTime}_$name.xlsx";
+
+        return Excel::download(new ItemsExport($data, $date), $name);
     }
 
     public function switchChildCategory($id)

@@ -29,6 +29,6 @@ trait WithPrinting
         $name = "{$printOutTime}_$name.pdf";
         $pdf->save(storage_path("app/$name"));
 
-        return route('pdf', $name);
+        return route('download', $name);
     }
 }
