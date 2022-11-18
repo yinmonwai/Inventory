@@ -30,7 +30,7 @@ class Index extends Component
         $data['balance'] = $sale->total - $sale->payment;
         $data['saleDetails'] = $sale->saleDetails;
 
-        return $this->printToPDF('pdf.index-sale-invoice-pdf', $data, today()->toDateString(), "Invoice_{$sale->invoice_no}", 'P', 'A5');
+        return $this->printToPDF('pdf.index-sale-invoice-pdf', $data, today()->toDateString(), "Invoice_{$sale->invoice_no}", 'P', $this->getPrintSize());
     }
 
     public function mount()

@@ -21,6 +21,7 @@ return new class () extends Migration {
             $table->string('email')->nullable();
             $table->string('address')->nullable();
             $table->boolean('is_visible')->default(false);
+            $table->boolean('is_slip_printer')->default(false);
             $table->timestamps();
         });
     }

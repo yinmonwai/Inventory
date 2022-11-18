@@ -2,9 +2,7 @@
 
 namespace App\Http\Livewire;
 
-use App\Models\Inhouse;
 use App\Models\SaleDetail;
-use App\Models\ViewInformationInvoice;
 use App\Traits\WithPrinting;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\DB;
