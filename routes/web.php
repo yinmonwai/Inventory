@@ -9,6 +9,8 @@ use App\Http\Livewire\Sale;
 use App\Http\Livewire\SalesDetailReport;
 use App\Http\Livewire\SalesSummaryReport;
 use App\Http\Livewire\User;
+use App\Models\SaleDetail;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -56,6 +58,22 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/test', function () {
     // for testing
+
+    $search = '';
+    return SaleDetail::with(['item', 'sale'])
+    ->select('item_id', DB::raw('sum(price * qty) as total_sale, sum(qty) as total_qty'))
+    ->when(strlen($search) > 1 ? $search : false, function ($query) {
+        $query->whereHas('item', function ($query) {
+            $query->where('item_code', 'like', '%' . $this->search . '%')
+            ->orWhere('item_name', 'like', '%' . $this->search . '%');
+        });
+    })
+    ->whereHas('sale', function ($query) {
+        $query->where('sale_date', '>=', '2022-11-17')
+        ->where('sale_date', '<=', '2022-11-18');
+    })
+    ->groupBy('item_id')
+    ->get();
 });
 
 require __DIR__.'/auth.php';

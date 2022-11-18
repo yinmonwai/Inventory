@@ -56,11 +56,8 @@
         <thead>
             <x-tr-mpdf-bg-primary>
                 <x-th-mpdf width="80px" align="center">Sr. No</x-th-mpdf>
-                <x-th-mpdf width="80px" align="center">Invoice No</x-th-mpdf>
-                <x-th-mpdf width="80px" align="center">Date</x-th-mpdf>
                 <x-th-mpdf width="80px" align="center">Code</x-th-mpdf>
                 <x-th-mpdf>Item</x-th-mpdf>
-                <x-th-mpdf align="center" width="120px">Price</x-th-mpdf>
                 <x-th-mpdf align="center" width="120px">Qty</x-th-mpdf>
                 <x-th-mpdf align="center" width="120px">Amount</x-th-mpdf>
             </x-tr-mpdf-bg-primary>
@@ -69,16 +66,11 @@
             @foreach ($data['saleDetails'] as $index => $detail)
                 <tr>
                     <x-td-mpdf align="center">{{ $index + 1 }}</x-td-mpdf>
-                    <x-td-mpdf align="center">{{ $detail->sale->invoice_no }}</x-td-mpdf>
-                    <x-td-mpdf align="center">{{ $detail->sale->sale_date }}</x-td-mpdf>
                     <x-td-mpdf align="center">{{ $detail->item->item_code }}</x-td-mpdf>
                     <x-td-mpdf>{{ $detail->item->item_name }}</x-td-mpdf>
+                    <x-td-mpdf align="center">{{ $detail->total_qty }}</x-td-mpdf>
                     <x-td-mpdf align="right">
-                        {{ number_format($detail->price, 0, '.', ',') }}
-                    </x-td-mpdf>
-                    <x-td-mpdf align="center">{{ $detail->qty }}</x-td-mpdf>
-                    <x-td-mpdf align="right">
-                        {{ number_format($detail->price * $detail->qty, 0, '.', ',') }}
+                        {{ number_format($detail->total_sale) }}
                     </x-td-mpdf>
                 </tr>
             @endforeach

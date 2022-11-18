@@ -7,6 +7,7 @@ use App\Models\SaleDetail;
 use App\Models\ViewInformationInvoice;
 use App\Traits\WithPrinting;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 
 class SalesDetailReport extends Component
@@ -35,9 +36,10 @@ class SalesDetailReport extends Component
         $this->dateTo = today()->toDateString();
     }
 
-    public function render()
+    public function hydrate()
     {
-        $this->saleDetails = SaleDetail::with(['sale.customer', 'item'])
+        $this->saleDetails = SaleDetail::with(['item', 'sale'])
+        ->select('item_id', DB::raw('sum(( price * qty ) - discount_amount) as total_sale, sum(qty) as total_qty'))
         ->when(strlen($this->search) > 1 ? $this->search : false, function ($query) {
             $query->whereHas('item', function ($query) {
                 $query->where('item_code', 'like', '%' . $this->search . '%')
@@ -48,6 +50,25 @@ class SalesDetailReport extends Component
             $query->where('sale_date', '>=', $this->dateFrom)
             ->where('sale_date', '<=', $this->dateTo);
         })
+        ->groupBy('item_id')
+        ->get();
+    }
+
+    public function render()
+    {
+        $this->saleDetails = SaleDetail::with(['item', 'sale'])
+        ->select('item_id', DB::raw('sum(( price * qty ) - discount_amount) as total_sale, sum(qty) as total_qty'))
+        ->when(strlen($this->search) > 1 ? $this->search : false, function ($query) {
+            $query->whereHas('item', function ($query) {
+                $query->where('item_code', 'like', '%' . $this->search . '%')
+                ->orWhere('item_name', 'like', '%' . $this->search . '%');
+            });
+        })
+        ->whereHas('sale', function ($query) {
+            $query->where('sale_date', '>=', $this->dateFrom)
+            ->where('sale_date', '<=', $this->dateTo);
+        })
+        ->groupBy('item_id')
         ->get();
 
         return view('livewire.sales-detail-report');

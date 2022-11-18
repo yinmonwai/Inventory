@@ -13,9 +13,10 @@
 </head>
 
 <body class="text-gray-700" style="background: white">
-    <x-header-auto-mpdf />
+    {{-- <x-header-auto-mpdf /> --}}
 
-    <div class="text-center mt-8">
+    {{-- <div class="text-center mt-8"> --}}
+    <div class="text-center">
         <p>Purchase Invoice</p>
     </div>
 
