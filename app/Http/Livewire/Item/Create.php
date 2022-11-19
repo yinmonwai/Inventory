@@ -59,8 +59,8 @@ class Create extends Component
         $this->reset();
 
         $this->itemCategories = ItemMain::all('id', 'item_main_name');
-        $this->selectedItemMainId = $itemMainId;
-        $this->updatingSelectedItemMainId($itemMainId);
+        $this->selectedItemMainId = $itemMainId ?? $this->itemCategories->first()->id;
+        $this->updatingSelectedItemMainId($this->selectedItemMainId);
 
         $this->item = new Item();
         $this->item->item_sub_id = $itemSubId;
