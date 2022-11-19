@@ -1,4 +1,4 @@
-<div {{ $attributes->merge(['class']) }}>
+<div {{ $attributes->class([]) }}>
     <label for="search" class="block text-sm font-medium text-gray-700 sr-only">Search</label>
     <div class="relative rounded-sm shadow">
         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">

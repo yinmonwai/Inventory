@@ -1,4 +1,4 @@
-<div {{ $attributes->merge(['class']) }}>
+<div {{ $attributes->class([]) }}>
     <label class="block text-sm font-medium text-gray-700">{{ $label }}</label>
     <div class="mt-1">
         <div
