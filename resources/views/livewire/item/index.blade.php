@@ -201,8 +201,8 @@
             </div>
         </div>
 
-        <div class="col-span-9 relative">
-            <x-sticky-table-wrapper>
+        <div class="col-span-9 relative flex">
+            <x-sticky-table-wrapper class="flex-1">
                 <thead class="bg-gray-50">
                     <tr class="divide-x">
                         <x-th width="80px">Sr. No</x-th>
@@ -264,7 +264,7 @@
                     </tr> --}}
                 </tbody>
             </x-sticky-table-wrapper>
-            <div class="contents" wire:loading.block wire:target="resetCategory">
+            <div class="contents" wire:loading wire:target="switchParentCategory,switchChildCategory,resetCategory">
                 <div class="absolute inset-0 bg-black/5 grid place-items-center">
                     <x-loading class="w-12 h-12" />
                 </div>

@@ -6,6 +6,6 @@ $classes = $active ?? false ? 'inline-flex items-center px-4 py-2 bg-white round
 @endphp
 {{-- <span class="border"></span> --}}
 
-<a {{ $attributes->merge(['class' => $classes]) }}>
+<a spin {{ $attributes->merge(['class' => $classes]) }}>
     {{ $slot }}
 </a>
