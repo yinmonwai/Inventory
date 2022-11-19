@@ -15,6 +15,7 @@ return new class () extends Migration {
         Schema::create('sale_delete_logs', function (Blueprint $table) {
             $table->id();
             $table->date('delete_date');
+            $table->unsignedInteger('store_id');
             $table->date('sale_date');
             $table->string('invoice_no')->index();
             $table->foreignId('customer_id')->nullable();

@@ -144,9 +144,11 @@
             <div class="py-6 max-w-full mx-auto px-4 sm:px-6 md:px-8 relative">
                 {{ $slot }}
 
+
                 {{-- Shared Components --}}
-                {{-- <livewire:live-user-password-change /> --}}
+                <livewire:change-user-password />
                 <livewire:printer-setup />
+
 
                 {{-- Notifaction Toaster --}}
                 <x-success-notification />

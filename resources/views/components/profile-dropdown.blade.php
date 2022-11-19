@@ -3,7 +3,7 @@
     <div class="flex space-x-3 items-center">
         <div>
             <span class="font-medium text-gray-500 text-sm">
-                {{ auth()->user()->name }}
+                {{ ucwords(auth()->user()->name) }}
             </span>
         </div>
         <button

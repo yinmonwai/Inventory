@@ -22,8 +22,6 @@
                         @enderror
                     </div>
                 </div>
-                {{-- <x-form-input-comp class="col-span-2" wire:model.lazy="invoice_no" label="Invoice No" for="invoice_no"
-                                   type="text" /> --}}
 
                 <x-form-onlydate-picker-comp wire:key="1-purchase_date" class="col-span-2"
                                              isDisabled="{{ false }}"
@@ -55,7 +53,7 @@
                                     :isDisabled="false"
                                     optionDisplay="payment_type_name" label="Payment Type*" for="payment_type_id" />
 
-                <div class="col-span-2">
+                {{-- <div class="col-span-2">
                     <label for="print" class="block text-sm font-medium text-gray-700" style="visibility: hidden">Print</label>
                     <div class="mt-1">
                         <button {{ isset($purchase_id) ? '' : 'disabled' }} type="button" @click="$wire.print().then(open)"
@@ -63,10 +61,8 @@
                             Print
                         </button>
                     </div>
-                </div>
+                </div> --}}
             </div>
-            {{-- @endif --}}
-
         </x-content-header-section>
 
         <div class="grid grid-cols-12 gap-x-8 gap-y-6">
@@ -209,16 +205,6 @@
                                                 type="text" />
 
             </div>
-
-            @if ($errors->any())
-                <div class="alert alert-danger">
-                    <ul>
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
 
             <div class="col-span-12 flex justify-between">
                 <div class="flex font-extrabold h-full items-center text-red-400">

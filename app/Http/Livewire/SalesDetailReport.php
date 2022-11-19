@@ -2,11 +2,13 @@
 
 namespace App\Http\Livewire;
 
+use App\Exports\SalesDetailExport;
 use App\Models\SaleDetail;
 use App\Traits\WithPrinting;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
+use Maatwebsite\Excel\Facades\Excel;
 
 class SalesDetailReport extends Component
 {
@@ -18,6 +20,19 @@ class SalesDetailReport extends Component
     public $dateFrom;
     public $dateTo;
     public $selectedGroups = [1, 2, 3];
+
+    public function export()
+    {
+        $data['date_from'] = $this->dateFrom;
+        $data['date_to'] = $this->dateTo;
+        $data['saleDetails'] = $this->saleDetails;
+
+        $name = 'Sales-Detail-Report';
+        $printOutTime = now()->format('Y_m_d_Hi');
+        $name = "{$printOutTime}_$name.xlsx";
+
+        return Excel::download(new SalesDetailExport($data), $name);
+    }
 
     public function print()
     {

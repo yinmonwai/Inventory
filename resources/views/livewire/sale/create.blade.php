@@ -34,7 +34,7 @@
                                     isDisabled="{{ isset($customer_id) ? false : true }}"
                                     optionDisplay="payment_type_name" label="Payment Type*" for="payment_type_id" />
 
-                <div class="col-span-2">
+                {{-- <div class="col-span-2">
                     <label for="print" class="block text-sm font-medium text-gray-700" style="visibility: hidden">Print</label>
                     <div class="mt-1">
                         <button {{ isset($sale_id) ? '' : 'disabled' }} type="button" @click="$wire.print().then(open)"
@@ -42,7 +42,7 @@
                             Print
                         </button>
                     </div>
-                </div>
+                </div> --}}
             </div>
         </x-content-header-section>
 

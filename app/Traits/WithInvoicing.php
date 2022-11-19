@@ -8,7 +8,7 @@ trait WithInvoicing
 {
     public function getInvoiceNo()
     {
-        $userCode = auth()->user()->user_code;
+        $userCode = strtoupper(auth()->user()->user_code);
         $todaySales = Sale::whereDate('created_at', today())->orderBy('created_at')->get();
         if ($todaySales->count() > 0) {
             $lastInvoice = $todaySales->last()->invoice_no;

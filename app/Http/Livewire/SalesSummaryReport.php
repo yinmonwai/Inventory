@@ -2,11 +2,13 @@
 
 namespace App\Http\Livewire;
 
+use App\Exports\SalesSummaryExport;
 use App\Models\Sale;
 use App\Traits\WithPrinting;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
+use Maatwebsite\Excel\Facades\Excel;
 
 class SalesSummaryReport extends Component
 {
@@ -18,6 +20,20 @@ class SalesSummaryReport extends Component
     public $salesSummary;
 
     public $overDueOnly = false;
+
+    public function export()
+    {
+        $data['date_from'] = $this->dateFrom;
+        $data['date_to'] = $this->dateTo;
+        $data['overDueOnly'] = $this->overDueOnly;
+        $data['salesSummary'] = $this->salesSummary;
+
+        $name = 'Sales-Summary-Report';
+        $printOutTime = now()->format('Y_m_d_Hi');
+        $name = "{$printOutTime}_$name.xlsx";
+
+        return Excel::download(new SalesSummaryExport($data), $name);
+    }
 
     public function print()
     {
