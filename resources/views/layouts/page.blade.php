@@ -146,7 +146,7 @@
                     {{ $slot }}
 
                     {{-- Shared Components --}}
-                    {{-- <livewire:live-user-password-change /> --}}
+                    <livewire:change-user-password />
                     <livewire:printer-setup />
 
                     {{-- Notifaction Toaster --}}

@@ -90,7 +90,7 @@ class Edit extends Component
         $data['balance'] = $this->total - $this->payment;
         $data['purchaseDetails'] = $this->purchaseDetails;
 
-        return $this->printToPDF('pdf.purchase-invoice-pdf', $data, today()->toDateString(), "Invoice_{$this->invoice_no}", 'P', 'A5');
+        return $this->printToPDF('pdf.purchase-invoice-pdf', $data, today()->toDateString(), "Purchase_Invoice_{$this->invoice_no}", 'P', 'A5');
     }
 
     public function update()

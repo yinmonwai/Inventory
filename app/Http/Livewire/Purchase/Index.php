@@ -16,6 +16,23 @@ class Index extends Component
 
     protected $listeners = ['reloadPurchases' => '$refresh'];
 
+    public function printInvoice(Purchase $purchase)
+    {
+        $data = [];
+        $data['invoice_no'] = $purchase->invoice_no;
+        $data['supplier_name'] = $purchase->supplier_id ? $purchase->supplier->supplier_name : 'Main Store';
+        $data['date'] = $purchase->purchase_date;
+        $data['sub_total'] = $purchase->sub_total;
+        $data['discount_amount'] = $purchase->discount_amount;
+        $data['tax_amount'] = $purchase->tax_amount;
+        $data['total'] = $purchase->total;
+        $data['payment'] = $purchase->payment;
+        $data['balance'] = $purchase->total - $purchase->payment;
+        $data['purchaseDetails'] = $purchase->purchaseDetails;
+
+        return $this->printToPDF('pdf.index-purchase-invoice-pdf', $data, today()->toDateString(), "Purchase_Invoice_{$purchase->invoice_no}", 'P', 'A5');
+    }
+
     public function mount()
     {
         $this->fromDate = today()->toDateString();

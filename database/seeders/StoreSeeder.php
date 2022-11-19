@@ -18,7 +18,7 @@ class StoreSeeder extends Seeder
         Store::create([
             'store_type_id' => 2,
             'store_id' => 1,
-            'store_name' => 'ရွှေငါးမောင်မောင် (လှိုင်သာယာ) ပင်လယ်စာရောင်းဝယ်ရေး',
+            'store_name' => 'ရွှေငါးမောင်မောင် (လှိုင်သာယာ)',
             'address' => '၆၀၁ (ခ)၊ ဘိုးရာဇာလမ်း၊ ၇ ရက်ကွက်၊ လှိုင်သာယာ',
             'is_visible' => true,
         ]);
