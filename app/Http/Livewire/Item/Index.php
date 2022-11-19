@@ -46,7 +46,7 @@ class Index extends Component
     {
         $date = now()->format('Y-m-d');
         $data = [
-            'list_type' => $this->reorderOnly ? 'Reorder' : 'All',
+            'list_type' => $this->getListType(),
             'items' => $this->items,
         ];
 
@@ -55,22 +55,9 @@ class Index extends Component
 
     function export()
     {
-
-
-
-        $labels = [
-            'Sr. No',
-            'Item Code',
-            'Item',
-            'Unit',
-            'Sales Price',
-            'Reorder',
-            'Qty',
-        ];
-
         $date = now()->format('Y-m-d');
         $data = [
-            'list_type' => $this->reorderOnly ? 'Reorder' : 'All',
+            'list_type' => $this->getListType(),
             'items' => $this->items,
         ];
 
@@ -79,6 +66,24 @@ class Index extends Component
         $name = "{$printOutTime}_$name.xlsx";
 
         return Excel::download(new ItemsExport($data, $date), $name);
+    }
+
+    function getListType()
+    {
+        if ($main = $this->mainItemCategories->find($this->parentCategoryId)) {
+            $list_type = $main->item_main_name;
+            if ($sub = $main?->itemSubs->find($this->childCategoryId)) {
+                $list_type .= ' - ' . $sub->item_sub_name;
+            }
+        } else {
+            $list_type = 'All';
+        }
+
+        if ($this->reorderOnly) {
+            $list_type .= '(Reorder)';
+        }
+
+        return $list_type;
     }
 
     public function switchChildCategory($id)

@@ -16,7 +16,7 @@
     <x-header-mpdf appName="{{ config('app.name') }}" appAddress="{{ config('app.address') }}" />
 
     <div class="text-center mt-8">
-        <p>{{ $data['list_type'] }} Items</p>
+        <p>Items - {{ $data['list_type'] }}</p>
     </div>
 
     <div class="text-xs mb-5">
