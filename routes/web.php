@@ -36,7 +36,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/items', Item\Index::class)->name('item.index');
     Route::get('/items/categories', ItemMain\Index::class)->name('item.category.index');
-    Route::get('/items/prices', ItemPrice::class)->name('item.price.index');
+    Route::get('/items/prices', ItemPrice\Index::class)->name('item.price.index');
 
     Route::get('/customers', Customer\Index::class)->name('customer.index');
 

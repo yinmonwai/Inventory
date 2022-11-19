@@ -1,23 +1,21 @@
 <?php
 
-namespace App\Http\Livewire;
+namespace App\Http\Livewire\ItemPrice;
 
 use App\Models\Item;
 use App\Models\ItemMain;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 
-class ItemPrice extends Component
+class Index extends Component
 {
     public $itemMainId;
-    public $showChangeModal = false;
     public $itemSubId;
-    public $itemMains;
-    public $itemSubs;
-    public $items;
     public $value = 0;
     public $types = ['amount', 'percent'];
     public $type = 'amount';
+
+    protected $listeners = ['apply'];
 
     protected $rules = [
         'type' => 'required',
@@ -29,17 +27,9 @@ class ItemPrice extends Component
         $this->reset('itemSubId');
     }
 
-    function mount()
+    function apply()
     {
-        $this->itemMains = ItemMain::select('id', 'item_main_name')->get();
-    }
-
-    function apply() {
-        $this->showChangeModal = true;
-    }
-
-    function confirmApply()
-    {
+        if ($this->value === 0) return;
         $this->validate();
 
         switch ($this->type) {
@@ -54,7 +44,7 @@ class ItemPrice extends Component
 
         $this->filteredItems()
             ->update(['sales_price' => DB::raw("`sales_price` + $raw")]);
-        $this->reset('showChangeModal');
+        $this->emitTo('item-price.confirm', 'hide');
         return redirect(route('item.index'));
     }
 
@@ -64,18 +54,23 @@ class ItemPrice extends Component
             ->when(
                 $this->itemSubId,
                 fn ($q) => $q->where('item_sub_id', $this->itemSubId),
-                fn ($q) => $q->when($this->itemMainId, fn ($q) => $q->whereIn('item_sub_id', $this->itemSubs->map->id))
+                fn ($q) => $q->when(
+                    $this->itemMainId,
+                    fn ($q) => $q->whereHas(
+                        'itemSub',
+                        fn ($q) => $q->whereRelation('itemMain', 'id', $this->itemMainId)
+                    )
+                )
             );
     }
 
     public function render()
     {
-        $itemMain = $this->itemMains->find($this->itemMainId);
-        $this->itemSubs = $itemMain?->itemSubs ?? [];
-
-        $this->items = $this->filteredItems()->orderBy('item_name')
-            ->get();
-
-        return view('livewire.item-price');
+        $itemMains = ItemMain::select('id', 'item_main_name')->get();
+        return view('livewire.item-price.index', [
+            'itemMains' => $itemMains,
+            'itemSubs' => $itemMains->find($this->itemMainId)?->itemSubs ?? [],
+            'items' => $this->filteredItems()->orderBy('item_name')->get(),
+        ]);
     }
 }

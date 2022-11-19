@@ -102,9 +102,14 @@ class Index extends Component
         $this->selectedCategoryTypeIsParent = true;
     }
 
+    function resetCategory()
+    {
+        $this->reset('selectedCategoryId', 'parentCategoryId', 'childCategoryId');
+    }
+
     public function hydrate()
     {
-        $this->loadCategories();
+        $this->mount();
     }
 
     public function mount()
