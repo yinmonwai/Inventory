@@ -4,7 +4,11 @@
 
     </x-slot:staticSidebarContent>
 
-    <div class="grid grid-cols-12 gap-x-4">
+    <div class="grid grid-cols-12 gap-x-4"
+        x-data="{
+            parent: @entangle('parentCategoryId'),
+            child: @entangle('childCategoryId'),
+        }">
         <div class="col-span-12">
             <x-content-header-section>
                 <div class="flex items-center space-x-8">
@@ -19,7 +23,7 @@
                     {{-- @can('create', App\Models\Item::class) --}}
                     <button
                         class="inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto"
-                        wire:click="$emit('createItem', {{ $parentCategoryId }}, {{ $childCategoryId }})"
+                        @click="$wire.emit('createItem', parent, child)"
                         type="button">
                         Add Item
                     </button>
@@ -47,10 +51,7 @@
 
         <div class="col-span-3 border overflow-y-auto relative rounded-xl shadow-md p-3"
             style="height: calc(100vh - 175px)">
-            <div class="text-sm" x-data="{
-                parent: @entangle('parentCategoryId'),
-                child: @entangle('childCategoryId'),
-            }">
+            <div class="text-sm">
                 <ul class="flex flex-col space-y-0.5">
                     <li>
                         <button class="px-2 py-2 cursor-pointer w-full flex justify-between" type="button"

@@ -109,7 +109,7 @@
     {{-- Right Side Content --}}
     <div x-cloak :class="showDesktopSidebar ? 'md:pl-64' : ''" class=" flex flex-col flex-1">
         {{-- Navbar --}}
-        <div class="sticky top-0 z-50 flex-shrink-0 flex h-16 bg-white shadow">
+        <div class="sticky top-0 z-50 flex-shrink-0 flex h-14 bg-white shadow">
             <button
                     @click="showOffCanvasMenu = true"
                     type="button"
@@ -141,18 +141,18 @@
 
         {{-- Main Content --}}
         <main>
-            <div class="py-6">
-                <div class="max-w-full mx-auto px-4 sm:px-6 md:px-8 relative">
-                    {{ $slot }}
+            <div class="py-6 max-w-full mx-auto px-4 sm:px-6 md:px-8 relative">
+                {{ $slot }}
 
-                    {{-- Shared Components --}}
-                    <livewire:change-user-password />
-                    <livewire:printer-setup />
 
-                    {{-- Notifaction Toaster --}}
-                    <x-success-notification />
-                    <x-failure-notification />
-                </div>
+                {{-- Shared Components --}}
+                <livewire:change-user-password />
+                <livewire:printer-setup />
+
+
+                {{-- Notifaction Toaster --}}
+                <x-success-notification />
+                <x-failure-notification />
             </div>
         </main>
         {{-- End of Main Content --}}

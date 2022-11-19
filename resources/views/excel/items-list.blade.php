@@ -1,45 +1,42 @@
     <table>
         <thead>
-            <tr>
-                <th height="30px" colspan="7">
+            <tr height="50px" align="center" style="font-weight: bold; text-align: center;">
+                <th colspan="7">
                     {{ config('app.name') }} {{ config('app.address') }}
                 </th>
             </tr>
-            <tr>
-                <th height="30px" colspan="7">
-                    {{ $data['list_type'] }} Items
+            <tr height="40px" align="center" style="font-weight: bold;">
+                <th colspan="7">
+                    Items - {{ $data['list_type'] }}
                 </th>
             </tr>
-            <tr>
-                <th height="30px" colspan="2">
+            <tr height="30px">
+                <th colspan="2">
                     Date: {{ $date }}
                 </th>
             </tr>
+            <tr height="30px"></tr>
 
-            <tr>
-                <th height="30px" align="left">Sr. No</th>
-                <th align="left">Item Code</th>
-                <th align="left">Item</th>
-                <th align="right">Unit</th>
-                <th align="right">Sales Price</th>
-                <th align="right">Reorder</th>
-                <th align="right">Qty</th>
+            <tr height="30px">
+                <th>Sr. No</th>
+                <th>Item Code</th>
+                <th>Item</th>
+                <th>Unit</th>
+                <th>Sales Price</th>
+                <th>Reorder</th>
+                <th>Qty</th>
             </tr>
         </thead>
         <tbody>
             @foreach ($data['items'] as $index => $item)
-                <tr>
-                    <td height="30px" align="left">{{ $index + 1 }}</td>
-                    <td align="left">{{ $item->item_code }}</td>
-                    <td align="left">{{ $item->item_name }}</td>
-                    <td align="right">{{ $item->unit }}</td>
-                    <td align="right">
-                        {{ number_format($item->sales_price, 0, '.', ',') }}
-                    </td>
-                    <td align="right">{{ $item->reorder }}</td>
-                    <td align="right">
-                        {{ $item->current_qty }}
-                    </td>
+                <tr height="30px">
+                    <td>{{ $index + 1 }}</td>
+                    <td>{{ $item->item_code }}</td>
+                    <td>{{ $item->item_name }}</td>
+                    <td>{{ $item->unit }}</td>
+                    <td>{{ (float) $item->sales_price }}</td>
+                    <td>{{ $item->reorder }}</td>
+                    <td>{{ $item->current_qty }}</td>
                 </tr>
             @endforeach
         </tbody>
