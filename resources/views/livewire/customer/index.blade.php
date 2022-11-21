@@ -3,8 +3,8 @@
     </x-slot:staticSidebarContent>
 
     <x-content-header-section>
-        <div >
-            <label for="search" class="block text-sm font-medium text-gray-700 sr-only">Search</label>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 sr-only" for="search">Search</label>
             <div class="relative rounded-md shadow-sm w-96">
                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                     <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
@@ -14,19 +14,22 @@
                             clip-rule="evenodd" />
                     </svg>
                 </div>
-                <input wire:model="search" type="text" name="search" id="search"
+                <input
                     class="focus:ring-primary focus:border-primary block w-full pl-10 sm:text-sm border-gray-300 rounded-md"
-                    placeholder="Name, phone...">
+                    id="search" wire:model="search" type="text" name="search" placeholder="Name, phone...">
             </div>
         </div>
         <div class="sm:ml-16 sm:flex-none">
             {{-- @can('create', App\Models\Customer::class) --}}
-            <button wire:click="$emit('createCustomer')" type="button"
-                class="inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto">
+            <button
+                class="inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto"
+                wire:click="$emit('createCustomer')" type="button">
                 Add Customer
             </button>
             {{-- @endcan --}}
 
+            <x-export-button></x-export-button>
+            <x-print-button></x-print-button>
         </div>
     </x-content-header-section>
 
@@ -60,12 +63,12 @@
                     <x-td>
                         <div class="inline-flex space-x-3 items-center">
                             {{-- @can('update', $customer) --}}
-                            <button type="button" wire:click="$emit('editCustomer', {{ $customer->id }})"
-                                class="text-primary hover:text-blue-900">Edit</button>
+                            <button class="text-primary hover:text-blue-900" type="button"
+                                wire:click="$emit('editCustomer', {{ $customer->id }})">Edit</button>
                             {{-- @endcan --}}
                             {{-- @can('delete', $customer) --}}
-                            <button type="button" wire:click="$emit('deleteCustomer', {{ $customer->id }})"
-                                class="text-primary hover:text-blue-900">Delete</button>
+                            <button class="text-primary hover:text-blue-900" type="button"
+                                wire:click="$emit('deleteCustomer', {{ $customer->id }})">Delete</button>
                             {{-- @endcan --}}
                         </div>
                     </x-td>

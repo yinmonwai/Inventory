@@ -1,12 +1,12 @@
 <table>
     <thead>
         <tr>
-            <th height="30px" colspan="7">
+            <th height="30px" colspan="5">
                 {{ config('app.name') }} {{ config('app.address') }}
             </th>
         </tr>
         <tr>
-            <th height="30px" colspan="7">
+            <th height="30px" colspan="5">
                 Sales Detail Report
             </th>
         </tr>
