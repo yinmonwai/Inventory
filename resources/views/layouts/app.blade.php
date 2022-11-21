@@ -23,7 +23,7 @@
 
     {{ $slot }}
 
-    <div class="fixed z-[9999] inset-0 bg-primary/10 grid place-items-center" id="spinner">
+    <div class="fixed z-[9999] inset-0 bg-primary/10 grid place-items-center hidden" id="spinner">
         <x-loading class="w-20 h-20 text-red" />
     </div>
 

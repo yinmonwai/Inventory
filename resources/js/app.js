@@ -14,7 +14,5 @@ Alpine.plugin(focus);
 Alpine.plugin(persist);
 Alpine.start();
 
-const toggle = (v = false, t = 100) =>
-    setTimeout(() => self.spinner.classList.toggle('hidden', v), t);
-addEventListener('DOMContentLoaded', () => toggle(true))
-addEventListener('click', ({ target }) => target.hasAttribute('spin') && toggle())
+const toggle = (v = false) => self.spinner.classList.toggle('hidden', !v)
+addEventListener('click', (e) => e.target.hasAttribute('spin') && toggle(true))
