@@ -9,11 +9,6 @@ class Item extends Model
 {
     use HasFactory;
 
-    public function itemCategory()
-    {
-        return $this->belongsTo(ItemCategory::class);
-    }
-
     public function itemSub()
     {
         return $this->belongsTo(ItemSub::class);

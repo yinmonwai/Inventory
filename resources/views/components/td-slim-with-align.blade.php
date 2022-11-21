@@ -1,5 +1,6 @@
+@props(['align' => 'left'])
 <td {{ $attributes->merge([
-    // 'align'
+    'align' => $align
 ]) }} @class([
     'text-gray-900 whitespace-nowrap border-b border-gray-200 py-2  text-sm text-gray-500 sm:table-cell',
     'pl-4 pr-3' => $align == 'left',

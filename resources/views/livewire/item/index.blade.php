@@ -5,8 +5,8 @@
     </x-slot:staticSidebarContent>
 
     <div class="grid grid-cols-12 gap-x-4" x-data="{
-        parent: @entangle('parentCategoryId'),
-        child: @entangle('childCategoryId'),
+        itemMainId: @entangle('itemMainId'),
+        itemSubId: @entangle('itemSubId'),
     }">
         <div class="col-span-12">
             <x-content-header-section>
@@ -22,7 +22,7 @@
                     {{-- @can('create', App\Models\Item::class) --}}
                     <button
                         class="inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto"
-                        @click="$wire.emit('createItem', parent, child)" type="button">
+                        @click="$wire.emit('createItem', itemMainId, itemSubId)" type="button">
                         Add Item
                     </button>
                     {{-- @endcan --}}
@@ -78,23 +78,27 @@
             <div class="text-sm">
                 <ul class="flex flex-col space-y-0.5">
                     <li>
-                        <button class="px-2 py-2 cursor-pointer w-full flex justify-between" type="button"
-                            :class="parent ? 'opacity-60' : 'text-primary font-bold bg-primary/10 rounded-md'"
-                            wire:click="resetCategory">
+                        <label
+                            class="px-2 py-2 cursor-pointer w-full flex justify-between rounded-md"
+                            :class="itemMainId ? 'opacity-60' : 'text-primary font-bold bg-primary/20 pointer-events-none'">
+                            <input class="hidden" type="radio" name="item_main" value=""
+                                wire:model="itemMainId">
                             <span>All</span>
                             <span>{{ $allCount }}</span>
-                        </button>
+                        </label>
 
                     </li>
 
-                    @foreach ($mainItemCategories as $category)
-                        <li wire:key="main_{{ $category->id }}" x-data="{
+                    @foreach ($itemMains as $item_main)
+                        <li wire:key="main_{{ $item_main->id }}" x-data="{
                             show: false,
                         }">
-                            <div class="flex items-center"
-                                :class="parent == '{{ $category->id }}' ? 'text-primary font-bold bg-primary/10 rounded-md' :
+                            <div class="flex items-center rounded-md"
+                                :class="itemMainId == {{ $item_main->id }} ?
+                                    (itemSubId ? 'bg-primary/5' : 'bg-primary/10') +
+                                    ' text-primary font-bold' :
                                     'opacity-60'">
-                                <button class="px-2.5 py-1.5" @click="show = !show; parent = '{{ $category->id }}'">
+                                <button class="px-2.5 py-1.5" @click="show = !show">
                                     <svg class="w-3 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
                                         fill="currentColor" :class="show ? 'rotate-90' : ''">
                                         <path
@@ -103,13 +107,14 @@
                                 </button>
                                 <x-context-menu>
                                     <x-slot:trigger>
-                                        <button class="pr-2 py-2 cursor-pointer flex-1 flex justify-between"
-                                            type="button"
-                                            @click="parent = '{{ $category->id }}' ; $wire.switchParentCategory('{{ $category->id }}')">
-
-                                            <span>{{ $category->item_main_name }}</span>
-                                            <span>{{ $category->items_count }}</span>
-                                        </button>
+                                        <label class="pr-2 py-2 cursor-pointer flex-1 flex justify-between"
+                                            :class="{ 'pointer-events-none': itemMainId == {{ $item_main->id }} && !itemSubId }"
+                                            wire:click="resetItemSubId">
+                                            <input class="hidden" type="radio" name="item_main"
+                                                value="{{ $item_main->id }}" wire:model="itemMainId">
+                                            <span>{{ $item_main->item_main_name }}</span>
+                                            <span>{{ $item_main->items_count }}</span>
+                                        </label>
                                     </x-slot:trigger>
                                     <x-slot:content>
                                         <div class="bg-white w-52 rounded-lg border flex flex-col overflow-hidden">
@@ -122,20 +127,20 @@
                                             <button
                                                 class="py-2 hover:bg-gray-50 cursor-pointer flex-1 flex justify-between px-3 font-semibold"
                                                 type="button"
-                                                @click="livewire.emit('createItemSub', {{ $category->id }})">
+                                                @click="livewire.emit('createItemSub', {{ $item_main->id }})">
                                                 New Subcategory
                                             </button>
 
                                             <button
                                                 class="border-t py-2 hover:bg-gray-50 cursor-pointer flex-1 flex justify-between px-3 font-semibold"
                                                 type="button"
-                                                @click="livewire.emit('editItemMain', {{ $category->id }})">
+                                                @click="livewire.emit('editItemMain', {{ $item_main->id }})">
                                                 Edit
                                             </button>
                                             <button
                                                 class="border-t py-2 hover:bg-gray-50 cursor-pointer flex-1 flex justify-between px-3 font-semibold"
                                                 type="button"
-                                                @click="livewire.emit('deleteItemMain', {{ $category->id }})">
+                                                @click="livewire.emit('deleteItemMain', {{ $item_main->id }})">
                                                 Delete
                                             </button>
                                         </div>
@@ -144,21 +149,21 @@
                             </div>
 
                             <ul class="ml-3.5 my-2 border-l-2 pl-2 flex flex-col space-y-0.5" x-show="show">
-                                @foreach ($category->itemSubs as $child)
-                                    <li wire:key="sub_{{ $child->id }}"
-                                        :class="child == '{{ $child->id }}' ?
-                                            'bg-primary/10 rounded-md text-primary font-bold' : 'opacity-60'">
+                                @foreach ($item_main->itemSubs as $item_sub)
+                                    <li class="rounded-md" wire:key="sub_{{ $item_sub->id }}"
+                                        :class="itemSubId == {{ $item_sub->id }} ?
+                                            'bg-primary/10 text-primary font-bold pointer-events-none' :
+                                            'opacity-60'">
                                         <x-context-menu>
                                             <x-slot:trigger>
-                                                <button
-                                                    class="cursor-pointer flex justify-between flex-1 px-2 py-1.5 w-full font-semibold"
-                                                    type="button"
-                                                    wire:click="switchChildCategory('{{ $child->id }}')"
-                                                    wire:key="{{ $child->id }}">
+                                                <label
+                                                    class="cursor-pointer flex justify-between flex-1 px-2 py-1.5 w-full font-semibold">
+                                                    <input class="hidden" type="radio" name="item_sub"
+                                                        value="{{ $item_sub->id }}" wire:model="itemSubId">
                                                     <span
-                                                        :class="{ 'text-secondary': child == '{{ $child->id }}' }">{{ $child->item_sub_name }}</span>
-                                                    <span>{{ $child->items_count }}</span>
-                                                </button>
+                                                        :class="{ 'text-secondary': itemSubId == {{ $item_sub->id }} }">{{ $item_sub->item_sub_name }}</span>
+                                                    <span>{{ $item_sub->items_count }}</span>
+                                                </label>
                                             </x-slot:trigger>
                                             <x-slot:content>
                                                 <div
@@ -166,27 +171,27 @@
                                                     <button
                                                         class="py-2 hover:bg-gray-50 cursor-pointer flex-1 flex justify-between px-3 font-semibold"
                                                         type="button"
-                                                        @click="livewire.emit('createItem', {{ $category->id }}, {{ $child->id }})">
+                                                        @click="livewire.emit('createItem', {{ $item_main->id }}, {{ $item_sub->id }})">
                                                         Add Item
                                                     </button>
 
                                                     <button
                                                         class="py-2 hover:bg-gray-50 cursor-pointer flex-1 flex justify-between px-3 font-semibold"
                                                         type="button"
-                                                        @click="livewire.emit('createItemSub', {{ $category->id }})">
+                                                        @click="livewire.emit('createItemSub', {{ $item_main->id }})">
                                                         New Subcategory
                                                     </button>
 
                                                     <button
                                                         class="border-t py-2 hover:bg-gray-50 cursor-pointer flex-1 flex justify-between px-3 font-semibold"
                                                         type="button"
-                                                        @click="livewire.emit('editItemSub', {{ $child->id }})">
+                                                        @click="livewire.emit('editItemSub', {{ $item_sub->id }})">
                                                         Edit
                                                     </button>
                                                     <button
                                                         class="border-t py-2 hover:bg-gray-50 cursor-pointer flex-1 flex justify-between px-3 font-semibold"
                                                         type="button"
-                                                        @click="livewire.emit('deleteItemSub', {{ $child->id }})">
+                                                        @click="livewire.emit('deleteItemSub', {{ $item_sub->id }})">
                                                         Delete
                                                     </button>
                                                 </div>
@@ -207,14 +212,12 @@
                     <tr class="divide-x">
                         <x-th width="80px">Sr. No</x-th>
                         <x-th width="80px" align="center">Item Code</x-th>
-                        <x-th class="w-full">Item</x-th>
-                        <x-th width="100px" align="center">Unit</x-th>
-                        {{-- <x-th width="100px" align="center">Purchase Price</x-th> --}}
-                        <x-th width="100px" align="center">Sales Price</x-th>
-                        <x-th width="100px" align="center">Reorder</x-th>
+                        <x-th width="100px">Item</x-th>
+                        <x-th width="100px" align="left">Category</x-th>
+                        <x-th width="80" align="center">Sales Price</x-th>
+                        <x-th width="80" align="center">Reorder</x-th>
                         <x-th width="80px" align="center">Current Qty</x-th>
                         <x-th width="200px"></x-th>
-
                     </tr>
                 </thead>
                 <tbody class="bg-white">
@@ -223,8 +226,11 @@
                             <x-td-slim-with-align align="center">{{ $index + 1 }}</x-td-slim-with-align>
                             <x-td-slim-with-align align="center">{{ $item->item_code }}</x-td-slim-with-align>
                             <x-td>{{ $item->item_name }}</x-td>
-                            <x-td-slim-with-align align="center">{{ $item->unit }}</x-td-slim-with-align>
-                            {{-- <x-td align="right">{{ number_format($item->purchase_price, 0, '.', ',') }}</x-td> --}}
+                            <x-td-slim-with-align>
+                                {{ $item->itemSub->itemMain->item_main_name }}
+                                -
+                                {{ $item->itemSub->item_sub_name }}
+                            </x-td-slim-with-align>
                             <x-td align="right">{{ number_format($item->sales_price, 0, '.', ',') }}</x-td>
                             <x-td-slim-with-align align="center">{{ $item->reorder }}</x-td-slim-with-align>
                             <x-td-slim-with-align align="center">
@@ -264,7 +270,7 @@
                     </tr> --}}
                 </tbody>
             </x-sticky-table-wrapper>
-            <div class="contents" wire:loading wire:target="switchParentCategory,switchChildCategory,resetCategory">
+            <div class="contents" wire:loading wire:target="itemMainId,itemSubId,resetItemSubId">
                 <div class="absolute inset-0 bg-black/5 grid place-items-center">
                     <x-loading class="w-12 h-12" />
                 </div>

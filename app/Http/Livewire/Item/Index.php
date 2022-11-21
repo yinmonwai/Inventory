@@ -17,15 +17,11 @@ class Index extends Component
     public $search = '';
     public $allCount = 0;
     public $items;
-    public $mainItemCategories;
+    public $itemMains;
     public $reorderOnly = false;
 
-    public $parentCategoryId;
-    public $childCategoryId;
-    public $selectedCategoryId;
-    public $selectedCategoryTypeIsParent = true;
-
-    public $ids;
+    public $itemMainId;
+    public $itemSubId;
 
     protected $listeners = [
         'itemCreated' => '$refresh',
@@ -70,9 +66,9 @@ class Index extends Component
 
     function getListType()
     {
-        if ($main = $this->mainItemCategories->find($this->parentCategoryId)) {
+        if ($main = $this->itemMains->find($this->itemMainId)) {
             $list_type = $main->item_main_name;
-            if ($sub = $main?->itemSubs->find($this->childCategoryId)) {
+            if ($sub = $main?->itemSubs->find($this->itemSubId)) {
                 $list_type .= ' - ' . $sub->item_sub_name;
             }
         } else {
@@ -86,66 +82,42 @@ class Index extends Component
         return $list_type;
     }
 
-    public function switchChildCategory($id)
+    function resetItemSubId()
     {
-        $this->childCategoryId = $id;
-        $this->selectedCategoryId = $id;
-        $this->selectedCategoryTypeIsParent = false;
-        $this->parentCategoryId = ItemSub::find($id)->itemMain->id;
+        $this->reset('itemSubId');
     }
 
-    public function switchParentCategory($id)
+    function updatedItemSubId($v)
     {
-        $this->reset('childCategoryId');
-        $this->parentCategoryId = $id;
-        $this->selectedCategoryId = $id;
-        $this->selectedCategoryTypeIsParent = true;
-    }
-
-    function resetCategory()
-    {
-        $this->reset('selectedCategoryId', 'parentCategoryId', 'childCategoryId');
-    }
-
-    public function hydrate()
-    {
-        $this->mount();
-    }
-
-    public function mount()
-    {
-        $this->allCount = $this->loadCategories();
-    }
-
-    function updatingParentCategoryId($v)
-    {
-        if ($v === null) {
-            $this->childCategoryId = $this->selectedCategoryId = null;
-        }
+        $this->itemMainId = ItemSub::find($v)->itemMain->id;
     }
 
     public function render()
     {
-        $ids = [];
-        if ($this->parentCategoryId && $this->selectedCategoryTypeIsParent) {
-            $ids = ItemMain::find($this->parentCategoryId)->itemSubs->pluck('id');
-        } else if ($this->selectedCategoryId) {
-            array_push($ids, $this->selectedCategoryId);
-        }
+        $this->loadCategories();
 
-        $this->items =  Item::when($this->search && strlen($this->search) >= 2, function ($query) {
-            $query->where(function ($query) {
-                $query->where('item_code', 'like', $this->search . '%');
-                $query->orWhere('item_name', 'like', '%' . $this->search . '%');
-            });
-        })
+        $itemSubIds = $this->itemMainId
+            ? ($this->itemSubId
+                ? [$this->itemSubId]
+                : $this->itemMains->find($this->itemMainId)->itemSubs->pluck('id')
+            ) : [];
+
+        $this->items =  Item::orderBy('item_name')
+            ->when(
+                $this->search && strlen($this->search) >= 2,
+                function ($query) {
+                    $query->where(function ($query) {
+                        $query->where('item_code', 'like', $this->search . '%');
+                        $query->orWhere('item_name', 'like', '%' . $this->search . '%');
+                    });
+                }
+            )
             ->when($this->reorderOnly, function ($query) {
                 $query->whereColumn('current_qty', '<=', 'reorder');
             })
-            ->when(count($ids), fn ($q) => $q->whereIn('item_sub_id', $ids))
-            ->orderBy('item_name')
-            // ->take(10)
+            ->when(count($itemSubIds), fn ($q) => $q->whereIn('item_sub_id', $itemSubIds))
             ->get();
+
 
         return view('livewire.item.index');
     }
@@ -158,26 +130,12 @@ class Index extends Component
                     ->withCount('items');
             }])->get();
 
-        $count = 0;
+        $allCount = 0;
 
         foreach ($itemMains as $itemMain) {
-            $count += $itemMain->items_count = $itemMain->itemSubs->sum('items_count');
+            $allCount += $itemMain->items_count = $itemMain->itemSubs->sum('items_count');
         }
 
-        $this->mainItemCategories = $itemMains;
-        return $count;
-
-
-        // $mainCategories = MainItemCategory::select('id', 'main_item_category_name')
-        // ->with(['itemCategories' => function ($query) {
-        //     $query->select('id', 'main_item_category_id', 'item_category_name')
-        //     ->withCount('items');
-        // }])->get();
-
-        // foreach ($mainCategories as $mc) {
-        //     $mc->items_count = $mc->itemCategories->sum('items_count');
-        // }
-
-        // $this->mainItemCategories = $mainCategories;
+        $this->fill(compact('itemMains', 'allCount'));
     }
 }
