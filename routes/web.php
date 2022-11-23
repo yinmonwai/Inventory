@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Livewire\Customer;
+use App\Http\Livewire\Expense;
+use App\Http\Livewire\ExpenseType;
 use App\Http\Livewire\ItemMain;
 use App\Http\Livewire\Item;
 use App\Http\Livewire\Purchase;
@@ -39,6 +41,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/items/prices', ItemPrice\Index::class)->name('item.price.index');
 
     Route::get('/customers', Customer\Index::class)->name('customer.index');
+
+    Route::get('/expenses', Expense\Index::class)->name('expense.index');
+    Route::get('/expenses/types', ExpenseType\Index::class)->name('expense.type.index');
 
     Route::get('/reports/sales-details', SalesDetailReport::class)->name('report.sales-detail');
     Route::get('/reports/sales-summary', SalesSummaryReport::class)->name('report.sales-summary');
