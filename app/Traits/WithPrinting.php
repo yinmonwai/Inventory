@@ -24,7 +24,7 @@ trait WithPrinting
     public function getPrintSize()
     {
         if (app('Store')->is_slip_printer) {
-            return [76, 297];
+            return [70, 297];
         } else {
             return 'A5';
         }
