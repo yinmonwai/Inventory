@@ -10,6 +10,7 @@ use App\Http\Livewire\ItemPrice;
 use App\Http\Livewire\Sale;
 use App\Http\Livewire\SalesDetailReport;
 use App\Http\Livewire\SalesSummaryReport;
+use App\Http\Livewire\StockOut;
 use App\Http\Livewire\User;
 use App\Models\SaleDetail;
 use Illuminate\Support\Facades\DB;
@@ -44,6 +45,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/expenses', Expense\Index::class)->name('expense.index');
     Route::get('/expenses/types', ExpenseType\Index::class)->name('expense.type.index');
+
+    Route::get('/stockouts', StockOut\Index::class)->name('stockout.index');
 
     Route::get('/reports/sales-details', SalesDetailReport::class)->name('report.sales-detail');
     Route::get('/reports/sales-summary', SalesSummaryReport::class)->name('report.sales-summary');

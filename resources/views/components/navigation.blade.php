@@ -5,6 +5,7 @@
     <x-nav-link :href="route('item.index')" :active="request()->routeIs('item.index')">Items</x-nav-link>
     <x-nav-link :href="route('customer.index')" :active="request()->routeIs('customer.index')">Customers</x-nav-link>
     <x-nav-link :href="route('expense.index')" :active="request()->routeIs('expense.index')">Expenses</x-nav-link>
+    <x-nav-link :href="route('stockout.index')" :active="request()->routeIs('stockout.index')">Stockouts</x-nav-link>
     <x-nav-link :href="route('report.sales-detail')" :active="request()->routeIs('report.sales-detail') || request()->routeIs('report.*')">Reports</x-nav-link>
     <x-nav-link :href="route('users')" :active="request()->routeIs('users') || request()->routeIs('users.*')">Users</x-nav-link>
     {{-- @endcan --}}
