@@ -33,9 +33,9 @@
                     <tr>
                         <x-th-mpdf-slip class="border-b" align="left" width="7mm">No.</x-th-mpdf-slip>
                         <x-th-mpdf-slip class="border-b" align="left" width="30mm">Item</x-th-mpdf-slip>
-                        <x-th-mpdf-slip class="border-b" align="center" width="5mm">Qty</x-th-mpdf-slip>
-                        <x-th-mpdf-slip class="border-b" align="right" width="12mm">Price</x-th-mpdf-slip>
-                        <x-th-mpdf-slip class="border-b" align="right" width="12mm">Amount</x-th-mpdf-slip>
+                        <x-th-mpdf-slip class="border-b" align="center" width="7mm">Qty</x-th-mpdf-slip>
+                        <x-th-mpdf-slip class="border-b" align="right" width="10mm">Price</x-th-mpdf-slip>
+                        <x-th-mpdf-slip class="border-b" align="right" width="10mm">Amount</x-th-mpdf-slip>
                     </tr>
                 </thead>
             </table>
@@ -48,9 +48,9 @@
                     <tr>
                         <x-td-mpdf-slip align="left" width="7mm">{{ $index + 1 . '.' }}</x-td-mpdf-slip>
                         <x-td-mpdf-slip align="left" width="30mm">{{ $detail->item->item_name }}</x-td-mpdf-slip>
-                        <x-td-mpdf-slip align="center" width="5mm">{{ $detail->qty }}</x-td-mpdf-slip>
-                        <x-td-mpdf-slip align="right" width="12mm">{{ number_format($detail->price, 0, '.', ',') }}</x-td-mpdf-slip>
-                        <x-td-mpdf-slip align="right" width="12mm">{{ number_format($detail->price * $detail->qty, 0, '.', ',') }}
+                        <x-td-mpdf-slip align="center" width="7mm">{{ $detail->qty }}</x-td-mpdf-slip>
+                        <x-td-mpdf-slip align="right" width="10mm">{{ number_format($detail->price, 0, '.', ',') }}</x-td-mpdf-slip>
+                        <x-td-mpdf-slip align="right" width="10mm">{{ number_format($detail->price * $detail->qty, 0, '.', ',') }}
                         </x-td-mpdf-slip>
                     </tr>
                 @endforeach

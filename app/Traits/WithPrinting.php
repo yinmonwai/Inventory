@@ -11,8 +11,8 @@ trait WithPrinting
             'format' => $format,
             // 'margin_left' => $marginX,
             // 'margin_right' => $marginX,
-            'margin_left' => 5,
-            'margin_right' => $marginX,
+            'margin_left' => 6,
+            'margin_right' => 6,
             'orientation' => $orientation,
             'use_kwt' => true
         ]);
@@ -26,7 +26,7 @@ trait WithPrinting
     public function getPrintSize()
     {
         if (app('Store')->is_slip_printer) {
-            return [70, 297];
+            return [76, 297];
         } else {
             return 'A5';
         }

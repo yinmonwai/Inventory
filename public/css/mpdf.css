@@ -9,7 +9,11 @@
 }
 
 body {
-	font-family: 'sans-serif', 'tharlon';
+	font-family: 'sans-serif', 'padaukbook';
+}
+
+.mono {
+	font-family: monospace;
 }
 
 .text-sm {
@@ -18,13 +22,13 @@ body {
 }
 
 .text-xs {
-    font-size: 10px;
+    font-size: 14px;
     line-height: 16px;
 }
 
 .text-xxs {
-    font-size: 9px;
-    line-height: 12px;
+    font-size: 13px;
+    line-height: 16px;
 }
 
 .text-base {
