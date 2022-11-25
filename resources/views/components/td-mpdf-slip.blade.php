@@ -1,6 +1,6 @@
 <td
     {{ $attributes->merge([
-        'class' => 'px-1 py-1 text-xs border-dotted-b',
+        'class' => 'px-1 py-1 text-xxs border-dotted-b',
         // 'colspan',
         // 'rowspan',
         // 'align',

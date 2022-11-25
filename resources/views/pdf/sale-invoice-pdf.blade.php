@@ -19,13 +19,13 @@
             <table border="0" style="width: 100%; border-collapse: collapse">
                 <thead>
                     <tr>
-                        <th colspan="5" class="font-normal text-xs">
+                        <th colspan="5" class="font-normal text-xxs">
                             {{ ucwords(app('Store')->store_name) }}
                         </th>
                     </tr>
                     @if (app('Store')->is_visible)
                         <tr>
-                            <th colspan="5" class="font-normal text-xs">
+                            <th colspan="5" class="font-normal text-xxs">
                                 {{ app('Store')->address . '.' }}
                                 {{ isset(app('Store')->phone) ? ' Phone: ' . app('Store')->phone : '' }}
                             </th>
