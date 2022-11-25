@@ -23,7 +23,7 @@ body {
 }
 
 .text-xxs {
-    font-size: 8px;
+    font-size: 9px;
     line-height: 12px;
 }
 
@@ -46,11 +46,6 @@ body {
 	/* 20px */
 	line-height: 1.75rem;
 	/* 28px */
-}
-
-.text-xs {
-    font-size: 0.75rem/* 12px */;
-    line-height: 1rem/* 16px */;
 }
 
 .text-center {
