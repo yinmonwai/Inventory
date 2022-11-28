@@ -21,7 +21,7 @@
                                                 for="expense_type_id">
 
 
-                                <x-slot name="labelButton">
+                                {{-- <x-slot name="labelButton">
                                     <button wire:click="$emit('createExpenseType')"
                                             type="button"
                                             class="relative -ml-px inline-flex items-center space-x-2 rounded-r-md border border-gray-300 bg-gray-50 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
@@ -33,7 +33,7 @@
                                                   clip-rule="evenodd" />
                                         </svg>
                                     </button>
-                                </x-slot>
+                                </x-slot> --}}
                             </x-form-select-comp>
 
                             <x-form-datepicker-comp class="sm:col-span-2" wire:model.defer="expense_date" label="Expense Date*"

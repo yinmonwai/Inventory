@@ -1,6 +1,6 @@
 <x-page-layout>
     <x-slot:staticSidebarContent>
-        <x-sales-page-links />
+        <x-tablet-sales-page-links />
     </x-slot:staticSidebarContent>
 
 
@@ -12,11 +12,17 @@
                     @foreach ($itemMains as $main)
                         <x-button-h36 wire:click="$set('selectedItemMainId', {{ $main->id }})"
                                       :isDisabled="false"
-                                      class="bg-primary hover:bg-blue-900 text-white" :label="$main->item_main_name" />
+                                      @class([
+                                          '',
+                                          'bg-primary text-white' => $selectedItemMainId === $main->id,
+                                          'bg-reserved-confirmed ' => $selectedItemMainId !== $main->id,
+                                      ])
+                                      :label="$main->item_main_name" />
                     @endforeach
                 </div>
 
-                <div class="mb-3 grid grid-rows-2 grid-flow-col justify-start gap-1 sm:h-[21.2vh] xl:h-[24.4vh] overflow-x-auto">
+                <div
+                     class="mb-3 grid grid-rows-2 bg-gray-100 rounded-md grid-flow-col justify-start gap-1 sm:h-[21.2vh] xl:h-[24.4vh] overflow-x-auto">
                     @foreach ($itemSubs as $sub)
                         <x-item-card-button wire:click="$set('selectedItemSubId', {{ $sub->id }})"
                                             active="{{ $selectedItemSubId == $sub->id }}"
@@ -24,14 +30,20 @@
                     @endforeach
                 </div>
 
-                <div class="grid grid-cols-5 gap-1 sm:h-[54.2vh] xl:h-[51vh] items-start overflow-y-auto">
-                    @foreach ($items as $item)
-                        <x-item-card-button-with-price wire:click="addToSale({{ $item->id }})"
-                                                       :active="false"
-                                                       :label="ucwords($item->item_name)"
-                                                       :price="$item->sales_price" />
-                    @endforeach
-                </div>
+                @if ($items->count() > 0)
+                    <div class="grid grid-cols-5 bg-gray-100 rounded-md gap-1 sm:h-[54.2vh] xl:h-[51vh] content-start overflow-y-auto">
+                        @foreach ($items as $item)
+                            <x-item-card-button-with-price wire:click="addToSale({{ $item->id }})"
+                                                           :active="false"
+                                                           :label="ucwords($item->item_name)"
+                                                           :price="$item->sales_price" />
+                        @endforeach
+                    </div>
+                @else
+                    <div class="w-full bg-gray-100 rounded-md sm:h-[54.2vh] xl:h-[51vh] flex items-center justify-center overflow-hidden">
+                        No items to show for "{{ $itemSubs->where('id', $selectedItemSubId)->first()->item_sub_name }}"
+                    </div>
+                @endif
             </div>
 
             {{-- Right --}}
@@ -117,7 +129,7 @@
                 </div>
 
                 <div class="flex justify-between">
-                    <div class="flex items-center space-x-5">
+                    <div class="flex items-center space-x-8">
                         <x-button-h36 wire:click="removeFromSale"
                                       :isDisabled="!isset($selectedTableIndex)"
                                       class="enabled:bg-primary enabled:hover:bg-blue-900 enabled:text-white disabled:bg-gray-300 disabled:text-gray-500"
@@ -128,7 +140,7 @@
                             <button type="button"
                                     {{ !isset($selectedTableIndex) ? 'disabled' : '' }}
                                     @click="$wire.decrement"
-                                    class="relative inline-flex items-center rounded-l-md border border-gray-300 enabled:bg-primary disabled:bg-gray-300 enabled:text-white disabled:text-gray-500 px-3 py-2 text-sm font-medium focus:z-10 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                                    class="relative inline-flex items-center rounded-l-md border border-gray-300 enabled:bg-primary disabled:bg-gray-300 enabled:text-white disabled:text-gray-500 px-3 py-2 text-sm font-medium focus:z-10 focus:outline-none">
                                 <span class="sr-only">Previous</span>
                                 <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
                                      aria-hidden="true">
@@ -139,7 +151,7 @@
                             <button type="button"
                                     {{ !isset($selectedTableIndex) ? 'disabled' : '' }}
                                     @click="$wire.increment"
-                                    class="relative -ml-px inline-flex items-center rounded-r-md border border-gray-300 enabled:bg-primary disabled:bg-gray-300 enabled:text-white disabled:text-gray-500 px-3 py-2 text-sm font-medium focus:z-10 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                                    class="relative -ml-px inline-flex items-center rounded-r-md border border-gray-300 enabled:bg-primary disabled:bg-gray-300 enabled:text-white disabled:text-gray-500 px-3 py-2 text-sm font-medium focus:z-10 focus:outline-none">
                                 <span class="sr-only">Next</span>
                                 <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
                                      aria-hidden="true">
@@ -231,7 +243,7 @@
                                         @foreach ($sales as $sale)
                                             <tr class="divide-x">
                                                 <x-td>{{ $sale->invoice_no }}</x-td>
-                                                <x-td> Default Customer </x-td>
+                                                <x-td>{{ $sale->customer?->customer_name }}</x-td>
                                                 <x-td>{{ $sale->total }}</x-td>
                                                 <x-td-slim-nopadding>
                                                     <button type="button" wire:click="loadInvoice({{ $sale->id }})"
