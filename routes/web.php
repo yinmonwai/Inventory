@@ -11,6 +11,7 @@ use App\Http\Livewire\Sale;
 use App\Http\Livewire\SalesDetailReport;
 use App\Http\Livewire\SalesSummaryReport;
 use App\Http\Livewire\StockOut;
+use App\Http\Livewire\TabletSale;
 use App\Http\Livewire\User;
 use App\Models\SaleDetail;
 use Illuminate\Support\Facades\DB;
@@ -31,6 +32,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/', Sale\Index::class)->name('home');
     Route::get('/sale/create', Sale\Create::class)->name('home.create');
     Route::get('/sale/{sale}/edit', Sale\Edit::class)->name('home.edit');
+
+    Route::get('/tablet/sale/create', TabletSale\Create::class)->name('tablet.sale.create');
 
 
     Route::get('/purchase', Purchase\Index::class)->name('purchase.index');

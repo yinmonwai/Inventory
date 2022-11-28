@@ -1,6 +1,6 @@
 <div {{ $attributes->class([]) }}>
     <label for="search" class="block text-sm font-medium text-gray-700 sr-only">Search</label>
-    <div class="relative rounded-sm shadow">
+    <div class="relative">
         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
             <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
                  aria-hidden="true">
@@ -10,6 +10,7 @@
             </svg>
         </div>
         <input {{ $attributes->wire('model') }} type="text" name="search" id="search"
+               autocomplete="off"
                class="focus:ring-primary focus:border-primary block w-full pl-10 sm:text-sm border-gray-300 rounded-md"
                placeholder="{{ $placeholder }}">
     </div>
