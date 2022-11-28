@@ -30,7 +30,7 @@ class Create extends Component
     public $store_id;
     public $sale_date;
     public $invoice_no;
-    public $customer_id;
+    public $customer_id = 1;
     public $due_date;
     public $is_paid;
     public $payment_date;

@@ -54,7 +54,7 @@
                     <x-td-slim-with-align align="center">{{ $index + 1 }}</x-td-slim-with-align>
                     <x-td-slim-with-align align="center">{{ $sale->invoice_no }}</x-td-slim-with-align>
                     <x-td>{{ $sale->sale_date }}</x-td>
-                    <x-td>{{ isset($sale->customer) ? $sale->customer->customer_name : '' }}
+                    <x-td>{{ $sale->customer?->customer_name }}
                     </x-td>
                     <x-td>{{ $sale->due_date }}</x-td>
 

@@ -4,10 +4,14 @@
             'bg-primary text-white hover:bg-blue-900' => $active,
             'bg-departure' => !$active,
         ])>
-    <div class="flex-1 py-1 px-2 flex items-center justify-center w-full">
-        {!! $label !!}
+    <div class=" flex-1 py-1 px-2 flex items-center justify-center w-full">
+        <span class="font-semibold">
+            {!! $label !!}
+        </span>
     </div>
     <div class="px-2 py-1 w-full text-center">
-        MMK &nbsp;{{ $price }}
+        <span>
+            MMK&nbsp;{{ $price }}
+        </span>
     </div>
 </button>

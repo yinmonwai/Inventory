@@ -41,7 +41,7 @@ class Create extends Component
     public $store_id;
     public $sale_date;
     public $invoice_no;
-    public $customer_id;
+    public $customer_id = 1;
     public $due_date;
     public $is_paid;
     public $payment_date;
@@ -267,7 +267,6 @@ class Create extends Component
             $this->sales = Sale::with('customer')
             ->whereDate('sale_date', $this->selectedSaleDate)
             ->where('payment_type_id', 1)
-            ->whereNull('customer_id')
             ->where('created_user_id', auth()->id())
             ->get();
         }

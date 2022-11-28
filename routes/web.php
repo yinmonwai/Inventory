@@ -7,6 +7,7 @@ use App\Http\Livewire\ItemMain;
 use App\Http\Livewire\Item;
 use App\Http\Livewire\Purchase;
 use App\Http\Livewire\ItemPrice;
+use App\Http\Livewire\Report;
 use App\Http\Livewire\Sale;
 use App\Http\Livewire\SalesDetailReport;
 use App\Http\Livewire\SalesSummaryReport;
@@ -53,6 +54,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/reports/sales-details', SalesDetailReport::class)->name('report.sales-detail');
     Route::get('/reports/sales-summary', SalesSummaryReport::class)->name('report.sales-summary');
+    Route::get('/reports/expense-details', Report\ExpenseDetail::class)->name('report.expense-details');
+    Route::get('/reports/expense-summary', Report\ExpenseSummary::class)->name('report.expense-summary');
 
     Route::get('/users', User\Index::class)->name('users');
 
