@@ -1,6 +1,6 @@
 <button type="button" {{ $attributes->wire('click') }}
         @class([
-            'border rounded-md h-[5rem] w-[5.7rem] flex-1 flex-shrink-0 flex items-center justify-center text-xs',
+            'border rounded-md flex-1 flex-shrink-0 flex items-center justify-center text-xs',
             'bg-primary text-white hover:bg-blue-900' => $active,
             // 'bg-gray-200' => !$active,
             'bg-reserved-confirmed' => !$active,

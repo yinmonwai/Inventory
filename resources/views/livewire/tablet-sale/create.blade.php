@@ -22,7 +22,7 @@
                 </div>
 
                 <div
-                     class="mb-3 grid grid-rows-2 bg-gray-100 rounded-md grid-flow-col justify-start gap-1 sm:h-[21.2vh] xl:h-[24.4vh] overflow-x-auto">
+                     class="mb-3 grid grid-rows-[repeat(2,4.5em)] bg-gray-100 rounded-md grid-flow-col auto-cols-[5.7rem] justify-start gap-1 overflow-x-auto">
                     @foreach ($itemSubs as $sub)
                         <x-item-card-button wire:click="$set('selectedItemSubId', {{ $sub->id }})"
                                             active="{{ $selectedItemSubId == $sub->id }}"
