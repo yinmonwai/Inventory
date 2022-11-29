@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Livewire;
+namespace App\Http\Livewire\Report;
 
 use App\Exports\SalesDetailExport;
 use App\Models\SaleDetail;
@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 use Maatwebsite\Excel\Facades\Excel;
 
-class SalesDetailReport extends Component
+class SalesDetail extends Component
 {
     // use AuthorizesRequests;
     use WithPrinting;
@@ -84,6 +84,6 @@ class SalesDetailReport extends Component
         ->groupBy('item_id')
         ->get();
 
-        return view('livewire.sales-detail-report');
+        return view('livewire.report.sales-detail');
     }
 }

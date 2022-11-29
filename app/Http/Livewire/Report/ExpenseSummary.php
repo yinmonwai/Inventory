@@ -2,10 +2,12 @@
 
 namespace App\Http\Livewire\Report;
 
+use App\Exports\ExpenseSummaryExport;
 use App\Models\ExpenseType;
 use App\Traits\WithPrinting;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ExpenseSummary extends Component
 {
@@ -14,6 +16,19 @@ class ExpenseSummary extends Component
     public $expenseTypes;
     public $fromDate;
     public $toDate;
+
+    public function export()
+    {
+        $data['date_from'] = $this->fromDate;
+        $data['date_to'] = $this->toDate;
+        $data['expenseTypes'] = $this->expenseTypes;
+
+        $name = 'Expense-Summary-Report';
+        $printOutTime = now()->format('Y_m_d_Hi');
+        $name = "{$printOutTime}_$name.xlsx";
+
+        return Excel::download(new ExpenseSummaryExport($data), $name);
+    }
 
     public function print()
     {
@@ -47,7 +62,7 @@ class ExpenseSummary extends Component
     protected function loadSummary()
     {
         $this->expenseTypes = ExpenseType::with(['expenses' => function ($query) {
-            $query->select('id', 'expense_type_id', DB::raw('price * qty as amount'))
+            $query->select('id', 'expense_type_id', 'price', 'qty', DB::raw('price * qty as amount'))
             ->whereDate('expense_date', '>=', $this->fromDate)
             ->whereDate('expense_date', '<=', $this->toDate);
         }])

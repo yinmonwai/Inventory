@@ -7,8 +7,6 @@
     <x-content-header-section>
         <div class="flex items-center space-x-8">
             <div class="flex items-center space-x-4">
-                {{-- <x-table-filter-input class="w-72" wire:model="search" placeholder="Invoice No..." /> --}}
-
                 <x-table-filter-select-comp wire:model="selectedExpenseTypeId" label="All Expense Types" :options="$expenseTypes"
                                             for="expenseTypes"
                                             optionValue="id" optionDisplay="expense_type_name" />
