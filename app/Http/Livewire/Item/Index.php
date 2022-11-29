@@ -86,10 +86,10 @@ class Index extends Component
     {
         $this->reset('itemSubId');
     }
-
+    
     function updatedItemSubId($v)
     {
-        $this->itemMainId = ItemSub::find($v)->itemMain->id;
+        $this->itemMainId = ItemSub::find($v)?->itemMain->id;
     }
 
     public function render()
