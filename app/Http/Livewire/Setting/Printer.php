@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Livewire;
+namespace App\Http\Livewire\Setting;
 
 use App\Models\Store;
 use Livewire\Component;
 
-class PrinterSetup extends Component
+class Printer extends Component
 {
     public $store;
 
@@ -36,6 +36,6 @@ class PrinterSetup extends Component
     }
     public function render()
     {
-        return view('livewire.printer-setup');
+        return view('livewire.setting.printer');
     }
 }

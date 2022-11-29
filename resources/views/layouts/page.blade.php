@@ -146,8 +146,8 @@
 
 
                 {{-- Shared Components --}}
-                <livewire:change-user-password />
-                <livewire:printer-setup />
+                <livewire:setting.user-password />
+                <livewire:setting.printer />
 
 
                 {{-- Notifaction Toaster --}}

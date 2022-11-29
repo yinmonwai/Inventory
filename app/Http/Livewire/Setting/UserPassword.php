@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Livewire;
+namespace App\Http\Livewire\Setting;
 
 use App\Models\User;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Component;
 
-class ChangeUserPassword extends Component
+class UserPassword extends Component
 {
     use AuthorizesRequests;
 
@@ -53,6 +53,6 @@ class ChangeUserPassword extends Component
 
     public function render()
     {
-        return view('livewire.change-user-password');
+        return view('livewire.setting.user-password');
     }
 }

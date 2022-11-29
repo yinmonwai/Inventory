@@ -16,7 +16,7 @@
     <x-header-mpdf appName="{{ config('app.name') }}" appAddress="{{ config('app.address') }}" />
 
     <div class="text-center mt-8">
-        <p>Sales Summary {{ $data['overDueOnly'] ? '(Overdue Only)' : '' }}</p>
+        <p>Sales Summary ({{ $data['filters'] }}{{ $data['overDueOnly'] ? ', Overdue Only' : '' }})</p>
     </div>
 
     <div class="mb-5">
