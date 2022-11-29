@@ -7,7 +7,7 @@
         </tr>
         <tr>
             <th height="30px" colspan="7">
-                Sales Summary {{ $data['overDueOnly'] ? '(Overdue Only)' : '' }}
+                Sales Summary ({{ $data['filters'] }}{{ $data['overDueOnly'] ? ', Overdue Only' : '' }})
             </th>
         </tr>
         <tr>

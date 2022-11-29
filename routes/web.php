@@ -14,6 +14,7 @@ use App\Http\Livewire\TabletSale;
 use App\Http\Livewire\User;
 use App\Models\Expense as ModelsExpense;
 use App\Models\ExpenseType as ExtModel;
+use App\Models\Purchase as ModelPurchase;
 use App\Models\SaleDetail;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
@@ -54,6 +55,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/reports/sales-details', Report\SalesDetail::class)->name('report.sales-detail');
     Route::get('/reports/sales-summary', Report\SalesSummary::class)->name('report.sales-summary');
+    Route::get('/reports/purchase-details', Report\PurchaseDetail::class)->name('report.purchase-detail');
+    Route::get('/reports/purchase-summary', Report\PurchaseSummary::class)->name('report.purchase-summary');
     Route::get('/reports/expense-by-type', Report\ExpenseByType::class)->name('report.expense-by-type');
     Route::get('/reports/expense-detail', Report\ExpenseDetail::class)->name('report.expense-detail');
     Route::get('/reports/expense-summary', Report\ExpenseSummary::class)->name('report.expense-summary');
@@ -73,6 +76,36 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/test', function () {
     // for testing
+
+    return ModelPurchase::select('id', 'invoice_no', 'supplier_id', DB::raw('
+    	case
+    	  when payment_type_id = 1 then total
+    	  else 0
+    	end as cash,
+    	case
+    	  when payment_type_id = 2 then total
+    	  else 0
+    	end as credit,
+    	total as total_amount
+	'))
+    ->with('supplier:id,supplier_name')
+    ->get();
+
+    // 	"SELECT purchases.id, invoice_no, suppliers.supplier_name as supplier, purchase_date,
+    // 	case
+    // 	  when payment_type_id = 1 then total
+    // 	  else 0
+    // 	end as 'cash',
+    // 	case
+    // 	  when payment_type_id = 2 then total
+    // 	  else 0
+    // 	end as 'credit',
+    // 	total as 'total_amount'
+    //   from
+    // 	purchases
+    // 	left join suppliers on suppliers.id = purchases.supplier_id
+    // 	where convert(purchase_date, date) >= '$this->dateFrom'
+    // 	and convert(purchase_date, date) <= '$this->dateTo'
 
     return ExtModel::with(['expenses' => function ($query) {
         $query->select('id', 'expense_type_id', 'price', 'qty', DB::raw('price * qty as amount'))

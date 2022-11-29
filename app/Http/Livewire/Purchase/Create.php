@@ -248,11 +248,12 @@ class Create extends Component
         $this->store_id = app('Store')->store_id;
 
         if (app('Store')->store_type_id == 2) {
-            $this->supplier_name = "Main Store";
+            $this->supplier_name = "Default Supplier";
         }
 
         $this->purchase_date = today()->toDateString();
         $this->payment_type_id = 2;
+        $this->supplier_id = 1;
 
         $this->created_user_id = auth()->id();
 
