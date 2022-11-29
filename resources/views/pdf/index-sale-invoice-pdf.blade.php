@@ -31,11 +31,32 @@
                         </tr>
                     @endif
                     <tr>
-                        <x-th-mpdf-slip class="border-b" align="left" width="7mm">No.</x-th-mpdf-slip>
-                        <x-th-mpdf-slip class="border-b" align="left" width="30mm">Item</x-th-mpdf-slip>
-                        <x-th-mpdf-slip class="border-b" align="center" width="7mm">Qty</x-th-mpdf-slip>
-                        <x-th-mpdf-slip class="border-b" align="right" width="10mm">Price</x-th-mpdf-slip>
-                        <x-th-mpdf-slip class="border-b" align="right" width="10mm">Amount</x-th-mpdf-slip>
+                        <td>&nbsp;</td>
+                    </tr>
+                    
+                    <tr>
+                        <td colspan="2" class="text-xxs">
+                            {{ $data['customer_name'] ?? '' }}
+                        </td>
+                        <td colspan="3" class="text-xxs" align="right">
+                            {{ now()->format('d-m-y g:i A') }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class="text-xxs">
+                            Inv No. {{ $data['invoice_no'] }}
+                        </td>
+                        <td colspan="3" class="text-xxs" align="right">
+                            Date {{ $data['date'] }}
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <x-th-mpdf-slip class="border-b border-t" align="left" width="7mm">No.</x-th-mpdf-slip>
+                        <x-th-mpdf-slip class="border-b border-t" align="left" width="30mm">Item</x-th-mpdf-slip>
+                        <x-th-mpdf-slip class="border-b border-t" align="center" width="5mm">Qty</x-th-mpdf-slip>
+                        <x-th-mpdf-slip class="border-b border-t" align="right" width="12mm">Price</x-th-mpdf-slip>
+                        <x-th-mpdf-slip class="border-b border-t" align="right" width="12mm">Amount</x-th-mpdf-slip>
                     </tr>
                 </thead>
             </table>

@@ -19,24 +19,46 @@
             <table border="0" style="width: 100%; border-collapse: collapse">
                 <thead>
                     <tr>
-                        <th colspan="5" class="font-normal text-xxs">
+                        <th colspan="5" class="text-xxs font-normal">
                             {{ ucwords(app('Store')->store_name) }}
                         </th>
                     </tr>
                     @if (app('Store')->is_visible)
                         <tr>
-                            <th colspan="5" class="font-normal text-xxs">
+                            <th colspan="5" class="text-xxs font-normal">
                                 {{ app('Store')->address . '.' }}
                                 {{ isset(app('Store')->phone) ? ' Phone: ' . app('Store')->phone : '' }}
                             </th>
                         </tr>
                     @endif
+
                     <tr>
-                        <x-th-mpdf-slip class="border-b" align="left" width="7mm">No.</x-th-mpdf-slip>
-                        <x-th-mpdf-slip class="border-b" align="left" width="30mm">Item</x-th-mpdf-slip>
-                        <x-th-mpdf-slip class="border-b" align="center" width="5mm">Qty</x-th-mpdf-slip>
-                        <x-th-mpdf-slip class="border-b" align="right" width="12mm">Price</x-th-mpdf-slip>
-                        <x-th-mpdf-slip class="border-b" align="right" width="12mm">Amount</x-th-mpdf-slip>
+                        <td>&nbsp;</td>
+                    </tr>
+                    
+                    <tr>
+                        <td colspan="2" class="text-xxs">
+                            {{ $data['customer_name'] ?? '' }}
+                        </td>
+                        <td colspan="3" class="text-xxs" align="right">
+                            {{ now()->format('d-m-y g:i A') }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class="text-xxs">
+                            Inv No. {{ $data['invoice_no'] }}
+                        </td>
+                        <td colspan="3" class="text-xxs" align="right">
+                            Date {{ $data['date'] }}
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <x-th-mpdf-slip class="border-b border-t" align="left" width="7mm">No.</x-th-mpdf-slip>
+                        <x-th-mpdf-slip class="border-b border-t" align="left" width="30mm">Item</x-th-mpdf-slip>
+                        <x-th-mpdf-slip class="border-b border-t" align="center" width="5mm">Qty</x-th-mpdf-slip>
+                        <x-th-mpdf-slip class="border-b border-t" align="right" width="12mm">Price</x-th-mpdf-slip>
+                        <x-th-mpdf-slip class="border-b border-t" align="right" width="12mm">Amount</x-th-mpdf-slip>
                     </tr>
                 </thead>
             </table>
@@ -49,20 +71,24 @@
                         <x-td-mpdf-slip align="left" width="7mm">{{ $index + 1 . '.' }}</x-td-mpdf-slip>
                         <x-td-mpdf-slip align="left" width="30mm">{{ $detail['item_name'] }}</x-td-mpdf-slip>
                         <x-td-mpdf-slip align="center" width="5mm">{{ $detail['qty'] }}</x-td-mpdf-slip>
-                        <x-td-mpdf-slip align="right" width="12mm">{{ number_format($detail['price'], 0, '.', ',') }}</x-td-mpdf-slip>
-                        <x-td-mpdf-slip align="right" width="12mm">{{ number_format($detail['price'] * $detail['qty'], 0, '.', ',') }}
+                        <x-td-mpdf-slip align="right" width="12mm">
+                            {{ number_format($detail['price'], 0, '.', ',') }}</x-td-mpdf-slip>
+                        <x-td-mpdf-slip align="right" width="12mm">
+                            {{ number_format($detail['price'] * $detail['qty'], 0, '.', ',') }}
                         </x-td-mpdf-slip>
                     </tr>
                 @endforeach
 
                 <tr style="border: none">
                     <x-td-mpdf-slip style="border: none" colspan="4" align="right">Sub Total:</x-td-mpdf-slip>
-                    <x-td-mpdf-slip style="border: none" align="right">{{ number_format($data['sub_total'], 0, '.', ',') }}
+                    <x-td-mpdf-slip style="border: none" align="right">
+                        {{ number_format($data['sub_total'], 0, '.', ',') }}
                     </x-td-mpdf-slip>
                 </tr>
                 <tr style="border: none">
                     <x-td-mpdf-slip style="border: none" colspan="4" align="right"> Discount:</x-td-mpdf-slip>
-                    <x-td-mpdf-slip style="border: none" align="right">{{ number_format($data['discount_amount'], 0, '.', ',') }}
+                    <x-td-mpdf-slip style="border: none" align="right">
+                        {{ number_format($data['discount_amount'], 0, '.', ',') }}
                     </x-td-mpdf-slip>
                 </tr>
                 <tr style="">
@@ -73,7 +99,8 @@
                 </tr>
                 <tr style="border: none">
                     <x-td-mpdf-slip style="border: none" colspan="4" align="right">Total:</x-td-mpdf-slip>
-                    <x-td-mpdf-slip style="border: none" align="right">{{ number_format($data['total'], 0, '.', ',') }}
+                    <x-td-mpdf-slip style="border: none" align="right">
+                        {{ number_format($data['total'], 0, '.', ',') }}
                     </x-td-mpdf-slip>
                 </tr>
                 <tr style="">
@@ -84,7 +111,8 @@
                 </tr>
                 <tr style="border: none">
                     <x-td-mpdf-slip style="border: none" colspan="4" align="right">Balance:</x-td-mpdf-slip>
-                    <x-td-mpdf-slip style="border: none" align="right">{{ number_format($data['balance'], 0, '.', ',') }}
+                    <x-td-mpdf-slip style="border: none" align="right">
+                        {{ number_format($data['balance'], 0, '.', ',') }}
                     </x-td-mpdf-slip>
                 </tr>
             </tbody>
@@ -92,7 +120,7 @@
     @else
         <x-header-auto-mpdf />
 
-        <div class="text-center mt-8">
+        <div class="mt-8 text-center">
             <p>Invoice</p>
         </div>
 
@@ -150,17 +178,20 @@
                         <x-td-mpdf>{{ $detail['item_name'] }}</x-td-mpdf>
                         <x-td-mpdf align="right">{{ number_format($detail['price'], 0, '.', ',') }}</x-td-mpdf>
                         <x-td-mpdf align="center">{{ $detail['qty'] }}</x-td-mpdf>
-                        <x-td-mpdf align="right">{{ number_format($detail['price'] * $detail['qty'], 0, '.', ',') }}</x-td-mpdf>
+                        <x-td-mpdf align="right">{{ number_format($detail['price'] * $detail['qty'], 0, '.', ',') }}
+                        </x-td-mpdf>
                     </tr>
                 @endforeach
 
                 <tr style="border: none">
                     <x-td-mpdf style="border: none" colspan="4" align="right">Sub Total:</x-td-mpdf>
-                    <x-td-mpdf style="border: none" align="right">{{ number_format($data['sub_total'], 0, '.', ',') }}</x-td-mpdf>
+                    <x-td-mpdf style="border: none" align="right">
+                        {{ number_format($data['sub_total'], 0, '.', ',') }}</x-td-mpdf>
                 </tr>
                 <tr style="border: none">
                     <x-td-mpdf style="border: none" colspan="4" align="right"> Discount:</x-td-mpdf>
-                    <x-td-mpdf style="border: none" align="right">{{ number_format($data['discount_amount'], 0, '.', ',') }}</x-td-mpdf>
+                    <x-td-mpdf style="border: none" align="right">
+                        {{ number_format($data['discount_amount'], 0, '.', ',') }}</x-td-mpdf>
                 </tr>
                 <tr style="">
                     <x-td-mpdf style="border: none" colspan="4" align="right">Tax:</x-td-mpdf>
