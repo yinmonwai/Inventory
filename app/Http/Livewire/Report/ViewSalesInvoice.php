@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Livewire;
+namespace App\Http\Livewire\Report;
 
 use App\Models\Customer;
 use App\Models\Inhouse;
@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Livewire\Component;
 
-class ViewInvoice extends Component
+class ViewSalesInvoice extends Component
 {
     use WithPrinting;
 
@@ -87,7 +87,7 @@ class ViewInvoice extends Component
             $this->paymentTypes = PaymentType::all('id', 'payment_type_name');
         }
 
-        return view('livewire.view-invoice');
+        return view('livewire.report.view-sales-invoice');
     }
 
     protected function loadComponentData($sale)

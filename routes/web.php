@@ -9,11 +9,11 @@ use App\Http\Livewire\Purchase;
 use App\Http\Livewire\ItemPrice;
 use App\Http\Livewire\Report;
 use App\Http\Livewire\Sale;
-use App\Http\Livewire\SalesDetailReport;
-use App\Http\Livewire\SalesSummaryReport;
 use App\Http\Livewire\StockOut;
 use App\Http\Livewire\TabletSale;
 use App\Http\Livewire\User;
+use App\Models\Expense as ModelsExpense;
+use App\Models\ExpenseType as ExtModel;
 use App\Models\SaleDetail;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
@@ -52,9 +52,10 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/stockouts', StockOut\Index::class)->name('stockout.index');
 
-    Route::get('/reports/sales-details', SalesDetailReport::class)->name('report.sales-detail');
-    Route::get('/reports/sales-summary', SalesSummaryReport::class)->name('report.sales-summary');
-    Route::get('/reports/expense-details', Report\ExpenseDetail::class)->name('report.expense-details');
+    Route::get('/reports/sales-details', Report\SalesDetail::class)->name('report.sales-detail');
+    Route::get('/reports/sales-summary', Report\SalesSummary::class)->name('report.sales-summary');
+    Route::get('/reports/expense-by-type', Report\ExpenseByType::class)->name('report.expense-by-type');
+    Route::get('/reports/expense-detail', Report\ExpenseDetail::class)->name('report.expense-detail');
     Route::get('/reports/expense-summary', Report\ExpenseSummary::class)->name('report.expense-summary');
 
     Route::get('/users', User\Index::class)->name('users');
@@ -72,6 +73,33 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/test', function () {
     // for testing
+
+    return ExtModel::with(['expenses' => function ($query) {
+        $query->select('id', 'expense_type_id', 'price', 'qty', DB::raw('price * qty as amount'))
+        ->whereDate('expense_date', '>=', '2022-11-28')
+        ->whereDate('expense_date', '<=', '2022-11-29');
+    }])
+    ->get();
+
+    return ModelsExpense::first();
+
+    return ExtModel::select('id', 'expense_type_name')
+    // ->with('expenses:id,expense_date,expense_type_id,description,price,qty,amount')
+    ->with('expenses')
+    ->whereHas('expenses', function ($query) {
+        $query->whereDate('expense_date', '>=', '2022-11-28')
+        ->whereDate('expense_date', '<=', '2022-11-29');
+    }, '>=', 0)->get();
+
+
+    // return ExpenseModel::with('expenseType:id,expense_type_name')
+    // ->select('*', DB::raw('price * qty as amount'))
+    // ->whereDate('expense_date', '>=', '2022-11-28')
+    // ->whereDate('expense_date', '<=', '2022-11-29')
+    // ->get()
+    // ->groupBy(function ($expense) {
+    //     return $expense->expenseType->expense_type_name;
+    // });
 
     $search = '';
     return SaleDetail::with(['item', 'sale'])

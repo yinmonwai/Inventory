@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Livewire;
+namespace App\Http\Livewire\Report;
 
 use App\Exports\SalesSummaryExport;
 use App\Models\Sale;
@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 use Maatwebsite\Excel\Facades\Excel;
 
-class SalesSummaryReport extends Component
+class SalesSummary extends Component
 {
     use WithPrinting;
 
@@ -67,6 +67,6 @@ class SalesSummaryReport extends Component
         ->whereDate('sale_date', '<=', $this->dateTo)
         ->get();
 
-        return view('livewire.sales-summary-report');
+        return view('livewire.report.sales-summary');
     }
 }

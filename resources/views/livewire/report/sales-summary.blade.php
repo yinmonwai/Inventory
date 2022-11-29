@@ -84,5 +84,5 @@
         </tbody>
     </x-sticky-table-wrapper>
 
-    <livewire:view-invoice />
+    <livewire:report.view-sales-invoice />
 </x-page-layout>

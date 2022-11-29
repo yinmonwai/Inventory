@@ -10,7 +10,10 @@
                 <x-datepicker-inline-label label="To" wire:model="toDate" />
             </div>
 
-            <x-print-button />
+            <div>
+                <x-export-button />
+                <x-print-button />
+            </div>
         </div>
     </x-content-header-section>
 
