@@ -5,9 +5,9 @@
 
 
     <div class="min-h-[24rem]">
-        <div class="grid grid-cols-2 gap-x-5">
+        <div class="grid grid-cols-5 gap-x-5">
             {{-- Left --}}
-            <div class="col-span-1">
+            <div class="col-span-3">
                 <div class="mb-3 overflow-x-auto whitespace-nowrap flex space-x-3">
                     @foreach ($itemMains as $main)
                         <x-button-h36 wire:click="$set('selectedItemMainId', {{ $main->id }})"
@@ -31,7 +31,7 @@
                 </div>
 
                 @if ($items->count() > 0)
-                    <div class="grid grid-cols-5 bg-gray-100 rounded-md gap-1 sm:h-[54.2vh] xl:h-[51vh] content-start overflow-y-auto">
+                    <div class="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] bg-gray-100 rounded-md gap-1 sm:h-[54.2vh] xl:h-[51vh] content-start overflow-y-auto">
                         @foreach ($items as $item)
                             <x-item-card-button-with-price wire:click="addToSale({{ $item->id }})"
                                                            :active="false"
@@ -47,7 +47,7 @@
             </div>
 
             {{-- Right --}}
-            <div class="col-span-1">
+            <div class="col-span-2">
                 <div class="mb-3">
                     <div class="grid grid-cols-2 gap-x-3">
                         <div class="col-span-1">
