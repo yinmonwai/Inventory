@@ -28,7 +28,6 @@ class Edit extends Component
             'item.item_sub_id' => 'required|integer',
             'item.item_code' => 'required|string|unique:items,item_code,' . $this->item->id,
             'item.item_name' => 'required|string',
-            'item.unit' => 'required|string',
             'item.reorder' => 'required|integer',
             'item.sales_price' => 'required|integer',
             'item.updated_user_id' => 'required|integer',

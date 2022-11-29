@@ -16,7 +16,7 @@ class Create extends Component
 
     public $itemCategories;
     public $selectedItemMainId;
-    public $itemSubcategories = [];
+    public $itemSubcategories;
     public $item;
     public $showItemCreateForm = false;
 
@@ -27,7 +27,6 @@ class Create extends Component
         'item.item_sub_id' => 'required|integer',
         'item.item_code' => 'required|string|unique:items,item_code',
         'item.item_name' => 'required|string',
-        'item.unit' => 'required|string',
         'item.sales_price' => 'required|integer',
         'item.reorder' => 'required|integer',
         'item.created_user_id' => 'required|integer',
@@ -47,23 +46,22 @@ class Create extends Component
 
     function updatingSelectedItemMainId($value)
     {
-        $this->itemSubcategories = ItemSub::select('id', 'item_sub_name')->where('item_main_id', $value)->get();
         unset($this->item->item_sub_id);
+        $this->itemSubcategories = ItemSub::select('id', 'item_sub_name')->where('item_main_id', $value)->get();
     }
 
-    public function createItem($itemMainId, $itemSubId = null)
+    public function createItem($itemMainId, $itemSubId)
     {
         // $this->authorize('create', Item::class);
-
         $this->resetValidation();
         $this->reset();
 
         $this->itemCategories = ItemMain::all('id', 'item_main_name');
-        $this->selectedItemMainId = $itemMainId ?? $this->itemCategories->first()->id;
+        $this->selectedItemMainId = $itemMainId ?: $this->itemCategories->first()->id;
         $this->updatingSelectedItemMainId($this->selectedItemMainId);
 
         $this->item = new Item();
-        $this->item->item_sub_id = $itemSubId;
+        $this->item->item_sub_id = $itemSubId ?: $this->itemSubcategories->first()->id;
 
         $this->showItemCreateForm = true;
     }

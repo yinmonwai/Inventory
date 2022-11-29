@@ -25,11 +25,11 @@
                             <x-form-input-with-description-comp class="col-span-4" wire:model.defer="item.item_code"
                                 label="Item Code*" for="item.item_code" description="Must be unique." type="text" />
 
-                            <x-form-input-comp class="col-span-2" wire:model.defer="item.unit" label="Unit*"
+                            <x-form-input-comp class="col-span-2" wire:model.defer="item.unit" label="Unit"
                                 for="item.unit" type="text" />
 
                             <x-form-input-comp class="col-span-4" wire:model.defer="item.sales_price"
-                                label="Sales Price*" for="item.sales_price" type="text" />
+                                label="Sales Price*" for="item.sales_price" type="number" />
 
                             <x-form-input-comp class="col-span-2" wire:model.defer="item.reorder" label="Reorder*"
                                 for="item.reorder" type="number" />
