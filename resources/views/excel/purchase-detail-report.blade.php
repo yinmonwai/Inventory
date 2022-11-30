@@ -16,8 +16,8 @@
                 Date From: {{ $data['date_from'] }}
             </th>
         </tr>
-        <tr>
-            <th height="30px" colspan="6">
+        <tr height="30px">
+            <th colspan="6">
                 Date To: {{ $data['date_to'] }}
             </th>
         </tr>
@@ -25,7 +25,7 @@
         <tr height="30px"></tr>
 
         <tr height="30px">
-            <th width="80px">Sr. No</th>
+            <th>Sr. No</th>
             <th>Purchase Date</th>
             <th>Item</th>
             <th>Price</th>
@@ -36,14 +36,12 @@
     <tbody>
         @foreach ($data['purchaseDetails'] as $index => $detail)
             <tr height="30px">
-                <td align="center">{{ $index + 1 }}</td>
+                <td>{{ $index + 1 }}</td>
                 <td>{{ $detail->purchase->purchase_date }}</td>
                 <td>{{ $detail->item->item_name }}</td>
-                <td align="right">
-                    {{ number_format($detail->price) }}
-                </td>
-                <td align="center">{{ $detail->qty }}</td>
-                <td align="right">{{ number_format($detail->amount) }} </td>
+                <td>{{ $detail->price }}</td>
+                <td>{{ $detail->qty }}</td>
+                <td>{{ $detail->amount }} </td>
             </tr>
         @endforeach
     </tbody>

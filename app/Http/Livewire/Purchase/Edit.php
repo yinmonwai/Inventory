@@ -123,7 +123,9 @@ class Edit extends Component
                     } elseif ($detail['original_qty'] < $detail['qty']) {
                         $diff = $detail['qty'] - $detail['original_qty'];
                     }
-                    Item::find($detail['item_id'])->increment('current_qty', $diff);
+                    $item = Item::find($detail['item_id']);
+                    $item->increment('current_qty', $diff);
+                    $item->update([ 'purchase_price' => $detail['price'] ]);
                 }
             }
 
@@ -137,7 +139,9 @@ class Edit extends Component
                         'qty' => $detail['qty'],
                     ]);
 
-                    Item::find($detail['item_id'])->increment('current_qty', $detail['qty']);
+                    Item::find($detail['item_id']);
+                    $item->increment('current_qty', $diff);
+                    $item->update([ 'purchase_price' => $detail['price'] ]);
                 }
             }
 

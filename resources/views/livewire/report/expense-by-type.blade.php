@@ -28,8 +28,8 @@
                 <x-sticky-table-wrapper-no-pb>
                     <thead class="bg-gray-50">
                         <tr class="divide-x">
-                            <x-th width="50px" align="center">Sr. No</x-th>
-                            <x-th width="50px" align="center">Reg No</x-th>
+                            <x-th width="90px" align="center">Sr. No</x-th>
+                            <x-th width="100px" align="center">Reg No</x-th>
                             <x-th width="150px">Date</x-th>
                             <x-th width="150px">Expense Type</x-th>
                             <x-th>Description</x-th>

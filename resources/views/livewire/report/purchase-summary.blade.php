@@ -21,16 +21,11 @@
                         </li>
                     @endforeach
                 </x-combobox>
-
-
-                {{-- <x-table-filter-select-comp wire:model="selectedSupplierId" label="All Suppliers" :options="$suppliers"
-                                            for="selectedSupplierId"
-                                            optionValue="id" optionDisplay="supplier_name" /> --}}
             </div>
 
             <div>
-                <x-print-button />
                 <x-export-button />
+                <x-print-button />
             </div>
         </div>
     </x-content-header-section>
@@ -40,8 +35,8 @@
         <thead class="bg-gray-50">
             <tr class="divide-x">
                 <x-th width="50px"></x-th>
-                <x-th align="center" width="80px">Sr. No</x-th>
-                <x-th align="center" width="80px">Reg No</x-th>
+                <x-th align="center" width="90px">Sr. No</x-th>
+                <x-th align="center" width="100px">Reg No</x-th>
                 <x-th>Invoice No</x-th>
                 <x-th>Supplier</x-th>
                 <x-th>Purchase Date</x-th>

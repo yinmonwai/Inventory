@@ -38,7 +38,7 @@ class PurchaseSummaryExport implements FromView, ShouldAutoSize, WithDefaultStyl
             'alignment' => ['horizontal' => Alignment::HORIZONTAL_CENTER],
         ]);
 
-        $maxRow = count($this->data['purchaseSummary']) + 5;
+        $maxRow = count($this->data['purchaseSummary']) + 6;
 
         $sheet->getStyle("F6:H$maxRow")->applyFromArray([
             'alignment' => [
@@ -50,11 +50,9 @@ class PurchaseSummaryExport implements FromView, ShouldAutoSize, WithDefaultStyl
     public function columnFormats(): array
     {
         return [
-            'A' => NumberFormat::FORMAT_NUMBER,
-            'E' => NumberFormat::FORMAT_NUMBER_COMMA_SEPARATED1,
-            'F' => NumberFormat::FORMAT_NUMBER,
-            'G' => NumberFormat::FORMAT_NUMBER,
-            'H' => NumberFormat::FORMAT_NUMBER,
+            'F' => NumberFormat::FORMAT_NUMBER_COMMA_SEPARATED1,
+            'G' => NumberFormat::FORMAT_NUMBER_COMMA_SEPARATED1,
+            'H' => NumberFormat::FORMAT_NUMBER_COMMA_SEPARATED1,
         ];
     }
 

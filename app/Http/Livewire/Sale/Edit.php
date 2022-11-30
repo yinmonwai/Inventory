@@ -70,6 +70,7 @@ class Edit extends Component
 
     protected $rules = [
         'saleDetails.*.item_code' => 'required|string',
+        'saleDetails.*.purchase_price' => 'required|numeric|between:0,999999999.99',
         'saleDetails.*.original_price' => 'required|numeric|between:0,999999999.99',
         'saleDetails.*.price' => 'required|numeric|between:0,999999999.99',
         'saleDetails.*.qty' => 'required|integer',
@@ -127,6 +128,7 @@ class Edit extends Component
                     SaleDetail::create([
                         'sale_id' => $this->sale_id,
                         'item_id' => $detail['item_id'],
+                        'purchase_price' => $detail['purchase_price'],
                         'original_price' => $detail['original_price'],
                         'price' => $detail['price'],
                         'qty' => $detail['qty'],
@@ -381,6 +383,7 @@ class Edit extends Component
         $this->saleDetails[$this->editingIndex]['item_code'] = $item->item_code;
         $this->saleDetails[$this->editingIndex]['item_name'] = $item->item_name;
         $this->saleDetails[$this->editingIndex]['unit'] = $item->unit;
+        $this->saleDetails[$this->editingIndex]['purchase_price'] = $item->purchase_price;
         $this->saleDetails[$this->editingIndex]['original_price'] = $item->sales_price;
         $this->saleDetails[$this->editingIndex]['price'] = $item->sales_price;
         $this->saleDetails[$this->editingIndex]['qty'] = 1;
@@ -398,6 +401,7 @@ class Edit extends Component
             'item_code' => '',
             'item_name' => '',
             'unit' => '',
+            'purchase_price' => 0,
             'original_price' => 0,
             'price' => 0,
             'qty' => 0,
@@ -497,6 +501,7 @@ class Edit extends Component
                 'item_code' => $detail->item->item_code,
                 'item_name' => $detail->item->item_name,
                 'unit' => $detail->item->unit,
+                'purchase_price' => $detail->purchase_price,
                 'original_price' => $detail->original_price,
                 'price' => $detail->price,
                 'qty' => $detail->qty,

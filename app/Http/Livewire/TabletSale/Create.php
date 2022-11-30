@@ -6,12 +6,10 @@ use App\Models\Customer;
 use App\Models\Item;
 use App\Models\ItemMain;
 use App\Models\ItemSub;
-use App\Models\PaymentType;
 use App\Models\Sale;
 use App\Models\SaleDetail;
 use App\Traits\WithInvoicing;
 use App\Traits\WithPrinting;
-use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 
@@ -35,6 +33,10 @@ class Create extends Component
     public $isDirty = false;
     public $showItemRemoveConfirmation = false;
     public $showInvoicesModal = false;
+    public $showQtyEditModal = false;
+    public $showPriceEditModal = false;
+    public $editingItemQty;
+    public $editingItemPrice;
 
     // Sales Table Fill
     public $sale_id;
@@ -63,6 +65,7 @@ class Create extends Component
 
     protected $rules = [
         'saleDetails.*.item_code' => 'required|string',
+        'saleDetails.*.purchase_price' => 'required|numeric|between:0,999999999.99',
         'saleDetails.*.original_price' => 'required|numeric|between:0,999999999.99',
         'saleDetails.*.price' => 'required|numeric|between:0,999999999.99',
         'saleDetails.*.qty' => 'required|integer',
@@ -116,6 +119,7 @@ class Create extends Component
                         // 'sale_id' => $this->sale_id,
                         'sale_id' => $sale->id,
                         'item_id' => $detail['item_id'],
+                        'purchase_price' => $detail['purchase_price'],
                         'original_price' => $detail['original_price'],
                         'price' => $detail['price'],
                         'qty' => $detail['qty'],
@@ -138,6 +142,48 @@ class Create extends Component
             $this->loadComponentData($sale);
             $this->isDirty = false;
         });
+    }
+
+    public function showPriceEditModal()
+    {
+        $this->editingItemPrice = $this->saleDetails[$this->selectedTableIndex]['price'];
+        $this->showPriceEditModal = true;
+    }
+
+    public function saveUpdatePrice()
+    {
+        // fixme needs validation
+        $this->saleDetails[$this->selectedTableIndex]['amount'] = $this->saleDetails[$this->selectedTableIndex]['qty'] * $this->saleDetails[$this->selectedTableIndex]['price'];
+        $this->updateAmountAndTotal();
+        $this->isDirty = true;
+        $this->showPriceEditModal = false;
+    }
+
+    public function cancelUpdatePrice()
+    {
+        $this->saleDetails[$this->selectedTableIndex]['price'] = $this->editingItemPrice;
+        $this->showPriceEditModal = false;
+    }
+
+    public function showQtyEditModal()
+    {
+        $this->editingItemQty = $this->saleDetails[$this->selectedTableIndex]['qty'];
+        $this->showQtyEditModal = true;
+    }
+
+    public function saveUpdateQty()
+    {
+        // fixme needs validation
+        $this->saleDetails[$this->selectedTableIndex]['amount'] = $this->saleDetails[$this->selectedTableIndex]['qty'] * $this->saleDetails[$this->selectedTableIndex]['price'];
+        $this->updateAmountAndTotal();
+        $this->isDirty = true;
+        $this->showQtyEditModal = false;
+    }
+
+    public function cancelUpdateQty()
+    {
+        $this->saleDetails[$this->selectedTableIndex]['qty'] = $this->editingItemQty;
+        $this->showQtyEditModal = false;
     }
 
     public function openInvoice()
@@ -215,6 +261,7 @@ class Create extends Component
                 'item_code' => $item->item_code,
                 'item_name' => $item->item_name,
                 'unit' => $item->unit,
+                'purchase_price' => $item->purchase_price,
                 'original_price' => $item->sales_price,
                 'price' => $item->sales_price,
                 'qty' => 1,
@@ -358,6 +405,7 @@ class Create extends Component
                 'item_code' => $detail->item->item_code,
                 'item_name' => $detail->item->item_name,
                 'unit' => $detail->item->unit,
+                'purchase_price' => $detail->purchase_price,
                 'original_price' => $detail->original_price,
                 'price' => $detail->price,
                 'qty' => $detail->qty,

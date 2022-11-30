@@ -22,7 +22,7 @@
         <x-sticky-table-wrapper>
             <thead class="bg-gray-50">
                 <tr class="divide-x">
-                    <x-th width="50px" align="center">Sr. No</x-th>
+                    <x-th width="90px" align="center">Sr. No</x-th>
                     <x-th>Expense Type</x-th>
                     <x-th width="150px" align="center">Amount</x-th>
                 </tr>
