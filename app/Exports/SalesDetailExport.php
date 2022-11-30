@@ -21,7 +21,7 @@ class SalesDetailExport implements FromView, ShouldAutoSize, WithDefaultStyles, 
     }
 
 
-    function defaultStyles(Style $defaultStyle)
+    public function defaultStyles(Style $defaultStyle)
     {
         return [
             'alignment' => [
@@ -31,28 +31,27 @@ class SalesDetailExport implements FromView, ShouldAutoSize, WithDefaultStyles, 
             ]
         ];
     }
-    function styles(Worksheet $sheet)
+    public function styles(Worksheet $sheet)
     {
         $sheet->getStyle('A1:B2')->applyFromArray([
             'font' => ['bold' => true],
             'alignment' => ['horizontal' => Alignment::HORIZONTAL_CENTER],
         ]);
 
-        $maxRow = count($this->data['saleDetails']) + 5;
+        $maxRow = count($this->data['saleDetails']) + 6;
 
-        $sheet->getStyle("E5:G$maxRow")->applyFromArray([
+        $sheet->getStyle("D6:E$maxRow")->applyFromArray([
             'alignment' => [
                 'horizontal' => Alignment::HORIZONTAL_RIGHT,
             ]
         ]);
     }
 
-    function columnFormats(): array
+    public function columnFormats(): array
     {
         return [
-            'A' => NumberFormat::FORMAT_NUMBER,
-            'D' => NumberFormat::FORMAT_NUMBER,
-            'E' => NumberFormat::FORMAT_NUMBER,
+            'B' => NumberFormat::FORMAT_NUMBER,
+            'E' => NumberFormat::FORMAT_NUMBER_COMMA_SEPARATED1,
         ];
     }
 

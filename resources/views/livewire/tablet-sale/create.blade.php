@@ -31,7 +31,8 @@
                 </div>
 
                 @if ($items->count() > 0)
-                    <div class="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] bg-gray-100 rounded-md gap-1 sm:h-[54.2vh] xl:h-[51vh] content-start overflow-y-auto">
+                    <div
+                         class="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] bg-gray-100 rounded-md gap-1 sm:h-[54.2vh] xl:h-[51vh] content-start overflow-y-auto">
                         @foreach ($items as $item)
                             <x-item-card-button-with-price wire:click="addToSale({{ $item->id }})"
                                                            :active="false"
@@ -129,12 +130,11 @@
                 </div>
 
                 <div class="flex justify-between">
-                    <div class="flex items-center space-x-8">
+                    <div class="flex items-center space-x-5">
                         <x-button-h36 wire:click="removeFromSale"
                                       :isDisabled="!isset($selectedTableIndex)"
                                       class="enabled:bg-primary enabled:hover:bg-blue-900 enabled:text-white disabled:bg-gray-300 disabled:text-gray-500"
-                                      label="Remove Item" />
-
+                                      label="Remove" />
 
                         <span class="isolate inline-flex rounded-md shadow-sm">
                             <button type="button"
@@ -148,6 +148,14 @@
                                           clip-rule="evenodd" />
                                 </svg>
                             </button>
+
+                            <button type="button"
+                                    {{ !isset($selectedTableIndex) ? 'disabled' : '' }}
+                                    wire:click="showQtyEditModal()"
+                                    class="relative -ml-px inline-flex items-center border border-gray-300 enabled:bg-primary disabled:bg-gray-300 enabled:text-white disabled:text-gray-500 px-4 py-2 text-sm font-medium  focus:z-10  focus:outline-none">
+                                Qty
+                            </button>
+
                             <button type="button"
                                     {{ !isset($selectedTableIndex) ? 'disabled' : '' }}
                                     @click="$wire.increment"
@@ -160,8 +168,14 @@
                                 </svg>
                             </button>
                         </span>
+
+                        <x-button-h36 wire:click="showPriceEditModal()"
+                                      :isDisabled="!isset($selectedTableIndex)"
+                                      class="enabled:bg-primary enabled:hover:bg-blue-900 enabled:text-white disabled:bg-gray-300 disabled:text-gray-500"
+                                      label="Price" />
                     </div>
-                    <div class="flex justify-between border rounded-md px-3 py-1.5 w-44">
+
+                    <div class="flex justify-between border rounded-md px-3 py-1.5 w-40">
                         <span>Total: </span>
                         <span>{{ number_format($total) }}</span>
                     </div>
@@ -266,6 +280,80 @@
                             <button type="button" @click="showInvoicesModal = false"
                                     class="inline-flex items-center rounded border border-transparent bg-primary px-2.5 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none">
                                 Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div wire:key="3-qty-edit-modal">
+        <div x-data="{
+            showQtyEditModal: @entangle('showQtyEditModal'),
+        }">
+            <div
+                 x-show="showQtyEditModal"
+                 x-cloak
+                 class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity z-10"></div>
+            <div x-show="showQtyEditModal" x-cloak
+                 class="absolute grid inset-0 place-items-center z-10">
+                <div @click.outside="showQtyEditModal = false"
+                     class="bg-white flex flex-col max-w-xs rounded-lg w-full overflow-hidden">
+                    <div class="bg-primary font-semibold px-4 py-3 text-white" x-trap="showQtyEditModal">
+                        {{ isset($selectedTableIndex) ? $saleDetails[$selectedTableIndex]['item_name'] : '' }}</div>
+                    @if ($showQtyEditModal)
+                        <x-form-input-comp class="px-4 py-5" wire:model.defer="saleDetails.{{ $selectedTableIndex }}.qty"
+                                           for="saleDetails.{{ $selectedTableIndex }}.qty" label="Edit Qty" type="number" />
+                    @endif
+
+                    <div class="py-3 bg-gray-200 px-6">
+                        <div class="flex justify-end space-x-3 bg-gray-200">
+                            <button wire:click="cancelUpdateQty" type="button"
+                                    class="inline-flex items-center rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none">
+                                Cancel
+                            </button>
+                            <button @click="$wire.saveUpdateQty" type="button"
+                                    class="inline-flex items-center rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none">
+                                Save
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div wire:key="4-price-edit-modal">
+        <div x-data="{
+            showPriceEditModal: @entangle('showPriceEditModal'),
+        }">
+            <div
+                 x-show="showPriceEditModal"
+                 x-cloak
+                 class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity z-10"></div>
+            <div x-show="showPriceEditModal" x-cloak
+                 class="absolute grid inset-0 place-items-center z-10">
+                <div @click.outside="showPriceEditModal = false"
+                     class="bg-white flex flex-col max-w-xs rounded-lg w-full overflow-hidden">
+                    <div class="bg-primary font-semibold px-4 py-3 text-white" x-trap="showPriceEditModal">
+                        {{ isset($selectedTableIndex) ? $saleDetails[$selectedTableIndex]['item_name'] : '' }}</div>
+                    @if ($showPriceEditModal)
+                        <x-form-input-comp class="px-4 py-5" wire:model.defer="saleDetails.{{ $selectedTableIndex }}.price"
+                                           for="saleDetails.{{ $selectedTableIndex }}.qty" label="Edit Price" type="text" />
+                    @endif
+
+
+                    <div class="py-3 bg-gray-200 px-6">
+                        <div class="flex justify-end space-x-3 bg-gray-200">
+                            <button wire:click="cancelUpdatePrice" type="button"
+                                    class="inline-flex items-center rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none">
+                                Cancel
+                            </button>
+                            <button @click="$wire.saveUpdatePrice" type="button"
+                                    class="inline-flex items-center rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none">
+                                Save
                             </button>
                         </div>
                     </div>

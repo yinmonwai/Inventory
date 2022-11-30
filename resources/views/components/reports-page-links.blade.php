@@ -8,5 +8,6 @@
         <x-nav-sidebar-link :href="route('report.expense-by-type')" :active="request()->routeIs('report.expense-by-type')">Expense by Type</x-nav-sidebar-link>
         <x-nav-sidebar-link :href="route('report.expense-detail')" :active="request()->routeIs('report.expense-detail')">Expense Detail</x-nav-sidebar-link>
         <x-nav-sidebar-link :href="route('report.expense-summary')" :active="request()->routeIs('report.expense-summary')">Expense Summary</x-nav-sidebar-link>
+        <x-nav-sidebar-link :href="route('report.profit-summary')" :active="request()->routeIs('report.profit-summary')">Profit Summary</x-nav-sidebar-link>
     </div>
 </x-desktop-sidebar-section>

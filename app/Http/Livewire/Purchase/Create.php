@@ -114,7 +114,9 @@ class Create extends Component
                     'qty' => $detail['qty'],
                 ]);
 
-                Item::find($detail['item_id'])->increment('current_qty', $detail['qty']);
+                $item = Item::find($detail['item_id']);
+                $item->increment('current_qty', $detail['qty']);
+                $item->update(['purchase_price' => $detail['price']]);
             }
 
 
@@ -288,7 +290,7 @@ class Create extends Component
         $this->purchaseDetails[$this->editingIndex]['item_code'] = $item->item_code;
         $this->purchaseDetails[$this->editingIndex]['item_name'] = $item->item_name;
         $this->purchaseDetails[$this->editingIndex]['unit'] = $item->unit;
-        $this->purchaseDetails[$this->editingIndex]['price'] = $item->sales_price;
+        $this->purchaseDetails[$this->editingIndex]['price'] = $item->purchase_price;
         $this->purchaseDetails[$this->editingIndex]['qty'] = 1;
         $this->reset('itemSearch');
         $this->updateAmountAndTotal();

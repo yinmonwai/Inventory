@@ -15,6 +15,7 @@ class PurchaseDetail extends Component
     public $purchaseDetails;
     public $dateFrom;
     public $dateTo;
+    public $search = '';
 
     public function export()
     {
@@ -49,6 +50,12 @@ class PurchaseDetail extends Component
         ->whereHas('purchase', function ($query) {
             $query->whereDate('created_at', '>=', $this->dateFrom)
             ->whereDate('created_at', '<=', $this->dateTo);
+        })
+        ->when(strlen($this->search) > 0, function ($query) {
+            $query->whereHas('item', function ($query) {
+                $query->where('item_code', 'like', $this->search . '%')
+                ->orWhere('item_name', 'like', '%' . $this->search . '%');
+            });
         })
        ->get();
 

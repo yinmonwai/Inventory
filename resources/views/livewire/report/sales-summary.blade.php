@@ -37,8 +37,8 @@
         <thead class="bg-gray-50">
             <tr class="divide-x">
                 <x-th></x-th>
-                <x-th width="80px" align="center">Sr. No</x-th>
-                <x-th width="80px" align="center">Invoice No</x-th>
+                <x-th width="90px" align="center">Sr. No</x-th>
+                <x-th width="100px">Invoice No</x-th>
                 <x-th>Date</x-th>
                 <x-th width="150px">Customer</x-th>
                 <x-th width="150px">Payment Type</x-th>
@@ -65,7 +65,7 @@
                         </button>
                     </x-td-slim-nopadding>
                     <x-td-slim-with-align align="center">{{ $index + 1 }}</x-td-slim-with-align>
-                    <x-td-slim-with-align align="center">{{ $summary->invoice_no }}</x-td-slim-with-align>
+                    <x-td>{{ $summary->invoice_no }}</x-td>
                     <x-td>{{ $summary->sale_date }}</x-td>
                     <x-td>{{ $summary->customer ? $summary->customer->customer_name : '' }}</x-td>
                     <x-td>{{ $summary->paymentType->payment_type_name }}</x-td>

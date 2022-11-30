@@ -1,38 +1,40 @@
 <table>
     <thead>
-        <tr>
-            <th height="30px" colspan="8">
+        <tr height="50px" align="center" style="font-weight: bold; text-align: center;">
+            <th colspan="5">
                 {{ config('app.name') }} {{ config('app.address') }}
             </th>
         </tr>
-        <tr>
-            <th height="30px" colspan="8">
+        <tr height="40px" align="center" style="font-weight: bold;">
+            <th colspan="5">
                 Expense Summary
             </th>
         </tr>
-        <tr>
-            <th height="30px" colspan="8">
+        <tr height="30px">
+            <th colspan="3">
                 Date From: {{ $data['date_from'] }}
             </th>
         </tr>
-        <tr>
-            <th height="30px" colspan="8">
+        <tr height="30px">
+            <th colspan="3">
                 Date To: {{ $data['date_to'] }}
             </th>
         </tr>
 
-        <tr>
-            <th height="30px" align="left">Sr. No</th>
-            <th align="left">Expense Type</th>
-            <th align="right">Amount</th>
+        <tr height="30px"></tr>
+
+        <tr height="30px">
+            <th>Sr. No</th>
+            <th colspan="3">Expense Type</th>
+            <th>Amount</th>
         </tr>
     </thead>
     <tbody>
         @foreach ($data['expenseTypes'] as $index => $type)
-            <tr>
-                <td height="30px" align="center">{{ $index + 1 }}</td>
-                <td align="left">{{ $type->expense_type_name }}</td>
-                <td align="right">{{ number_format($type->expenses->sum('amount')) }} </td>
+            <tr height="30px">
+                <td>{{ $index + 1 }}</td>
+                <td colspan="3">{{ $type->expense_type_name }}</td>
+                <td>{{ $type->expenses->sum('amount') }} </td>
             </tr>
         @endforeach
     </tbody>

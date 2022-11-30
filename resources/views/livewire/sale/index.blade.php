@@ -6,10 +6,9 @@
 
     <x-content-header-section>
         <div class="flex items-center space-x-8">
-            <x-table-filter-input class="w-72" wire:model="search" placeholder="Search invoice or customer..." />
-
             <x-datepicker-inline-label label="From" wire:model="fromDate" />
             <x-datepicker-inline-label label="To" wire:model="toDate" />
+            <x-table-filter-input wire:model="search" placeholder="Search Invoice or Customer..." />
         </div>
 
         <div class="sm:ml-16 sm:flex-none">
@@ -64,9 +63,6 @@
                     <x-td>
                         <button type="button" @click="$wire.printInvoice('{{ $sale->id }}').then(open)"
                                 class="text-primary hover:text-blue-900">Invoice</button>
-
-                        {{-- <button type="button" wire:click="$emit('editSale', {{ $sale->id }})"
-                                class="ml-3 text-primary hover:text-blue-900">Edit</button> --}}
 
                         <a href="{{ route('home.edit', $sale->id) }}" class="ml-3 text-primary hover:text-blue-900">Edit</a>
 

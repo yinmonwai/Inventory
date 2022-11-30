@@ -5,12 +5,12 @@
 
     <x-content-header-section>
         <div class="flex items-center justify-between space-x-3 w-full">
-            <div class="flex items-center space-x-4">
+            <div class="flex items-center space-x-8">
+                <x-datepicker-inline-label label="From" wire:model="fromDate" />
+                <x-datepicker-inline-label label="To" wire:model="toDate" />
                 <x-table-filter-select-comp wire:model="selectedExpenseTypeId" label="All Expense Types" :options="$expenseTypes"
                                             for="expenseTypes"
                                             optionValue="id" optionDisplay="expense_type_name" />
-                <x-datepicker-inline-label label="From" wire:model="fromDate" />
-                <x-datepicker-inline-label label="To" wire:model="toDate" />
             </div>
 
             <div>
@@ -22,11 +22,11 @@
 
 
 
-    <x-sticky-table-wrapper-no-pb>
+    <x-sticky-table-wrapper>
         <thead class="bg-gray-50">
             <tr class="divide-x">
-                <x-th width="50px" align="center">Sr. No</x-th>
-                <x-th width="50px" align="center">Reg No</x-th>
+                <x-th width="90px" align="center">Sr. No</x-th>
+                <x-th width="100px" align="center">Reg No</x-th>
                 <x-th width="150px">Date</x-th>
                 <x-th width="150px">Expense Type</x-th>
                 <x-th>Description</x-th>
@@ -52,5 +52,5 @@
                 </tr>
             @endforeach
         </tbody>
-    </x-sticky-table-wrapper-no-pb>
+    </x-sticky-table-wrapper>
 </x-page-layout>

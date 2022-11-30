@@ -8,11 +8,12 @@
             <div class="flex items-center space-x-8">
                 <x-datepicker-inline-label label="From" wire:model="dateFrom" />
                 <x-datepicker-inline-label label="To" wire:model="dateTo" />
+                <x-table-filter-input wire:model="search" placeholder="Search Item or Code" />
             </div>
 
             <div>
-                <x-print-button />
                 <x-export-button />
+                <x-print-button />
             </div>
         </div>
     </x-content-header-section>
@@ -21,7 +22,7 @@
     <x-sticky-table-wrapper>
         <thead class="bg-gray-50">
             <tr class="divide-x">
-                <x-th width="100px" align="center">Sr. No</x-th>
+                <x-th width="90px" align="center">Sr. No</x-th>
                 <x-th width="150px">Purchase Date</x-th>
                 <x-th>Item</x-th>
                 <x-th width="120px" align="center">Price</x-th>

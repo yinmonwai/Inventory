@@ -37,9 +37,9 @@ class ExpenseDetailExport implements FromView, ShouldAutoSize, WithDefaultStyles
             'alignment' => ['horizontal' => Alignment::HORIZONTAL_CENTER],
         ]);
 
-        $maxRow = count($this->data['expenses']) + 5;
+        $maxRow = count($this->data['expenses']) + 6;
 
-        $sheet->getStyle("E5:G$maxRow")->applyFromArray([
+        $sheet->getStyle("F6:H$maxRow")->applyFromArray([
             'alignment' => [
                 'horizontal' => Alignment::HORIZONTAL_RIGHT,
             ]
@@ -49,10 +49,9 @@ class ExpenseDetailExport implements FromView, ShouldAutoSize, WithDefaultStyles
     public function columnFormats(): array
     {
         return [
-            'A' => NumberFormat::FORMAT_NUMBER,
-            'E' => NumberFormat::FORMAT_NUMBER_COMMA_SEPARATED1,
-            'F' => NumberFormat::FORMAT_NUMBER,
+            'F' => NumberFormat::FORMAT_NUMBER_COMMA_SEPARATED1,
             'G' => NumberFormat::FORMAT_NUMBER,
+            'H' => NumberFormat::FORMAT_NUMBER_COMMA_SEPARATED1,
         ];
     }
 
