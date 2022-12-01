@@ -3,15 +3,23 @@
 namespace App\Http\Livewire\User;
 
 use App\Models\User;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Component;
 
 class Index extends Component
 {
+    use AuthorizesRequests;
+
     public $search = '';
 
     protected $listeners = [
         'reloadUsers' => '$refresh',
     ];
+
+    public function mount()
+    {
+        $this->authorize('viewAny', User::class);
+    }
 
     public function render()
     {

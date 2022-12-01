@@ -10,11 +10,13 @@ use App\Models\Sale;
 use App\Models\SaleDetail;
 use App\Traits\WithInvoicing;
 use App\Traits\WithPrinting;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 
 class Create extends Component
 {
+    use AuthorizesRequests;
     use WithInvoicing;
     use WithPrinting;
 
@@ -298,6 +300,8 @@ class Create extends Component
 
     public function mount()
     {
+        $this->authorize('create', Sale::class);
+
         $this->itemMains = ItemMain::all('id', 'item_main_name');
         $this->selectedItemMainId = $this->itemMains->first()->id;
 

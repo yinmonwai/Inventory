@@ -4,10 +4,13 @@ namespace App\Http\Livewire\Customer;
 
 use App\Models\Customer;
 use Illuminate\Database\QueryException;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Component;
 
 class Delete extends Component
 {
+    use AuthorizesRequests;
+
     public $customer;
     public $showCustomerDeleteModal = false;
 
@@ -29,6 +32,8 @@ class Delete extends Component
 
     public function deleteCustomer(Customer $customer)
     {
+        $this->authorize('delete', $customer);
+
         $this->customer = $customer;
         $this->showCustomerDeleteModal = true;
     }

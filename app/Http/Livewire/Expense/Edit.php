@@ -48,7 +48,7 @@ class Edit extends Component
 
     public function editExpense(Expense $expense)
     {
-        // $this->authorize('update', $expense);
+        $this->authorize('update', $expense);
 
         $this->resetValidation();
         $this->reset();

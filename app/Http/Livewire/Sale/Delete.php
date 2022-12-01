@@ -5,11 +5,14 @@ namespace App\Http\Livewire\Sale;
 use App\Models\Item;
 use App\Models\Sale;
 use App\Models\SaleDeleteLog;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 
 class Delete extends Component
 {
+    use AuthorizesRequests;
+
     public $sale;
     public $showSaleDeleteModal = false;
 
@@ -58,6 +61,7 @@ class Delete extends Component
 
     public function deleteSale(Sale $sale)
     {
+        $this->authorize('delete', $sale);
         $this->reset();
         $this->sale = $sale;
         $this->showSaleDeleteModal = true;

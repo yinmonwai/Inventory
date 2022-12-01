@@ -21,13 +21,13 @@
             </div>
         </div>
         <div class="sm:ml-16 sm:flex-none">
-            {{-- @can('create', App\Models\User::class) --}}
-            <button type="button"
-                    wire:click="$emit('createUser')"
-                    class="inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto">
-                Add User
-            </button>
-            {{-- @endcan --}}
+            @can('create', App\Models\User::class)
+                <button type="button"
+                        wire:click="$emit('createUser')"
+                        class="inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto">
+                    Add User
+                </button>
+            @endcan
         </div>
     </x-content-header-section>
 
@@ -38,7 +38,7 @@
                     <x-th-not-sticky width="80px">Sr. No</x-th-not-sticky>
                     <x-th-not-sticky width="50px">User Code</x-th-not-sticky>
                     <x-th-not-sticky>Name</x-th-not-sticky>
-                    {{-- <x-th-not-sticky>Role</x-th-not-sticky> --}}
+                    <x-th-not-sticky>Role</x-th-not-sticky>
                     <x-th-not-sticky>Username</x-th-not-sticky>
                     <x-th-not-sticky>Email</x-th-not-sticky>
                     <x-th-not-sticky>Phone</x-th-not-sticky>
@@ -53,20 +53,20 @@
                         <x-td-slim-with-align align="center">{{ $index + 1 }}</x-td-slim-with-align>
                         <x-td-slim-with-align align="center">{{ $user->user_code }}</x-td-slim-with-align>
                         <x-td>{{ $user->name }}</x-td>
-                        {{-- <x-td>{{ $user->roleName() }}</x-td> --}}
+                        <x-td>{{ $user->roleName() }}</x-td>
                         <x-td>{{ $user->username }}</x-td>
                         <x-td>{{ $user->email }}</x-td>
                         <x-td>{{ $user->phone }}</x-td>
                         <x-td class="w-52">
                             <div class="inline-flex space-x-3 items-center">
-                                {{-- @can('viewAny', App\Models\User::class) --}}
-                                <button type="button" wire:click="$emit('editUser', '{{ $user->id }}')"
-                                        class="text-primary hover:text-blue-900">Edit</button>
-                                {{-- @endcan
-                                @can('delete', $user) --}}
-                                <button type="button" wire:click="$emit('deleteUser', '{{ $user->id }}')"
-                                        class="text-primary hover:text-blue-900">Delete</button>
-                                {{-- @endcan --}}
+                                @can('viewAny', App\Models\User::class)
+                                    <button type="button" wire:click="$emit('editUser', '{{ $user->id }}')"
+                                            class="text-primary hover:text-blue-900">Edit</button>
+                                @endcan
+                                @can('delete', $user)
+                                    <button type="button" wire:click="$emit('deleteUser', '{{ $user->id }}')"
+                                            class="text-primary hover:text-blue-900">Delete</button>
+                                @endcan
                             </div>
                         </x-td>
                     </tr>

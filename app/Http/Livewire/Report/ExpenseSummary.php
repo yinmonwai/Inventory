@@ -5,12 +5,14 @@ namespace App\Http\Livewire\Report;
 use App\Exports\ExpenseSummaryExport;
 use App\Models\ExpenseType;
 use App\Traits\WithPrinting;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 use Maatwebsite\Excel\Facades\Excel;
 
 class ExpenseSummary extends Component
 {
+    use AuthorizesRequests;
     use WithPrinting;
 
     public $expenseTypes;
@@ -49,6 +51,7 @@ class ExpenseSummary extends Component
 
     public function mount()
     {
+        $this->authorize('view reports');
         $this->toDate = today()->toDateString();
         $this->fromDate = today()->subWeek()->toDateString();
     }

@@ -9,12 +9,14 @@ use App\Models\Sale;
 use App\Models\SaleDetail;
 use App\Traits\WithInvoicing;
 use App\Traits\WithPrinting;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 
 class Edit extends Component
 {
+    use AuthorizesRequests;
     use WithInvoicing;
     use WithPrinting;
 
@@ -349,6 +351,7 @@ class Edit extends Component
 
     public function mount(Sale $sale)
     {
+        $this->authorize('update', $sale);
         $this->loadComponentData($sale);
 
         $this->customers = Customer::select('id', 'customer_name')->orderBy('customer_name')->get();

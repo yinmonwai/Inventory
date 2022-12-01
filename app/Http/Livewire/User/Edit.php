@@ -14,6 +14,8 @@ use Livewire\WithFileUploads;
 
 class Edit extends Component
 {
+    use AuthorizesRequests;
+
     public $user;
     public $image;
     public $role;
@@ -82,7 +84,8 @@ class Edit extends Component
 
     public function editUser(User $user)
     {
-        // $this->authorize('viewAny', $user);
+        $this->authorize('viewAny', $user);
+
         $this->resetValidation();
         $this->reset();
 

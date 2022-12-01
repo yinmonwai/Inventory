@@ -19,17 +19,15 @@
         </div>
 
         <div class="sm:ml-16 sm:flex-none">
-            {{-- @can('create', App\Models\Expense::class) --}}
-            <button wire:click="$emit('createExpense')" type="button"
-                    class="inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto">
-                Add Expense
-            </button>
-            {{-- @endcan --}}
+            @can('create', App\Models\Expense::class)
+                <button wire:click="$emit('createExpense')" type="button"
+                        class="inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto">
+                    Add Expense
+                </button>
+            @endcan
 
-            {{-- @can('viewAny', App\Models\Expense::class) --}}
+            <x-export-button></x-export-button>
             <x-print-button></x-print-button>
-
-            {{-- @endcan --}}
         </div>
 
     </x-content-header-section>
@@ -63,22 +61,20 @@
                     <x-td-slim-with-align align="right">{{ number_format($expense->price * $expense->qty, 0, '.', ',') }}
                     </x-td-slim-with-align>
                     <x-td>
-                        {{-- @can('update', $expense) --}}
-                        <button type="button" wire:click="$emit('editExpense', {{ $expense->id }})"
-                                class="text-primary hover:text-blue-900">Edit</button>
-                        {{-- @endcan --}}
+                        @can('update', $expense)
+                            <button type="button" wire:click="$emit('editExpense', {{ $expense->id }})"
+                                    class="text-primary hover:text-blue-900">Edit</button>
+                        @endcan
 
-                        {{-- @can('delete', $expense) --}}
-                        <button type="button" wire:click="$emit('deleteExpense', {{ $expense->id }})"
-                                class="ml-3 text-primary hover:text-blue-900">Delete</button>
-                        {{-- @endcan --}}
+                        @can('delete', $expense)
+                            <button type="button" wire:click="$emit('deleteExpense', {{ $expense->id }})"
+                                    class="ml-3 text-primary hover:text-blue-900">Delete</button>
+                        @endcan
                     </x-td>
                 </tr>
             @endforeach
         </tbody>
     </x-sticky-table-wrapper>
-
-    {{-- <livewire:live-expense-type-create /> --}}
 
     <livewire:expense.create />
     <livewire:expense.edit />

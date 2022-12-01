@@ -6,11 +6,13 @@ use App\Exports\ExpenseDetailExport;
 use App\Models\Expense;
 use App\Models\ExpenseType;
 use App\Traits\WithPrinting;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Component;
 use Maatwebsite\Excel\Facades\Excel;
 
 class ExpenseDetail extends Component
 {
+    use AuthorizesRequests;
     use WithPrinting;
 
     public $fromDate;
@@ -51,6 +53,7 @@ class ExpenseDetail extends Component
 
     public function mount()
     {
+        $this->authorize('view reports');
         $this->toDate = today()->toDateString();
         $this->fromDate = today()->subWeek()->toDateString();
         $this->expenseTypes = ExpenseType::all('id', 'expense_type_name');

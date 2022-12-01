@@ -32,7 +32,7 @@ class Delete extends Component
 
     public function deleteUser(User $user)
     {
-        // $this->authorize('delete', $user);
+        $this->authorize('delete', $user);
 
         $this->user = $user;
         $this->showUserDeleteModal = true;

@@ -40,7 +40,7 @@ class Create extends Component
 
     public function createCustomer()
     {
-        // $this->authorize('create', Customer::class);
+        $this->authorize('create', Customer::class);
 
         $this->resetValidation();
         $this->reset();

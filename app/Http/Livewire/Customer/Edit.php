@@ -3,10 +3,13 @@
 namespace App\Http\Livewire\Customer;
 
 use App\Models\Customer;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Component;
 
 class Edit extends Component
 {
+    use AuthorizesRequests;
+
     public $customer;
     public $showCustomerEditForm = false;
 
@@ -49,7 +52,7 @@ class Edit extends Component
 
     public function editCustomer(Customer $customer)
     {
-        // $this->authorize('create', Customer::class);
+        $this->authorize('update', $customer);
 
         $this->resetValidation();
         $this->reset();

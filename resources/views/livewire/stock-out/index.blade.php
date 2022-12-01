@@ -1,14 +1,12 @@
 <x-page-layout>
     <x-slot:staticSidebarContent>
-        {{-- Some Content --}}
+        <x-stockouts-page-links />
     </x-slot:staticSidebarContent>
 
 
     <x-content-header-section>
         <div class="flex items-center space-x-8">
             <div class="flex items-center space-x-4">
-                {{-- <x-table-filter-input class="w-72" wire:model="search" placeholder="Invoice No..." /> --}}
-
                 <x-table-filter-select-comp wire:model="selectedStockOutTypeId" label="All Stockout Type" :options="$stockOutTypes"
                                             for="selectedStockOutTypeId"
                                             optionValue="id" optionDisplay="stockout_type_name" />
@@ -21,12 +19,18 @@
         </div>
 
         <div class="sm:ml-16 sm:flex-none">
-            {{-- @can('create', App\Models\StockOut::class) --}}
-            <button wire:click="$emit('createStockout')" type="button"
-                    class="inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto">
-                Add Stockout
-            </button>
-            {{-- @endcan --}}
+            @can('create', App\Models\StockOut::class)
+                <button wire:click="$emit('createStockout')" type="button"
+                        class="inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto">
+                    Add Stockout
+                </button>
+            @endcan
+
+
+            @can('viewAny', App\Models\StockOut::class)
+                <x-export-button />
+                <x-print-button />
+            @endcan
         </div>
 
     </x-content-header-section>
@@ -63,15 +67,15 @@
                     <x-td>{{ $stockout->stockOutType->stockout_type_name }}</x-td>
                     <x-td>{{ $stockout->remark }}</x-td>
                     <x-td>
-                        {{-- @can('update', $stockout) --}}
-                        <button type="button" wire:click="$emit('editStockout', {{ $stockout->id }})"
-                                class="text-primary hover:text-blue-900">Edit</button>
-                        {{-- @endcan
+                        @can('update', $stockout)
+                            <button type="button" wire:click="$emit('editStockout', {{ $stockout->id }})"
+                                    class="text-primary hover:text-blue-900">Edit</button>
+                        @endcan
 
-                        @can('delete', $stockout) --}}
-                        <button type="button" wire:click="$emit('deleteStockout', {{ $stockout->id }})"
-                                class="ml-3 text-primary hover:text-blue-900">Delete</button>
-                        {{-- @endcan --}}
+                        @can('delete', $stockout)
+                            <button type="button" wire:click="$emit('deleteStockout', {{ $stockout->id }})"
+                                    class="ml-3 text-primary hover:text-blue-900">Delete</button>
+                        @endcan
                     </x-td>
                 </tr>
             @endforeach

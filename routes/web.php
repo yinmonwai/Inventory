@@ -8,6 +8,7 @@ use App\Http\Livewire\Item;
 use App\Http\Livewire\Purchase;
 use App\Http\Livewire\ItemPrice;
 use App\Http\Livewire\Report;
+use App\Http\Livewire\RolePermission;
 use App\Http\Livewire\Sale;
 use App\Http\Livewire\StockOut;
 use App\Http\Livewire\TabletSale;
@@ -44,7 +45,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/reports/expense-summary', Report\ExpenseSummary::class)->name('report.expense-summary');
     Route::get('/reports/profit-summary', Report\ProfitSummary::class)->name('report.profit-summary');
 
-    Route::get('/users', User\Index::class)->name('users');
+    Route::get('/users', User\Index::class)->name('user.index');
+    Route::get('/users/roles-and-permission', RolePermission\Index::class)->name('user.role-permission.index');
 
     Route::get('/download/{file}', function ($file) {
         $path = storage_path("app/$file");

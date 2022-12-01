@@ -8,19 +8,23 @@
         <div class="grid grid-cols-12 gap-x-8 w-full">
             <div class="col-span-6 flex">
                 <x-table-filter-input class="w-96" wire:model="searchCategory" placeholder="Search categories..." />
-                <button wire:click="$emit('createItemMain')" type="button"
-                    class="ml-auto inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto">
-                    Add Category
-                </button>
+                @can('add category')
+                    <button wire:click="$emit('createItemMain')" type="button"
+                            class="ml-auto inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto">
+                        Add Category
+                    </button>
+                @endcan
             </div>
 
             <div class="col-span-6 flex">
                 <x-table-filter-input class="w-96" wire:model="searchSubcategory"
-                    placeholder="Search subcategories..." />
-                <button wire:click="$emit('createItemSub', {{ $selectedItemMainId }})" type="button"
-                    class="ml-auto inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto">
-                    Add Sub Category
-                </button>
+                                      placeholder="Search subcategories..." />
+                @can('add category')
+                    <button wire:click="$emit('createItemSub', {{ $selectedItemMainId }})" type="button"
+                            class="ml-auto inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto">
+                        Add Sub Category
+                    </button>
+                @endcan
             </div>
 
         </div>
@@ -48,18 +52,18 @@
                             <x-td-slim-with-align align="center">{{ $category->item_subs_count }}</x-td-slim-with-align>
                             <x-td>
                                 <button @disabled($category->id === $selectedItemMainId) type="button"
-                                    wire:click="$set('selectedItemMainId', {{ $category->id }})"
-                                    class="text-primary hover:text-blue-900 px-2 py-1 disabled:bg-primary disabled:text-white disabled:rounded-md">Select</button>
+                                        wire:click="$set('selectedItemMainId', {{ $category->id }})"
+                                        class="text-primary hover:text-blue-900 px-2 py-1 disabled:bg-primary disabled:text-white disabled:rounded-md">Select</button>
 
-                                {{-- @can('update', $item) --}}
-                                <button type="button" wire:click="$emit('editItemMain', {{ $category->id }})"
-                                    class="ml-3 text-primary hover:text-blue-900">Edit</button>
-                                {{-- @endcan --}}
+                                @can('edit category')
+                                    <button type="button" wire:click="$emit('editItemMain', {{ $category->id }})"
+                                            class="ml-3 text-primary hover:text-blue-900">Edit</button>
+                                @endcan
 
-                                {{-- @can('delete', $item) --}}
-                                <button type="button" wire:click="$emit('deleteItemMain', {{ $category->id }})"
-                                    class="ml-3 text-primary hover:text-blue-900">Delete</button>
-                                {{-- @endcan --}}
+                                @can('delete category')
+                                    <button type="button" wire:click="$emit('deleteItemMain', {{ $category->id }})"
+                                            class="ml-3 text-primary hover:text-blue-900">Delete</button>
+                                @endcan
                             </x-td>
                         </tr>
                     @endforeach
@@ -86,15 +90,15 @@
                             <x-td>{{ $category->item_sub_code }}</x-td>
                             <x-td-slim-with-align align="center">{{ $category->items_count }}</x-td-slim-with-align>
                             <x-td>
-                                {{-- @can('update', $item) --}}
-                                <button type="button" wire:click="$emit('editItemSub', {{ $category->id }})"
-                                    class="text-primary hover:text-blue-900">Edit</button>
-                                {{-- @endcan --}}
+                                @can('edit category')
+                                    <button type="button" wire:click="$emit('editItemSub', {{ $category->id }})"
+                                            class="text-primary hover:text-blue-900">Edit</button>
+                                @endcan
 
-                                {{-- @can('delete', $item) --}}
-                                <button type="button" wire:click="$emit('deleteItemSub', {{ $category->id }})"
-                                    class="ml-3 text-primary hover:text-blue-900">Delete</button>
-                                {{-- @endcan --}}
+                                @can('delete category')
+                                    <button type="button" wire:click="$emit('deleteItemSub', {{ $category->id }})"
+                                            class="ml-3 text-primary hover:text-blue-900">Delete</button>
+                                @endcan
                             </x-td>
                         </tr>
                     @endforeach

@@ -74,7 +74,7 @@ class Create extends Component
 
     public function createUser()
     {
-        // $this->authorize('create', User::class);
+        $this->authorize('create', User::class);
 
         $this->resetValidation();
         $this->reset();

@@ -4,10 +4,13 @@ namespace App\Http\Livewire\StockOut;
 
 use App\Models\StockOut;
 use App\Models\StockoutType;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Component;
 
 class Index extends Component
 {
+    use AuthorizesRequests;
+
     public $toDate;
     public $fromDate;
     public $stockOutTypes;
@@ -21,6 +24,8 @@ class Index extends Component
 
     public function mount()
     {
+        $this->authorize('viewAny', StockOut::class);
+
         $this->stockOutTypes = StockOutType::all('id', 'stockout_type_name');
         $this->toDate = today()->toDateString();
         $this->fromDate = today()->subWeek()->toDateString();

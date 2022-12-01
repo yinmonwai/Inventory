@@ -32,7 +32,7 @@ class Delete extends Component
 
     public function deleteItem(Item $item)
     {
-        // $this->authorize('delete', $item);
+        $this->authorize('delete', $item);
 
         $this->item = $item;
         $this->showItemDeleteModal = true;

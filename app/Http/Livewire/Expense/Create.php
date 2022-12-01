@@ -51,7 +51,7 @@ class Create extends Component
 
     public function createExpense()
     {
-        // $this->authorize('create', Expense::class);
+        $this->authorize('create', Expense::class);
 
         $this->resetValidation();
         $this->reset();

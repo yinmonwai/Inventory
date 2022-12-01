@@ -13,6 +13,7 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class SalesSummary extends Component
 {
+    use AuthorizesRequests;
     use WithPrinting;
 
     public $dateFrom;
@@ -52,6 +53,7 @@ class SalesSummary extends Component
 
     public function mount()
     {
+        $this->authorize('view reports');
         $this->dateFrom = today()->subDay()->toDateString();
         $this->dateTo = today()->toDateString();
     }

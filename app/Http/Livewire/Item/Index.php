@@ -7,11 +7,13 @@ use App\Models\Item;
 use App\Models\ItemMain;
 use App\Models\ItemSub;
 use App\Traits\WithPrinting;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Component;
 use Maatwebsite\Excel\Facades\Excel;
 
 class Index extends Component
 {
+    use AuthorizesRequests;
     use WithPrinting;
 
     public $search = '';
@@ -49,7 +51,7 @@ class Index extends Component
         return $this->printToPDF('pdf.items-list-pdf', $data, $date, 'Items-List', 'L');
     }
 
-    function export()
+    public function export()
     {
         $date = now()->format('Y-m-d');
         $data = [
@@ -64,7 +66,7 @@ class Index extends Component
         return Excel::download(new ItemsExport($data, $date), $name);
     }
 
-    function getListType()
+    public function getListType()
     {
         if ($main = $this->itemMains->find($this->itemMainId)) {
             $list_type = $main->item_main_name;
@@ -82,14 +84,19 @@ class Index extends Component
         return $list_type;
     }
 
-    function resetItemSubId()
+    public function resetItemSubId()
     {
         $this->reset('itemSubId');
     }
-    
-    function updatedItemSubId($v)
+
+    public function updatedItemSubId($v)
     {
         $this->itemMainId = ItemSub::find($v)?->itemMain->id;
+    }
+
+    public function mount()
+    {
+        $this->authorize('viewAny', Item::class);
     }
 
     public function render()
@@ -97,7 +104,8 @@ class Index extends Component
         $this->loadCategories();
 
         $itemSubIds = $this->itemMainId
-            ? ($this->itemSubId
+            ? (
+                $this->itemSubId
                 ? [$this->itemSubId]
                 : $this->itemMains->find($this->itemMainId)->itemSubs->pluck('id')
             ) : [];

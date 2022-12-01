@@ -44,7 +44,7 @@ class Create extends Component
         $this->showItemCreateForm = false;
     }
 
-    function updatingSelectedItemMainId($value)
+    public function updatingSelectedItemMainId($value)
     {
         unset($this->item->item_sub_id);
         $this->itemSubcategories = ItemSub::select('id', 'item_sub_name')->where('item_main_id', $value)->get();
@@ -52,7 +52,7 @@ class Create extends Component
 
     public function createItem($itemMainId, $itemSubId)
     {
-        // $this->authorize('create', Item::class);
+        $this->authorize('create', Item::class);
         $this->resetValidation();
         $this->reset();
 

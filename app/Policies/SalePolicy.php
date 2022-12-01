@@ -18,7 +18,9 @@ class SalePolicy
      */
     public function viewAny(User $user)
     {
-        //
+        if ($user->can('view sales')) {
+            return true;
+        }
     }
 
     /**
@@ -30,7 +32,9 @@ class SalePolicy
      */
     public function view(User $user, Sale $sale)
     {
-        //
+        if ($user->can('view sales')) {
+            return true;
+        }
     }
 
     /**
@@ -41,7 +45,9 @@ class SalePolicy
      */
     public function create(User $user)
     {
-        //
+        if ($user->can('add sale')) {
+            return true;
+        }
     }
 
     /**
@@ -53,7 +59,9 @@ class SalePolicy
      */
     public function update(User $user, Sale $sale)
     {
-        //
+        if ($user->can('edit sale')) {
+            return true;
+        }
     }
 
     /**
@@ -65,7 +73,9 @@ class SalePolicy
      */
     public function delete(User $user, Sale $sale)
     {
-        //
+        if ($user->can('delete sale')) {
+            return true;
+        }
     }
 
     /**
