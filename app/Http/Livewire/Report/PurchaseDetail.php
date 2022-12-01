@@ -5,11 +5,13 @@ namespace App\Http\Livewire\Report;
 use App\Exports\PurchaseDetailExport;
 use App\Models\PurchaseDetail as ModelsPurchaseDetail;
 use App\Traits\WithPrinting;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Component;
 use Maatwebsite\Excel\Facades\Excel;
 
 class PurchaseDetail extends Component
 {
+    use AuthorizesRequests;
     use WithPrinting;
 
     public $purchaseDetails;
@@ -40,6 +42,7 @@ class PurchaseDetail extends Component
 
     public function mount()
     {
+        $this->authorize('view reports');
         $this->dateFrom = today()->subDay()->toDateString();
         $this->dateTo = today()->toDateString();
     }

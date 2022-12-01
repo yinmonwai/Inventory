@@ -3,12 +3,12 @@
     <x-nav-link :href="route('home')" :active="request()->routeIs('home') || request()->routeIs('home.*')">Sales</x-nav-link>
     <x-nav-link :href="route('tablet.sale.create')" :active="request()->routeIs('tablet.sale.create') || request()->routeIs('tablet.sale.*')">Tablet Sales</x-nav-link>
     <x-nav-link :href="route('purchase.index')" :active="request()->routeIs('purchase.index') || request()->routeIs('purchase.*')">Purchases</x-nav-link>
-    <x-nav-link :href="route('item.index')" :active="request()->routeIs('item.index')">Items</x-nav-link>
+    <x-nav-link :href="route('item.index')" :active="request()->routeIs('item.index') || request()->routeIs('item.*')">Items</x-nav-link>
     <x-nav-link :href="route('customer.index')" :active="request()->routeIs('customer.index')">Customers</x-nav-link>
-    <x-nav-link :href="route('expense.index')" :active="request()->routeIs('expense.index')">Expenses</x-nav-link>
-    <x-nav-link :href="route('stockout.index')" :active="request()->routeIs('stockout.index')">Stockouts</x-nav-link>
+    <x-nav-link :href="route('expense.index')" :active="request()->routeIs('expense.index') || request()->routeIs('expense.*')">Expenses</x-nav-link>
+    <x-nav-link :href="route('stockout.index')" :active="request()->routeIs('stockout.index') || request()->routeIs('stockout.*')">Stockouts</x-nav-link>
     <x-nav-link :href="route('report.sales-detail')" :active="request()->routeIs('report.sales-detail') || request()->routeIs('report.*')">Reports</x-nav-link>
-    <x-nav-link :href="route('users')" :active="request()->routeIs('users') || request()->routeIs('users.*')">Users</x-nav-link>
+    <x-nav-link :href="route('user.index')" :active="request()->routeIs('user') || request()->routeIs('user.*')">Users</x-nav-link>
     {{-- @endcan --}}
     {{-- @can('view food and beverages')
         <x-nav-link :href="route('fnb.menu-view')" :active="request()->routeIs('fnb.menu-view') || request()->routeIs('fnb.*')">F&B</x-nav-link>

@@ -13,22 +13,14 @@
         </div>
 
         <div class="sm:ml-16 sm:flex-none">
-            {{-- @can('create', App\Models\Item::class) --}}
-            <a href="{{ route('purchase.create') }}"
-               class="inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto">New
-                Purchase</a>
-            {{-- <button wire:click="$emit('createSale')" type="button"
-                    class="inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto">
-                New Sale
-            </button> --}}
-            {{-- @endcan --}}
+            @can('create', App\Models\Purchase::class)
+                <a href="{{ route('purchase.create') }}"
+                   class="inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto">New
+                    Purchase</a>
+            @endcan
 
-            {{-- @can('viewAny', App\Models\Item::class) --}}
-            {{-- <button wire:click="print" type="button"
-                    class="ml-3 inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto">
-                Print
-            </button> --}}
-            {{-- @endcan --}}
+            <x-export-button />
+            <x-print-button />
         </div>
     </x-content-header-section>
 
@@ -62,16 +54,19 @@
                     <x-td align="right">{{ number_format($purchase->discount_amount, 0, '.', ',') }}</x-td>
                     <x-td align="right">{{ number_format($purchase->total, 0, '.', ',') }}</x-td>
                     <x-td>
-                        <button type="button" @click="$wire.printInvoice('{{ $purchase->id }}').then(open)"
-                                class="text-primary hover:text-blue-900">Invoice</button>
+                        @can('viewAny', $purchase)
+                            <button type="button" @click="$wire.printInvoice('{{ $purchase->id }}').then(open)"
+                                    class="text-primary hover:text-blue-900">Invoice</button>
+                        @endcan
 
-                        {{-- <button type="button" wire:click="$emit('editpurchase', {{ $purchase->id }})"
-                                class="ml-3 text-primary hover:text-blue-900">Edit</button> --}}
+                        @can('update', $purchase)
+                            <a href="{{ route('purchase.edit', $purchase->id) }}" class="ml-3 text-primary hover:text-blue-900">Edit</a>
+                        @endcan
 
-                        <a href="{{ route('purchase.edit', $purchase->id) }}" class="ml-3 text-primary hover:text-blue-900">Edit</a>
-
-                        <button type="button" wire:click="$emit('deletePurchase', {{ $purchase->id }})"
-                                class="ml-3 text-primary hover:text-blue-900">Delete</button>
+                        @can('delete', $purchase)
+                            <button type="button" wire:click="$emit('deletePurchase', {{ $purchase->id }})"
+                                    class="ml-3 text-primary hover:text-blue-900">Delete</button>
+                        @endcan
                     </x-td>
                 </tr>
             @endforeach

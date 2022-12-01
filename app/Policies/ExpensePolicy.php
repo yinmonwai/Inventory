@@ -18,7 +18,9 @@ class ExpensePolicy
      */
     public function viewAny(User $user)
     {
-        //
+        if ($user->can('view expenses')) {
+            return true;
+        }
     }
 
     /**
@@ -30,7 +32,9 @@ class ExpensePolicy
      */
     public function view(User $user, Expense $expense)
     {
-        //
+        if ($user->can('view expenses')) {
+            return true;
+        }
     }
 
     /**
@@ -41,7 +45,9 @@ class ExpensePolicy
      */
     public function create(User $user)
     {
-        //
+        if ($user->can('add expense')) {
+            return true;
+        }
     }
 
     /**
@@ -53,7 +59,9 @@ class ExpensePolicy
      */
     public function update(User $user, Expense $expense)
     {
-        //
+        if ($user->can('edit expense')) {
+            return true;
+        }
     }
 
     /**
@@ -65,7 +73,9 @@ class ExpensePolicy
      */
     public function delete(User $user, Expense $expense)
     {
-        //
+        if ($user->can('delete expense')) {
+            return true;
+        }
     }
 
     /**

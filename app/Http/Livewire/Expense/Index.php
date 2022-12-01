@@ -5,11 +5,14 @@ namespace App\Http\Livewire\Expense;
 use App\Models\Expense;
 use App\Models\ExpenseType;
 use App\Traits\WithPrinting;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Component;
 
 class Index extends Component
 {
+    use AuthorizesRequests;
     use WithPrinting;
+
     public $expenses;
     public $expenseTypes;
     public $selectedExpenseTypeId;
@@ -42,6 +45,8 @@ class Index extends Component
 
     public function mount()
     {
+        $this->authorize('viewAny', Expense::class);
+
         $this->toDate = today()->toDateString();
         $this->fromDate = today()->subWeek()->toDateString();
         $this->expenseTypes = ExpenseType::all('id', 'expense_type_name');

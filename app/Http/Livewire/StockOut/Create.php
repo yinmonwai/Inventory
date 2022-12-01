@@ -54,7 +54,7 @@ class Create extends Component
 
     public function createStockout()
     {
-        // $this->authorize('create', StockOut::class);
+        $this->authorize('create', StockOut::class);
 
         $this->resetValidation();
         $this->reset();

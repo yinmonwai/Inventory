@@ -12,7 +12,7 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class SalesDetail extends Component
 {
-    // use AuthorizesRequests;
+    use AuthorizesRequests;
     use WithPrinting;
 
     public $search = '';
@@ -44,7 +44,7 @@ class SalesDetail extends Component
 
     public function mount()
     {
-        // $this->authorize('view reports');
+        $this->authorize('view reports');
         $this->dateFrom = today()->subDay()->toDateString();
         $this->dateTo = today()->toDateString();
     }

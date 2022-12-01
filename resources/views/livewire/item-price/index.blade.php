@@ -18,20 +18,20 @@ calc = v => v + change(v);">
         <x-content-header-section>
             <div class="grid grid-cols-6 gap-x-4">
                 <x-form-select-comp class="col-span-2" label="Category" wire:model="itemMainId" :options="$itemMains"
-                    blankOption="All" for="itemMainId" optionValue="id" optionDisplay="item_main_name" />
+                                    blankOption="All" for="itemMainId" optionValue="id" optionDisplay="item_main_name" />
 
                 <x-form-select-comp class="col-span-2" label="Subcategory" wire:model="itemSubId" :options="$itemSubs"
-                    for="itemSubId" optionValue="id" :isDisabled="!$itemMainId" :blankOption="$itemMainId ? 'All' : ''"
-                    optionDisplay="item_sub_name" />
+                                    for="itemSubId" optionValue="id" :isDisabled="!$itemMainId" :blankOption="$itemMainId ? 'All' : ''"
+                                    optionDisplay="item_sub_name" />
 
                 <div class="mt-auto overflow-hidden flex rounded-md border">
                     @foreach ($types as $type)
                         <div class="contents" wire:key="type_{{ $type }}">
                             <input class="hidden peer" id="type_{{ $type }}" x-model="type" type="radio"
-                                name="type" value="{{ $type }}" wire:model.defer="type" />
+                                   name="type" value="{{ $type }}" wire:model.defer="type" />
                             <label
-                                class="text-sm peer-checked:bg-primary peer-checked:text-white peer-checked:cursor-default cursor-pointer px-3 py-2"
-                                for="type_{{ $type }}">
+                                   class="text-sm peer-checked:bg-primary peer-checked:text-white peer-checked:cursor-default cursor-pointer px-3 py-2"
+                                   for="type_{{ $type }}">
                                 {{ ucfirst($type) }}
                             </label>
                         </div>
@@ -39,14 +39,16 @@ calc = v => v + change(v);">
 
                 </div>
                 <x-form-number-input-comp class="w-32" x-model="value" wire:loading.attr="disabled"
-                    wire:model.defer="value" for="value" label="Value*" />
+                                          wire:model.defer="value" for="value" label="Value*" />
 
             </div>
-            <button
-                class="mt-auto inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto disabled:bg-primary/40"
-                wire:click="$emit('confirm')" type="button" :disabled="init == value" wire:loading.attr="disabled">
-                Apply
-            </button>
+            @can('edit item')
+                <button
+                        class="mt-auto inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto disabled:bg-primary/40"
+                        wire:click="$emit('confirm')" type="button" :disabled="init == value" wire:loading.attr="disabled">
+                    Apply
+                </button>
+            @endcan
         </x-content-header-section>
 
         <div class="relative flex">

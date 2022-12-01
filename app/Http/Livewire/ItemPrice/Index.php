@@ -4,11 +4,14 @@ namespace App\Http\Livewire\ItemPrice;
 
 use App\Models\Item;
 use App\Models\ItemMain;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 
 class Index extends Component
 {
+    use AuthorizesRequests;
+
     public $itemMainId;
     public $itemSubId;
     public $value = 0;
@@ -22,14 +25,16 @@ class Index extends Component
         'value' => ['required', 'integer']
     ];
 
-    function updatingItemMainId()
+    public function updatingItemMainId()
     {
         $this->reset('itemSubId');
     }
 
-    function apply()
+    public function apply()
     {
-        if ($this->value === 0) return;
+        if ($this->value === 0) {
+            return;
+        }
         $this->validate();
 
         switch ($this->type) {
@@ -48,7 +53,7 @@ class Index extends Component
         return redirect(route('item.index'));
     }
 
-    function filteredItems()
+    public function filteredItems()
     {
         return Item::select('id', 'item_name', 'item_code', 'item_sub_id', 'sales_price')
             ->when(
@@ -62,6 +67,11 @@ class Index extends Component
                     )
                 )
             );
+    }
+
+    public function mount()
+    {
+        $this->authorize('edit item');
     }
 
     public function render()

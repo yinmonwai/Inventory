@@ -5,11 +5,13 @@ namespace App\Http\Livewire\Customer;
 use App\Exports\CustomersExport;
 use App\Models\Customer;
 use App\Traits\WithPrinting;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Component;
 use Maatwebsite\Excel\Facades\Excel;
 
 class Index extends Component
 {
+    use AuthorizesRequests;
     use WithPrinting;
     public $search = '';
 
@@ -34,6 +36,11 @@ class Index extends Component
         $data = ['customers' => $this->customers];
 
         return $this->printToPDF('pdf.customers-pdf', $data, today()->toDateString(), "Customers", 'L');
+    }
+
+    public function mount()
+    {
+        $this->authorize('viewAny', Customer::class);
     }
 
     public function render()

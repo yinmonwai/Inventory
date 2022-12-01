@@ -35,7 +35,7 @@ class Delete extends Component
 
     public function deleteExpense(Expense $expense)
     {
-        // $this->authorize('delete', $expense);
+        $this->authorize('delete', $expense);
 
         $this->expense = $expense;
         $this->showExpenseDeleteModal = true;

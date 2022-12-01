@@ -98,7 +98,7 @@ class ProfitSummary extends Component
 
     public function mount()
     {
-        // $this->authorize('view reports');
+        $this->authorize('view reports');
 
         $this->toDate = today()->toDateString();
         $this->fromDate = today()->subWeek()->toDateString();

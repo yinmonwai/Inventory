@@ -6,12 +6,14 @@ use App\Exports\PurchaseSummaryExport;
 use App\Models\Purchase;
 use App\Models\Supplier;
 use App\Traits\WithPrinting;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 use Maatwebsite\Excel\Facades\Excel;
 
 class PurchaseSummary extends Component
 {
+    use AuthorizesRequests;
     use WithPrinting;
 
     public $suppliers;
@@ -51,6 +53,7 @@ class PurchaseSummary extends Component
 
     public function mount()
     {
+        $this->authorize('view reports');
         $this->dateFrom = today()->subDay()->toDateString();
         $this->dateTo = today()->toDateString();
     }

@@ -34,7 +34,7 @@ class Edit extends Component
         ];
     }
 
-    function updatingSelectedItemMainId($value)
+    public function updatingSelectedItemMainId($value)
     {
         unset($this->item->item_sub_id);
         $this->itemSubcategories = ItemSub::select('id', 'item_sub_name')->where('item_main_id', $value)->get();
@@ -54,7 +54,7 @@ class Edit extends Component
 
     public function editItem(Item $item)
     {
-        // $this->authorize('update', $item);
+        $this->authorize('update', $item);
 
         $this->resetValidation();
         $this->reset();

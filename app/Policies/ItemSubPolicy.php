@@ -18,7 +18,9 @@ class ItemSubPolicy
      */
     public function viewAny(User $user)
     {
-        //
+        if ($user->can('view categories')) {
+            return true;
+        }
     }
 
     /**
@@ -30,7 +32,9 @@ class ItemSubPolicy
      */
     public function view(User $user, ItemSub $itemSub)
     {
-        //
+        if ($user->can('view categories')) {
+            return true;
+        }
     }
 
     /**
@@ -41,7 +45,9 @@ class ItemSubPolicy
      */
     public function create(User $user)
     {
-        //
+        if ($user->can('add category')) {
+            return true;
+        }
     }
 
     /**
@@ -53,7 +59,9 @@ class ItemSubPolicy
      */
     public function update(User $user, ItemSub $itemSub)
     {
-        //
+        if ($user->can('edit category')) {
+            return true;
+        }
     }
 
     /**
@@ -65,7 +73,9 @@ class ItemSubPolicy
      */
     public function delete(User $user, ItemSub $itemSub)
     {
-        //
+        if ($user->can('delete category')) {
+            return true;
+        }
     }
 
     /**

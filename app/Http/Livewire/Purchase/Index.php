@@ -4,10 +4,12 @@ namespace App\Http\Livewire\Purchase;
 
 use App\Models\Purchase;
 use App\Traits\WithPrinting;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Component;
 
 class Index extends Component
 {
+    use AuthorizesRequests;
     use WithPrinting;
 
     public $search = '';
@@ -35,6 +37,7 @@ class Index extends Component
 
     public function mount()
     {
+        $this->authorize('viewAny', Purchase::class);
         $this->fromDate = today()->toDateString();
         $this->toDate = today()->toDateString();
     }

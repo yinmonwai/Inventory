@@ -71,7 +71,7 @@ class Edit extends Component
 
     public function editStockout(StockOut $stockOut)
     {
-        // $this->authorize('update', $stockOut);
+        $this->authorize('update', $stockOut);
 
         $this->resetValidation();
         $this->reset();
