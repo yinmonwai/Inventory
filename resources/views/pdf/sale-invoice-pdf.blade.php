@@ -35,7 +35,7 @@
                     <tr>
                         <td>&nbsp;</td>
                     </tr>
-                    
+
                     <tr>
                         <td colspan="2" class="text-xxs">
                             {{ $data['customer_name'] ?? '' }}
@@ -149,17 +149,6 @@
             </div>
             <div style="clear: both; margin: 0pt; padding: 0pt; "></div>
         </div>
-
-
-        {{-- <div class="mt-8">
-        <div style="float: left; width: 50%;" class="text-xs">
-            Printed Date: {{ now()->format('Y-m-d g:i A') }}
-        </div>
-        <div style="float: right; width: 50%;" class="text-right text-xs">
-            User Name: {{ auth()->user()->name }}
-        </div>
-        <div style="clear: both; margin: 0pt; padding: 0pt; "></div>
-    </div> --}}
 
         <table border="1" style="width: 100%; border-collapse: collapse">
             <thead>

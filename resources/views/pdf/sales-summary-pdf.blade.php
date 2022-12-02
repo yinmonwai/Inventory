@@ -27,35 +27,12 @@
             <div>
                 Date To: {{ $data['date_to'] }}
             </div>
-            <div>
-                {{-- Selected Reports: {{ $data['selected_reports'] }} --}}
-            </div>
-            {{-- <div>
-                Check Out: {{ $data['departure'] }}
-            </div> --}}
         </div>
-        <div style="float: right; width: 50%;" class="text-xs">
-        </div>
-        <div style="float: right; width: 50%;" class="text-right text-xs"></div>
-        <div style="clear: both; margin: 0pt; padding: 0pt; "></div>
-
     </div>
-
-
-    {{-- <div class="mt-8">
-        <div style="float: left; width: 50%;" class="text-xs">
-            Printed Date: {{ now()->format('Y-m-d g:i A') }}
-        </div>
-        <div style="float: right; width: 50%;" class="text-right text-xs">
-            User Name: {{ auth()->user()->name }}
-        </div>
-        <div style="clear: both; margin: 0pt; padding: 0pt; "></div>
-    </div> --}}
 
     <table border="1" style="width: 100%; border-collapse: collapse">
         <thead>
             <x-tr-mpdf-bg-primary>
-
                 <x-th-mpdf width="80px" align="center">Sr. No</x-th-mpdf>
                 <x-th-mpdf width="80px" align="center">Invoice No</x-th-mpdf>
                 <x-th-mpdf>Date</x-th-mpdf>

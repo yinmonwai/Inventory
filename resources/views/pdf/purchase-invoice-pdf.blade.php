@@ -15,7 +15,6 @@
 <body class="text-gray-700" style="background: white">
     {{-- <x-header-auto-mpdf /> --}}
 
-    {{-- <div class="text-center mt-8"> --}}
     <div class="text-center">
         <p>Purchase Invoice</p>
     </div>
@@ -23,11 +22,9 @@
     <div style="padding-bottom: 3px">
         <div style="float: left; width: 50%;" class="text-xs">
             <div>
-                {{-- @isset($data['customer_name']) --}}
                 <div>
                     <span style="margin-right: 12px">Supplier: </span> {{ isset($data['supplier_name']) ? $data['supplier_name'] : '' }}
                 </div>
-                {{-- @endisset --}}
                 <div>
                     Invoice No: {{ $data['invoice_no'] }}
                 </div>
@@ -44,17 +41,6 @@
         </div>
         <div style="clear: both; margin: 0pt; padding: 0pt; "></div>
     </div>
-
-
-    {{-- <div class="mt-8">
-        <div style="float: left; width: 50%;" class="text-xs">
-            Printed Date: {{ now()->format('Y-m-d g:i A') }}
-        </div>
-        <div style="float: right; width: 50%;" class="text-right text-xs">
-            User Name: {{ auth()->user()->name }}
-        </div>
-        <div style="clear: both; margin: 0pt; padding: 0pt; "></div>
-    </div> --}}
 
     <table border="1" style="width: 100%; border-collapse: collapse">
         <thead>
@@ -99,7 +85,6 @@
         </tbody>
     </table>
 
-    {{-- <x-mpdf-page-footer /> --}}
 </body>
 
 </html>

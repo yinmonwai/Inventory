@@ -28,8 +28,8 @@
 
 
             @can('viewAny', App\Models\StockOut::class)
-                <x-export-button />
-                <x-print-button />
+                {{-- <x-export-button /> --}}
+                {{-- <x-print-button /> --}}
             @endcan
         </div>
 

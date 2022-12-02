@@ -9,8 +9,6 @@ trait WithPrinting
         $printOutTime = now()->format('Y_m_d_Hi');
         $pdf = \PDF::loadView($view, compact('data', 'date'), [], [
             'format' => $format,
-            // 'margin_left' => $marginX,
-            // 'margin_right' => $marginX,
             'margin_left' => 6,
             'margin_right' => 6,
             'orientation' => $orientation,

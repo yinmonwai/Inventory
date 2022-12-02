@@ -43,8 +43,8 @@
                 <x-th>Email</x-th>
                 <x-th>Address</x-th>
                 <x-th align="center">Credit Day</x-th>
-                <x-th align="center">Credit Limit</x-th>
                 <x-th align="center">Credit Amount</x-th>
+                <x-th align="center">Current Credit Amount</x-th>
                 <x-th></x-th>
             </tr>
         </thead>

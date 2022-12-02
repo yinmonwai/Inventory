@@ -15,8 +15,19 @@ class Index extends Component
     public $search = '';
     public $fromDate;
     public $toDate;
+    public $sales;
 
     protected $listeners = ['reloadSales' => '$refresh'];
+
+    public function print()
+    {
+        $data = [];
+        $data['date_from'] = $this->fromDate;
+        $data['date_to'] = $this->toDate;
+        $data['sales'] = $this->sales;
+
+        return $this->printToPDF('pdf.sales-list-pdf', $data, today()->toDateString(), "Sales-List", 'L');
+    }
 
     public function printInvoice(Sale $sale)
     {
@@ -44,18 +55,17 @@ class Index extends Component
 
     public function render()
     {
-        return view('livewire.sale.index', [
-            'sales' => Sale::with('customer')->when(strlen($this->search) > 1 ? $this->search : false, function ($query) {
-                $query->where(function ($query) {
-                    $query->where('invoice_no', 'like', '%' . $this->search . '%')
-                    ->orWhereHas('customer', function ($query) {
-                        $query->where('customer_name', 'like', '%'.$this->search . '%');
-                    });
+        $this->sales = Sale::with('customer')->when(strlen($this->search) > 1 ? $this->search : false, function ($query) {
+            $query->where(function ($query) {
+                $query->where('invoice_no', 'like', '%' . $this->search . '%')
+                ->orWhereHas('customer', function ($query) {
+                    $query->where('customer_name', 'like', '%'.$this->search . '%');
                 });
-            })
-            ->whereDate('sale_date', '>=', $this->fromDate)
-            ->whereDate('sale_date', '<=', $this->toDate)
-            ->get()
-        ]);
+            });
+        })
+        ->whereDate('sale_date', '>=', $this->fromDate)
+        ->whereDate('sale_date', '<=', $this->toDate)
+        ->get();
+        return view('livewire.sale.index');
     }
 }

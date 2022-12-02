@@ -102,10 +102,10 @@ class Create extends Component
 
         $this->validate();
 
-        $validatedSale = $this->validatePurchase();
+        $validatedPurchase = $this->validatePurchase();
 
-        return DB::transaction(function () use ($validatedSale) {
-            $purchase = Purchase::create($validatedSale);
+        return DB::transaction(function () use ($validatedPurchase) {
+            $purchase = Purchase::create($validatedPurchase);
 
             foreach ($this->purchaseDetails as $detail) {
                 $purchase->purchaseDetails()->create([
@@ -120,8 +120,9 @@ class Create extends Component
             }
 
 
-            if ($this->payment_type_id == 2 && app('Store')->store_type_id == 1) {
-                Supplier::find($validatedSale['supplier_id'])->increment('current_credit_amt', $validatedSale['total'] - $validatedSale['payment']);
+            if ($this->payment_type_id == 2) {
+                $supplier = Supplier::find($validatedPurchase['supplier_id']);
+                $supplier->increment('current_credit_amt', $validatedPurchase['total'] - $validatedPurchase['payment']);
             }
 
             $this->resetExcept([ 'purchase_id', 'suppliers', 'paymentTypes', 'purchaseDetails', 'supplier_name']);

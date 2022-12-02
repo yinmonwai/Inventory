@@ -18,7 +18,7 @@
                     Sale</a>
             @endcan
 
-            <x-export-button />
+            {{-- <x-export-button /> --}}
             <x-print-button />
         </div>
     </x-content-header-section>
@@ -48,7 +48,6 @@
                     <x-td>{{ $sale->customer?->customer_name }}
                     </x-td>
                     <x-td>{{ $sale->due_date }}</x-td>
-
                     <x-td-slim-with-align align="center">{{ $sale->paymentType->payment_type_name }}</x-td-slim-with-align>
                     <x-td align="right">{{ number_format($sale->discount_amount, 0, '.', ',') }}</x-td>
                     <x-td align="right">{{ number_format($sale->total, 0, '.', ',') }}</x-td>

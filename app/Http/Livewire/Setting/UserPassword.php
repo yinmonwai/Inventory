@@ -41,7 +41,7 @@ class UserPassword extends Component
 
     public function changePassword(User $user)
     {
-        // $this->authorize('update', $user);
+        $this->authorize('update', $user);
 
         $this->resetValidation();
         $this->reset();
