@@ -12,35 +12,26 @@
                     <div class="space-y-6 sm:space-y-1">
                         <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
                             <x-form-input-comp class="col-span-2" wire:model.defer="customer.customer_name" label="Name*"
-                                for="customer.customer_name" type="text" />
+                                               for="customer.customer_name" type="text" />
                             <x-form-input-comp class="col-span-2" wire:model.defer="customer.phone" label="Phone"
-                                for="customer.phone" type="tel" />
+                                               for="customer.phone" type="tel" />
 
                             <x-form-input-comp class="col-span-2" wire:model.defer="customer.email" label="Email"
-                                for="customer.email" type="email" />
+                                               for="customer.email" type="email" />
 
                             <x-form-number-input-comp class="col-span-2" wire:model.defer="customer.credit_day"
-                                label="Credit Day" min="0" for="customer.credit_day" type="number" />
+                                                      label="Credit Day" min="0" for="customer.credit_day" type="number" />
 
                             <x-form-number-input-comp class="col-span-2" wire:model.defer="customer.credit_amt"
-                                label="Credit Amount" min="0" for="customer.credit_amt" type="number" />
+                                                      label="Credit Amount" min="0" for="customer.credit_amt" type="number" />
 
-                            <x-form-number-input-comp class="col-span-2" wire:model.defer="customer.current_credit_amt"
-                                label="Current Credit Amount" min="0" for="customer.current_credit_amt"
-                                type="number" />
+                            <x-form-number-input-comp class="col-span-2" wire:model.defer="customer.opening_credit_amt"
+                                                      label="Opening Credit Amount" min="0" for="customer.opening_credit_amt"
+                                                      type="number" />
 
                             <x-form-textarea-comp class="col-span-6" wire:model.defer="customer.address" label="Address"
-                                rows="2" for="customer.address" type="email" />
+                                                  rows="2" for="customer.address" type="text" />
 
-                            @if ($errors->any())
-                                <div class="alert alert-danger">
-                                    <ul>
-                                        @foreach ($errors->all() as $error)
-                                            <li>{{ $error }}</li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-                            @endif
                         </div>
                     </div>
                 </div>
@@ -49,7 +40,7 @@
 
         <x-slot name="modalAction">
             <button type="submit" wire:click="update"
-                class="ml-3 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                    class="ml-3 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
                 Update
             </button>
         </x-slot>

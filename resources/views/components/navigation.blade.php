@@ -1,64 +1,45 @@
 <div wire:ignore class="flex-1 flex space-x-3">
-    {{-- @can('view inhouses') --}}
-    <x-nav-link :href="route('home')" :active="request()->routeIs('home') || request()->routeIs('home.*')">Sales</x-nav-link>
-    <x-nav-link :href="route('tablet.sale.create')" :active="request()->routeIs('tablet.sale.create') || request()->routeIs('tablet.sale.*')">Tablet Sales</x-nav-link>
-    <x-nav-link :href="route('purchase.index')" :active="request()->routeIs('purchase.index') || request()->routeIs('purchase.*')">Purchases</x-nav-link>
-    <x-nav-link :href="route('item.index')" :active="request()->routeIs('item.index') || request()->routeIs('item.*')">Items</x-nav-link>
-    <x-nav-link :href="route('customer.index')" :active="request()->routeIs('customer.index')">Customers</x-nav-link>
-    <x-nav-link :href="route('expense.index')" :active="request()->routeIs('expense.index') || request()->routeIs('expense.*')">Expenses</x-nav-link>
-    <x-nav-link :href="route('stockout.index')" :active="request()->routeIs('stockout.index') || request()->routeIs('stockout.*')">Stockouts</x-nav-link>
-    <x-nav-link :href="route('report.sales-detail')" :active="request()->routeIs('report.sales-detail') || request()->routeIs('report.*')">Reports</x-nav-link>
-    <x-nav-link :href="route('user.index')" :active="request()->routeIs('user') || request()->routeIs('user.*')">Users</x-nav-link>
-    {{-- @endcan --}}
-    {{-- @can('view food and beverages')
-        <x-nav-link :href="route('fnb.menu-view')" :active="request()->routeIs('fnb.menu-view') || request()->routeIs('fnb.*')">F&B</x-nav-link>
+    @can('viewAny', App\Models\Sale::class)
+        <x-nav-link :href="route('home')" :active="request()->routeIs('home') || request()->routeIs('home.*')">Sales</x-nav-link>
+        <x-nav-link :href="route('tablet.sale.create')" :active="request()->routeIs('tablet.sale.create') || request()->routeIs('tablet.sale.*')">Tablet Sales</x-nav-link>
     @endcan
-    @can('view service staffs')
-        <x-nav-link :href="route('service-staff.index')" :active="request()->routeIs('service-staff.index') || request()->routeIs('service-staff.*')">Service Staff</x-nav-link>
+
+    @can('viewAny', App\Models\Purchase::class)
+        <x-nav-link :href="route('purchase.index')" :active="request()->routeIs('purchase.index') || request()->routeIs('purchase.*')">Purchases</x-nav-link>
     @endcan
-    @can('view rooms')
-        <x-nav-link :href="route('room.index')" :active="request()->routeIs('room.index') || request()->routeIs('room.*')">Rooms</x-nav-link>
+
+    @can('viewAny', App\Models\Item::class)
+        <x-nav-link :href="route('item.index')" :active="request()->routeIs('item.index') || request()->routeIs('item.*')">Items</x-nav-link>
     @endcan
-    @can('view customers')
-        <x-nav-link :href="route('customer.index')" :active="request()->routeIs('customer.index') || request()->routeIs('customer.*')">Customers</x-nav-link>
+
+    @can('viewAny', App\Models\Customer::class)
+        <x-nav-link :href="route('customer.index')" :active="request()->routeIs('customer.index')">Customers</x-nav-link>
     @endcan
-    @can('view items')
-        <x-nav-link :href="route('item.index')" :active="request()->routeIs('item.index')">Items</x-nav-link>
-    @endcan
-    @can('view suppliers')
+
+    @can('viewAny', App\Models\Supplier::class)
         <x-nav-link :href="route('supplier.index')" :active="request()->routeIs('supplier.index')">Suppliers</x-nav-link>
     @endcan
 
-    @can('view purchases')
-        <x-nav-link :href="route('purchase.index')" :active="request()->routeIs('purchase.index')">Purchases</x-nav-link>
-    @endcan
-
-    @can('view stockouts')
-        <x-nav-link :href="route('stockout.index')" :active="request()->routeIs('stockout.index')">Stockouts</x-nav-link>
-    @endcan
-
-
-    @can('view expenses')
+    @can('viewAny', App\Models\Expense::class)
         <x-nav-link :href="route('expense.index')" :active="request()->routeIs('expense.index') || request()->routeIs('expense.*')">Expenses</x-nav-link>
     @endcan
 
-    @can('view reports')
-        <x-nav-link :href="route('report.dashboard')" :active="request()->routeIs('report.dashboard') || request()->routeIs('report.*')">Reports</x-nav-link>
+    @can('viewAny', App\Models\StockOut::class)
+        <x-nav-link :href="route('stockout.index')" :active="request()->routeIs('stockout.index') || request()->routeIs('stockout.*')">Stockouts</x-nav-link>
     @endcan
 
-    @can('view any users')
-        <x-nav-link :href="route('users')" :active="request()->routeIs('users') || request()->routeIs('users.*')">Users</x-nav-link>
-    @endcan --}}
-</div>
-<div class="ml-4 flex items-center md:ml-6">
-    {{-- <button wire:click="$emit('runNightAudit')" type="button"
-            class="mr-6 inline-flex items-center rounded border border-transparent uppercase bg-gray-800 px-2.5 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-gray-700 focus:outline-none">
-        Run Audit
-    </button> --}}
+    @can('view reports')
+        <x-nav-link :href="route('report.sales-detail')" :active="request()->routeIs('report.sales-detail') || request()->routeIs('report.*')">Reports</x-nav-link>
+    @endcan
 
+    @can('viewAny', App\Models\User::class)
+        <x-nav-link :href="route('user.index')" :active="request()->routeIs('user') || request()->routeIs('user.*')">Users</x-nav-link>
+    @endcan
+</div>
+
+<div class="ml-4 flex items-center md:ml-6">
     <!-- Profile dropdown -->
     <x-profile-dropdown>
-        {{-- <x-dropdown-link href="{{ route('profile', auth()->id()) }}" role="menuitem" tabindex="-1">{{ __('Your Profile') }}</x-dropdown-link> --}}
         <button type="button" wire:click="$emit('changePassword', '{{ auth()->id() }}')"
                 class="w-full text-left px-4 py-2 text-sm leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
             Change Password
@@ -70,8 +51,6 @@
             Printer Setting
         </button>
 
-        {{-- <x-dropdown-link role="menuitem" tabindex="-1" href="{{ route('profile.change-passowrd') }}">{{ __('Change Password') }}
-        </x-dropdown-link> --}}
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <x-dropdown-link

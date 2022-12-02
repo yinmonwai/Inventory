@@ -33,7 +33,7 @@
                     <tr>
                         <td>&nbsp;</td>
                     </tr>
-                    
+
                     <tr>
                         <td colspan="2" class="text-xxs">
                             {{ $data['customer_name'] ?? '' }}
@@ -121,12 +121,10 @@
         <div style="padding-bottom: 3px">
             <div style="float: left; width: 50%;" class="text-xs">
                 <div>
-                    {{-- @isset($data['customer_name']) --}}
                     <div>
                         <span style="margin-right: 12px">Customer: </span>
                         {{ isset($data['customer_name']) ? $data['customer_name'] : '' }}
                     </div>
-                    {{-- @endisset --}}
                     <div>
                         Invoice No: {{ $data['invoice_no'] }}
                     </div>

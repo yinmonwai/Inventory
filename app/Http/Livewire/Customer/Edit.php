@@ -25,8 +25,7 @@ class Edit extends Component
             'customer.credit_day' => 'nullable|integer',
             'customer.credit_amt' => 'nullable|numeric|between:0,999999999.99',
             'customer.opening_credit_amt' => 'nullable|numeric|between:0,999999999.99',
-            'customer.current_credit_amt' => 'nullable|numeric|between:0,999999999.99',
-            'customer.created_user_id' => 'required|nullable'
+            'customer.updated_user_id' => 'required|nullable'
         ];
     }
 
@@ -58,7 +57,7 @@ class Edit extends Component
         $this->reset();
 
         $this->customer = $customer;
-        $this->customer->created_user_id = auth()->id();
+        $this->customer->updated_user_id = auth()->id();
 
         $this->showCustomerEditForm = true;
     }
