@@ -32,6 +32,20 @@ class Create extends Component
     {
         $this->supplier->created_user_id = auth()->id();
 
+        if (empty($this->supplier->credit_day)) {
+            $this->supplier->credit_day = 0;
+        }
+
+        if (empty($this->supplier->credit_amt)) {
+            $this->supplier->credit_amt = 0;
+        }
+
+        if (empty($this->supplier->opening_credit_amt)) {
+            $this->supplier->opening_credit_amt = 0;
+        } else {
+            $this->supplier->current_credit_amt = $this->supplier->opening_credit_amt;
+        }
+
         $this->validate();
 
         $this->supplier->save();

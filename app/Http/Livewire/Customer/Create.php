@@ -28,10 +28,24 @@ class Create extends Component
 
     public function create()
     {
-        $this->validate();
+        $this->customer->created_user_id = auth()->id();
+
+        if (empty($this->customer->credit_day)) {
+            $this->customer->credit_day = 0;
+        }
+
         if (empty($this->customer->credit_amt)) {
             $this->customer->credit_amt = 0;
         }
+
+        if (empty($this->customer->opening_credit_amt)) {
+            $this->customer->opening_credit_amt = 0;
+        } else {
+            $this->customer->current_credit_amt = $this->customer->opening_credit_amt;
+        }
+
+        $this->validate();
+
         $this->customer->save();
         $this->emit('customerCreated');
         $this->showCustomerCreateForm = false;
@@ -45,7 +59,6 @@ class Create extends Component
         $this->reset();
 
         $this->customer = new Customer();
-        $this->customer->created_user_id = auth()->id();
 
         $this->showCustomerCreateForm = true;
     }

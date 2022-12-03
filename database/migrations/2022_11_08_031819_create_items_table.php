@@ -17,10 +17,10 @@ return new class () extends Migration {
             $table->foreignId('item_sub_id')->constrained()->restrictOnDelete();
             $table->string('item_code')->unique();
             $table->string('item_name');
-            $table->string('unit');
+            $table->string('unit')->nullable();
             $table->bigInteger('purchase_price')->default(0);
             $table->bigInteger('sales_price')->default(0);
-            $table->unsignedInteger('reorder');
+            $table->unsignedInteger('reorder')->default(0);
             $table->integer('opening_qty')->default(0);
             $table->integer('current_qty')->default(0);
             $table->unsignedInteger('created_user_id');

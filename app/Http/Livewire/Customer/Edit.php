@@ -4,13 +4,25 @@ namespace App\Http\Livewire\Customer;
 
 use App\Models\Customer;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 
 class Edit extends Component
 {
     use AuthorizesRequests;
 
-    public $customer;
+    // Customer Fills
+    public $customer_id;
+    public $customer_name;
+    public $phone;
+    public $email;
+    public $address;
+    public $credit_day;
+    public $credit_amt;
+    public $opening_credit_amt;
+    public $original_opening_credit_amt;
+    public $updated_user_id;
+
     public $showCustomerEditForm = false;
 
     protected $listeners = ['editCustomer'];
@@ -18,35 +30,51 @@ class Edit extends Component
     protected function rules()
     {
         return [
-            'customer.customer_name' => 'required|string',
-            'customer.phone' => 'nullable|string|min:8',
-            'customer.email' => 'nullable|email|unique:customers,email,' . $this->customer->id,
-            'customer.address' => 'nullable|string',
-            'customer.credit_day' => 'nullable|integer',
-            'customer.credit_amt' => 'nullable|numeric|between:0,999999999.99',
-            'customer.opening_credit_amt' => 'nullable|numeric|between:0,999999999.99',
-            'customer.updated_user_id' => 'required|nullable'
+            'customer_name' => 'required|string',
+            'phone' => 'nullable|string|min:8',
+            'email' => 'nullable|email|unique:customers,email,' . $this->customer_id,
+            'address' => 'nullable|string',
+            'credit_day' => 'nullable|integer',
+            'credit_amt' => 'nullable|numeric|between:0,999999999.99',
+            'opening_credit_amt' => 'nullable|numeric|between:0,999999999.99',
+            'updated_user_id' => 'required|integer'
         ];
     }
 
     public function update()
     {
+        $this->updated_user_id = auth()->id();
+
+        if (empty($this->credit_day)) {
+            $this->credit_day = null;
+        }
+
+        if (empty($this->credit_amt)) {
+            $this->credit_amt = 0;
+        }
+
+        if (empty($this->opening_credit_amt)) {
+            $this->opening_credit_amt = 0;
+        }
+
         $this->validate();
-        if (empty($this->customer->credit_day)) {
-            $this->customer->credit_day = null;
-        }
+        DB::transaction(function () {
+            $customer = Customer::find($this->customer_id);
+            $customer->update([
+                'customer_name' => $this->customer_name,
+                'phone' => $this->phone,
+                'email' => $this->email,
+                'address' => $this->address,
+                'credit_day' => $this->credit_day,
+                'credit_amt' => $this->credit_amt,
+                'updated_user_id' => $this->updated_user_id,
+            ]);
+            $customer->increment('opening_credit_amt', ($this->opening_credit_amt - $this->original_opening_credit_amt));
+            $customer->increment('current_credit_amt', ($this->opening_credit_amt - $this->original_opening_credit_amt));
 
-        if (empty($this->customer->credit_amt)) {
-            $this->customer->credit_amt = 0;
-        }
-
-        if (empty($this->customer->current_credit_amt)) {
-            $this->customer->current_credit_amt = 0;
-        }
-
-        $this->customer->update();
-        $this->emit('customerUpdated');
-        $this->showCustomerEditForm = false;
+            $this->emit('customerUpdated');
+            $this->showCustomerEditForm = false;
+        });
     }
 
     public function editCustomer(Customer $customer)
@@ -56,8 +84,9 @@ class Edit extends Component
         $this->resetValidation();
         $this->reset();
 
-        $this->customer = $customer;
-        $this->customer->updated_user_id = auth()->id();
+        $this->fill($customer);
+        $this->customer_id = $customer->id;
+        $this->original_opening_credit_amt = $customer->opening_credit_amt;
 
         $this->showCustomerEditForm = true;
     }

@@ -1,8 +1,8 @@
 <x-modal wire:model="showCustomerEditForm" size="md2">
-    @if ($customer)
+    @if ($customer_id)
         <x-slot name="modalHeader">
             <h1 class="text-2xl font-semibold">
-                Update Customer {{ $customer->customer_name }}
+                Update Customer {{ $customer_name }}
             </h1>
         </x-slot>
 
@@ -11,26 +11,26 @@
                 <div class="space-y-8 sm:space-y-5">
                     <div class="space-y-6 sm:space-y-1">
                         <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
-                            <x-form-input-comp class="col-span-2" wire:model.defer="customer.customer_name" label="Name*"
-                                               for="customer.customer_name" type="text" />
-                            <x-form-input-comp class="col-span-2" wire:model.defer="customer.phone" label="Phone"
-                                               for="customer.phone" type="tel" />
+                            <x-form-input-comp class="col-span-2" wire:model.defer="customer_name" label="Name*"
+                                               for="customer_name" type="text" />
+                            <x-form-input-comp class="col-span-2" wire:model.defer="phone" label="Phone"
+                                               for="phone" type="tel" />
 
-                            <x-form-input-comp class="col-span-2" wire:model.defer="customer.email" label="Email"
-                                               for="customer.email" type="email" />
+                            <x-form-input-comp class="col-span-2" wire:model.defer="email" label="Email"
+                                               for="email" type="email" />
 
-                            <x-form-number-input-comp class="col-span-2" wire:model.defer="customer.credit_day"
-                                                      label="Credit Day" min="0" for="customer.credit_day" type="number" />
+                            <x-form-number-input-comp class="col-span-2" wire:model.defer="credit_day"
+                                                      label="Credit Day" min="0" for="credit_day" type="number" />
 
-                            <x-form-number-input-comp class="col-span-2" wire:model.defer="customer.credit_amt"
-                                                      label="Credit Amount" min="0" for="customer.credit_amt" type="number" />
+                            <x-form-number-input-comp class="col-span-2" wire:model.defer="credit_amt"
+                                                      label="Credit Amount" min="0" for="credit_amt" type="number" />
 
-                            <x-form-number-input-comp class="col-span-2" wire:model.defer="customer.opening_credit_amt"
-                                                      label="Opening Credit Amount" min="0" for="customer.opening_credit_amt"
+                            <x-form-number-input-comp class="col-span-2" wire:model.defer="opening_credit_amt"
+                                                      label="Opening Credit Amount" min="0" for="opening_credit_amt"
                                                       type="number" />
 
-                            <x-form-textarea-comp class="col-span-6" wire:model.defer="customer.address" label="Address"
-                                                  rows="2" for="customer.address" type="text" />
+                            <x-form-textarea-comp class="col-span-6" wire:model.defer="address" label="Address"
+                                                  rows="2" for="address" type="text" />
 
                         </div>
                     </div>
