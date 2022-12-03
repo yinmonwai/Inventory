@@ -133,6 +133,10 @@ class Index extends Component
             'items' => $this->items,
         ]);
     }
+    
+    function updating() {
+        $this->reset('perPage');
+    }
 
     function load() {
         $this->perPage += 30;

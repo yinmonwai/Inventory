@@ -186,7 +186,9 @@
                         <x-th width="200px"></x-th>
                     </tr>
                 </thead>
-                <tbody class="bg-white">
+                <tbody class="bg-white" x-init="$watch('itemMainId, itemSubId', () => {
+                    $nextTick(() => { $el.firstElementChild?.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' }) })
+                })">
                     @foreach ($items as $index => $item)
                         <tr class="divide-x bg-white text-gray-900" wire:key="item_{{ $item->id }}">
                             <x-td-slim-with-align align="center">{{ $index + 1 }}</x-td-slim-with-align>
@@ -216,7 +218,7 @@
                         </tr>
                     @endforeach
                     @if ($items->hasMorePages())
-                        <tr x-effect="console.log('hello')" wire:key="loader" x-data="{
+                        <tr wire:key="loader" x-data="{
                             loading: false,
                             async load() {
                                 if (this.loading) return;
