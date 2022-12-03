@@ -18,12 +18,14 @@ class Index extends Component
 
     public $search = '';
     public $allCount = 0;
-    public $items;
+    private $items;
     public $itemMains;
     public $reorderOnly = false;
 
     public $itemMainId;
     public $itemSubId;
+
+    public $perPage = 20;
 
     protected $listeners = [
         'itemCreated' => '$refresh',
@@ -124,10 +126,16 @@ class Index extends Component
                 $query->whereColumn('current_qty', '<=', 'reorder');
             })
             ->when(count($itemSubIds), fn ($q) => $q->whereIn('item_sub_id', $itemSubIds))
-            ->get();
+            ->paginate($this->perPage);
 
 
-        return view('livewire.item.index');
+        return view('livewire.item.index', [
+            'items' => $this->items,
+        ]);
+    }
+
+    function load() {
+        $this->perPage += 30;
     }
 
     public function loadCategories()

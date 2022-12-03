@@ -20,8 +20,7 @@
 
                 <div class="sm:ml-16 sm:flex-none">
                     @can('create', App\Models\Item::class)
-                        <button
-                                class="inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto"
+                        <button class="inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 sm:w-auto"
                                 type="button" @click="$wire.emit('createItem', itemMainId, itemSubId)">
                             Add Item
                         </button>
@@ -80,14 +79,12 @@
                                     <x-slot:content>
                                         <div class="flex w-52 flex-col overflow-hidden rounded-lg border bg-white">
                                             @can('create', App\Models\ItemMain::class)
-                                                <button
-                                                        class="flex flex-1 cursor-pointer justify-between py-2 px-3 font-semibold hover:bg-gray-50"
+                                                <button class="flex flex-1 cursor-pointer justify-between py-2 px-3 font-semibold hover:bg-gray-50"
                                                         type="button" @click="livewire.emit('createItemMain')">
                                                     New Category
                                                 </button>
 
-                                                <button
-                                                        class="flex flex-1 cursor-pointer justify-between py-2 px-3 font-semibold hover:bg-gray-50"
+                                                <button class="flex flex-1 cursor-pointer justify-between py-2 px-3 font-semibold hover:bg-gray-50"
                                                         type="button"
                                                         @click="livewire.emit('createItemSub', {{ $item_main->id }})">
                                                     New Subcategory
@@ -95,8 +92,7 @@
                                             @endcan
 
                                             @can('update', $item_main)
-                                                <button
-                                                        class="flex flex-1 cursor-pointer justify-between border-t py-2 px-3 font-semibold hover:bg-gray-50"
+                                                <button class="flex flex-1 cursor-pointer justify-between border-t py-2 px-3 font-semibold hover:bg-gray-50"
                                                         type="button"
                                                         @click="livewire.emit('editItemMain', {{ $item_main->id }})">
                                                     Edit
@@ -104,8 +100,7 @@
                                             @endcan
 
                                             @can('delete', $item_main)
-                                                <button
-                                                        class="flex flex-1 cursor-pointer justify-between border-t py-2 px-3 font-semibold hover:bg-gray-50"
+                                                <button class="flex flex-1 cursor-pointer justify-between border-t py-2 px-3 font-semibold hover:bg-gray-50"
                                                         type="button"
                                                         @click="livewire.emit('deleteItemMain', {{ $item_main->id }})">
                                                     Delete
@@ -121,10 +116,9 @@
                                     <li wire:key="sub_{{ $item_sub->id }}">
                                         <x-context-menu>
                                             <x-slot:trigger>
-                                                <label
-                                                       :class="itemSubId == {{ $item_sub->id }} ?
-                                                           'bg-primary/10 text-primary font-bold' :
-                                                           'opacity-60 cursor-pointer'"
+                                                <label :class="itemSubId == {{ $item_sub->id }} ?
+                                                    'bg-primary/10 text-primary font-bold' :
+                                                    'opacity-60 cursor-pointer'"
                                                        class="flex w-full flex-1 justify-between rounded-md px-2 py-1.5 font-semibold">
                                                     <input class="hidden" type="radio" name="item_sub"
                                                            value="{{ $item_sub->id }}" wire:model="itemSubId">
@@ -137,8 +131,7 @@
                                                 <div
                                                      class="flex w-52 flex-col overflow-hidden rounded-lg border bg-white">
                                                     @can('create', App\Models\Item::class)
-                                                        <button
-                                                                class="flex flex-1 cursor-pointer justify-between py-2 px-3 font-semibold hover:bg-gray-50"
+                                                        <button class="flex flex-1 cursor-pointer justify-between py-2 px-3 font-semibold hover:bg-gray-50"
                                                                 type="button"
                                                                 @click="livewire.emit('createItem', {{ $item_main->id }}, {{ $item_sub->id }})">
                                                             Add Item
@@ -146,8 +139,7 @@
                                                     @endcan
 
                                                     @can('create', App\Models\ItemMain::class)
-                                                        <button
-                                                                class="flex flex-1 cursor-pointer justify-between py-2 px-3 font-semibold hover:bg-gray-50"
+                                                        <button class="flex flex-1 cursor-pointer justify-between py-2 px-3 font-semibold hover:bg-gray-50"
                                                                 type="button"
                                                                 @click="livewire.emit('createItemSub', {{ $item_main->id }})">
                                                             New Subcategory
@@ -155,16 +147,14 @@
                                                     @endcan
 
                                                     @can('edit category')
-                                                        <button
-                                                                class="flex flex-1 cursor-pointer justify-between border-t py-2 px-3 font-semibold hover:bg-gray-50"
+                                                        <button class="flex flex-1 cursor-pointer justify-between border-t py-2 px-3 font-semibold hover:bg-gray-50"
                                                                 type="button"
                                                                 @click="livewire.emit('editItemSub', {{ $item_sub->id }})">
                                                             Edit
                                                         </button>
                                                     @endcan
                                                     @can('delete category')
-                                                        <button
-                                                                class="flex flex-1 cursor-pointer justify-between border-t py-2 px-3 font-semibold hover:bg-gray-50"
+                                                        <button class="flex flex-1 cursor-pointer justify-between border-t py-2 px-3 font-semibold hover:bg-gray-50"
                                                                 type="button"
                                                                 @click="livewire.emit('deleteItemSub', {{ $item_sub->id }})">
                                                             Delete
@@ -225,25 +215,23 @@
                             </x-td>
                         </tr>
                     @endforeach
-                    {{-- <tr>
-                        <td>
-                            <div class="-mt-50" x-data="{
-                                observe() {
-                                    let observer = new IntersectionObserver((entries) => {
-                                        entries.forEach(entry => {
-                                            if (entry.isIntersecting) {
-                                                @this.call('load')
-                                            }
-                                        })
-                                    }, {
-                                        root: null
-                                    })
-
-                                    observer.observe(this.$el)
-                                }
-                            }" x-init="observe"></div>
-                        </td>
-                    </tr> --}}
+                    @if ($items->hasMorePages())
+                        <tr x-effect="console.log('hello')" wire:key="loader" x-data="{
+                            loading: false,
+                            async load() {
+                                if (this.loading) return;
+                                this.loading = true;
+                                await @this.call('load');
+                                this.loading = false
+                            }
+                        }">
+                            <td colspan="8">
+                                <div x-intersect="load" class="mt-4 flex w-full justify-center">
+                                    <x-loading class="h-10 w-10" />
+                                </div>
+                            </td>
+                        </tr>
+                    @endif
                 </tbody>
             </x-sticky-table-wrapper>
             <div class="contents" wire:loading wire:target="itemMainId,itemSubId,resetItemSubId">
