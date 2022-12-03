@@ -27,8 +27,11 @@ class Create extends Component
         'item.item_sub_id' => 'required|integer',
         'item.item_code' => 'required|string|unique:items,item_code',
         'item.item_name' => 'required|string',
-        'item.sales_price' => 'required|integer',
-        'item.reorder' => 'required|integer',
+        'item.unit' => 'nullable|string',
+        'item.sales_price' => 'nullable|numeric|between:0,999999999.99',
+        'item.purchase_price' => 'nullable|numeric|between:0,999999999.99',
+        'item.reorder' => 'nullable|numeric|between:0,999999999',
+        'item.opening_qty' => 'nullable|numeric|between:0,999999999',
         'item.created_user_id' => 'required|integer',
     ];
 
@@ -36,8 +39,25 @@ class Create extends Component
     {
         $this->item->created_user_id = auth()->id();
 
-        $this->validate();
+        if (empty($this->item->sales_price)) {
+            $this->item->sales_price = 0;
+        }
 
+        if (empty($this->item->purchase_price)) {
+            $this->item->purchase_price = 0;
+        }
+
+        if (empty($this->item->reorder)) {
+            $this->item->reorder = 0;
+        }
+
+        if (empty($this->item->opening_qty)) {
+            $this->item->opening_qty = 0;
+        } else {
+            $this->item->current_qty = $this->item->opening_qty;
+        }
+
+        $this->validate();
         $this->item->save();
 
         $this->emit('itemCreated');
@@ -61,6 +81,11 @@ class Create extends Component
         $this->updatingSelectedItemMainId($this->selectedItemMainId);
 
         $this->item = new Item();
+        $this->item->sales_price = 0;
+        $this->item->purchase_price = 0;
+        $this->item->reorder = 0;
+        $this->item->opening_qty = 0;
+
         $this->item->item_sub_id = $itemSubId ?: $this->itemSubcategories->first()->id;
 
         $this->showItemCreateForm = true;

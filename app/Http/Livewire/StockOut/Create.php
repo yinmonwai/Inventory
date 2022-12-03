@@ -83,7 +83,10 @@ class Create extends Component
         if ($this->showStockoutCreateForm) {
             $this->items = Item::select('id', 'item_name')
             ->when(strlen($this->itemSearch) > 2 ? $this->itemSearch : false, function ($query) {
-                $query->where('item_name', 'like', '%' . $this->itemSearch . '%');
+                $query->where(function ($query) {
+                    $query->where('item_name', 'like', '%' . $this->itemSearch . '%')
+                    ->orWhere('item_code', 'like', $this->itemSearch . '%');
+                });
             })
             ->orderBy('item_name')
             ->get();

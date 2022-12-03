@@ -1,8 +1,8 @@
 <x-modal wire:model="showSupplierEditForm" size="md2">
-    @isset($supplier)
+    @isset($supplier_id)
         <x-slot name="modalHeader">
             <h1 class="text-2xl font-semibold">
-                Edit {{ $supplier->supplier_name }}
+                Edit {{ $supplier_name }}
             </h1>
         </x-slot>
 
@@ -11,45 +11,45 @@
                 <div class="space-y-8 sm:space-y-5">
                     <div class="space-y-6 sm:space-y-1">
                         <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
-                            <x-form-input-comp class="col-span-2" wire:model.defer="supplier.supplier_name"
+                            <x-form-input-comp class="col-span-2" wire:model.defer="supplier_name"
                                                label="Supplier Name*"
-                                               for="supplier.supplier_name"
+                                               for="supplier_name"
                                                type="text" />
 
 
-                            <x-form-input-comp class="col-span-2" wire:model.defer="supplier.phone"
+                            <x-form-input-comp class="col-span-2" wire:model.defer="phone"
                                                label="Phone"
-                                               for="supplier.phone"
+                                               for="phone"
                                                type="tel" />
 
-                            <x-form-input-comp class="col-span-2" wire:model.defer="supplier.email"
+                            <x-form-input-comp class="col-span-2" wire:model.defer="email"
                                                label="Email"
-                                               for="supplier.email"
+                                               for="email"
                                                type="email" />
 
-                            <x-form-number-input-comp class="sm:col-span-2" wire:model.defer="supplier.credit_day"
+                            <x-form-number-input-comp class="sm:col-span-2" wire:model.defer="credit_day"
                                                       label="Credit Day"
                                                       min="0"
-                                                      for="supplier.credit_day"
+                                                      for="credit_day"
                                                       type="number" />
 
-                            <x-form-number-input-comp class="sm:col-span-2" wire:model.defer="supplier.credit_amt"
+                            <x-form-number-input-comp class="sm:col-span-2" wire:model.defer="credit_amt"
                                                       label="Credit Amount"
                                                       min="0"
-                                                      for="supplier.credit_amt"
+                                                      for="credit_amt"
                                                       type="number" />
 
-                            <x-form-number-input-comp class="sm:col-span-2" wire:model.defer="supplier.opening_credit_amt"
+                            <x-form-number-input-comp class="sm:col-span-2" wire:model.defer="opening_credit_amt"
                                                       label="Opening Credit Amount"
                                                       min="0"
-                                                      for="supplier.opening_credit_amt"
+                                                      for="opening_credit_amt"
                                                       type="number" />
 
-                            <x-form-textarea-comp class="col-span-6" wire:model.defer="supplier.address"
+                            <x-form-textarea-comp class="col-span-6" wire:model.defer="address"
                                                   label="Address"
                                                   rows="2"
-                                                  for="supplier.address"
-                                                  type="email" />
+                                                  for="address"
+                                                  type="text" />
 
                         </div>
                     </div>
