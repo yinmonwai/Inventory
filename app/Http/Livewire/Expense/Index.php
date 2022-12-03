@@ -2,11 +2,13 @@
 
 namespace App\Http\Livewire\Expense;
 
+use App\Exports\ExpensesExport;
 use App\Models\Expense;
 use App\Models\ExpenseType;
 use App\Traits\WithPrinting;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Component;
+use Maatwebsite\Excel\Facades\Excel;
 
 class Index extends Component
 {
@@ -24,6 +26,20 @@ class Index extends Component
     protected $listeners = [
         'reloadExpenses' => '$refresh',
     ];
+
+    public function export()
+    {
+        $data = [
+            'date_from' => $this->fromDate,
+            'date_to' => $this->toDate,
+            'selected_type' => $this->selectedExpenseTypeName ? $this->selectedExpenseTypeName : null,
+            'expenses' => $this->expenses,
+        ];
+
+        $printOutTime = now()->format('Y_m_d_Hi');
+
+        return Excel::download(new ExpensesExport($data, now()->format('Y-m-d')), "{$printOutTime}_Expenses.xlsx");
+    }
 
     public function print()
     {

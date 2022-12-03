@@ -15,15 +15,14 @@ use PhpOffice\PhpSpreadsheet\Style\Style;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class CustomersExport implements FromView, ShouldAutoSize, WithDefaultStyles, WithColumnFormatting, WithStyles
-
 {
-    function __construct($data, $date)
+    public function __construct($data, $date)
     {
         $this->data = $data;
         $this->date = $date;
     }
 
-    function defaultStyles(Style $defaultStyle)
+    public function defaultStyles(Style $defaultStyle)
     {
         return [
             'alignment' => [
@@ -33,7 +32,7 @@ class CustomersExport implements FromView, ShouldAutoSize, WithDefaultStyles, Wi
             ]
         ];
     }
-    function styles(Worksheet $sheet)
+    public function styles(Worksheet $sheet)
     {
         $sheet->getStyle('A1:B2')->applyFromArray([
             'font' => ['bold' => true],
@@ -42,14 +41,14 @@ class CustomersExport implements FromView, ShouldAutoSize, WithDefaultStyles, Wi
 
         $maxRow = count($this->data['customers']) + 5;
 
-        $sheet->getStyle("E5:G$maxRow")->applyFromArray([
+        $sheet->getStyle("F5:H$maxRow")->applyFromArray([
             'alignment' => [
                 'horizontal' => Alignment::HORIZONTAL_RIGHT,
             ]
         ]);
     }
 
-    function columnFormats(): array
+    public function columnFormats(): array
     {
         return [
             'A' => NumberFormat::FORMAT_NUMBER,

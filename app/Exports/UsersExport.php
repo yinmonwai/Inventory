@@ -1,0 +1,56 @@
+<?php
+
+namespace App\Exports;
+
+use Illuminate\Contracts\View\View;
+use Maatwebsite\Excel\Concerns\FromView;
+use Maatwebsite\Excel\Concerns\ShouldAutoSize;
+use Maatwebsite\Excel\Concerns\WithColumnFormatting;
+use Maatwebsite\Excel\Concerns\WithDefaultStyles;
+use Maatwebsite\Excel\Concerns\WithStyles;
+use PhpOffice\PhpSpreadsheet\Style\Alignment;
+use PhpOffice\PhpSpreadsheet\Style\NumberFormat;
+use PhpOffice\PhpSpreadsheet\Style\Style;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
+
+class UsersExport implements FromView, ShouldAutoSize, WithDefaultStyles, WithColumnFormatting, WithStyles
+{
+    public function __construct($data, $date)
+    {
+        $this->data = $data;
+        $this->date = $date;
+    }
+
+    public function defaultStyles(Style $defaultStyle)
+    {
+        return [
+            'alignment' => [
+                'indent' => 1,
+                'vertical' => Alignment::VERTICAL_CENTER,
+                'horizontal' => Alignment::HORIZONTAL_LEFT,
+            ]
+        ];
+    }
+    public function styles(Worksheet $sheet)
+    {
+        $sheet->getStyle('A1:B2')->applyFromArray([
+            'font' => ['bold' => true],
+            'alignment' => ['horizontal' => Alignment::HORIZONTAL_CENTER],
+        ]);
+    }
+
+    public function columnFormats(): array
+    {
+        return [
+            'A' => NumberFormat::FORMAT_NUMBER,
+        ];
+    }
+
+    public function view(): View
+    {
+        return view('excel.users', [
+            'data' => $this->data,
+            'date' => $this->date
+        ]);
+    }
+}

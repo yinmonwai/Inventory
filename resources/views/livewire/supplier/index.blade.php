@@ -28,6 +28,9 @@
                     Add Supplier
                 </button>
             @endcan
+
+            <x-export-button />
+            <x-print-button />
         </div>
 
     </x-content-header-section>

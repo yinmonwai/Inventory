@@ -33,21 +33,21 @@
     <table border="1" style="width: 100%; border-collapse: collapse">
         <thead>
             <x-tr-mpdf-bg-primary>
-                <x-th-mpdf>Sr. No</x-th-mpdf>
-                <x-th-mpdf>Invoice No</x-th-mpdf>
-                <x-th-mpdf>Date</x-th-mpdf>
+                <x-th-mpdf width="80px">Sr. No</x-th-mpdf>
+                <x-th-mpdf width="100px">Invoice No</x-th-mpdf>
+                <x-th-mpdf width="100px">Date</x-th-mpdf>
                 <x-th-mpdf>Customer</x-th-mpdf>
-                <x-th-mpdf>Due Date</x-th-mpdf>
-                <x-th-mpdf>Payment</x-th-mpdf>
-                <x-th-mpdf align="center">Discount</x-th-mpdf>
-                <x-th-mpdf align="center">Total</x-th-mpdf>
+                <x-th-mpdf width="100px">Due Date</x-th-mpdf>
+                <x-th-mpdf align="center" width="80px">Payment</x-th-mpdf>
+                <x-th-mpdf align="center" width="120px">Discount</x-th-mpdf>
+                <x-th-mpdf align="center" width="120px">Total</x-th-mpdf>
             </x-tr-mpdf-bg-primary>
         </thead>
         <tbody class="bg-white text-xs">
             @foreach ($data['sales'] as $index => $sale)
                 <tr>
-                    <x-td-mpdf align="center">{{ $index + 1 }}</x-td-mpdf>
-                    <x-td-mpdf align="center">{{ $sale->invoice_no }}</x-td-mpdf>
+                    <x-td-mpdf>{{ $index + 1 }}</x-td-mpdf>
+                    <x-td-mpdf>{{ $sale->invoice_no }}</x-td-mpdf>
                     <x-td-mpdf>{{ $sale->sale_date }}</x-td-mpdf>
                     <x-td-mpdf>{{ $sale->customer?->customer_name }}</x-td-mpdf>
                     <x-td-mpdf>{{ $sale->due_date }}</x-td-mpdf>

@@ -28,8 +28,8 @@
 
 
             @can('viewAny', App\Models\StockOut::class)
-                {{-- <x-export-button /> --}}
-                {{-- <x-print-button /> --}}
+                <x-export-button />
+                <x-print-button />
             @endcan
         </div>
 
@@ -43,13 +43,12 @@
                 <x-th width="50px" align="center">Reg No</x-th>
                 <x-th width="150px">Date</x-th>
                 <x-th width="150px">Item</x-th>
+                <x-th width="150px">Stockout Type</x-th>
+                <x-th>Remark</x-th>
                 <x-th width="80px" align="center">Qty</x-th>
                 <x-th width="80px" align="center">Cost</x-th>
                 <x-th width="80px" align="center">Amount</x-th>
-                <x-th width="150px">Stockout Type</x-th>
-                <x-th width="150px" align="center">Remark</x-th>
-                <x-th width="200px"></x-th>
-
+                <x-th width="120px"></x-th>
             </tr>
         </thead>
         <tbody class="bg-white">
@@ -60,12 +59,12 @@
                     <x-td-slim-with-align align="center">{{ $stockout->id }}</x-td-slim-with-align>
                     <x-td>{{ $stockout->stock_out_date }}</x-td>
                     <x-td>{{ $stockout->item->item_name }}</x-td>
-                    <x-td-slim-with-align align="center">{{ $stockout->qty }}</x-td-slim-with-align>
-                    <x-td-slim-with-align align="right">{{ number_format($stockout->price, 0, '.', ',') }}</x-td-slim-with-align>
-                    <x-td-slim-with-align align="right">{{ number_format($stockout->price * $stockout->qty, 0, '.', ',') }}
-                    </x-td-slim-with-align>
                     <x-td>{{ $stockout->stockOutType->stockout_type_name }}</x-td>
                     <x-td>{{ $stockout->remark }}</x-td>
+                    <x-td-slim-with-align align="center">{{ $stockout->qty }}</x-td-slim-with-align>
+                    <x-td-slim-with-align align="right">{{ number_format($stockout->price) }}</x-td-slim-with-align>
+                    <x-td-slim-with-align align="right">{{ number_format($stockout->price * $stockout->qty) }}
+                    </x-td-slim-with-align>
                     <x-td>
                         @can('update', $stockout)
                             <button type="button" wire:click="$emit('editStockout', {{ $stockout->id }})"

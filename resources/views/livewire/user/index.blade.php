@@ -28,6 +28,9 @@
                     Add User
                 </button>
             @endcan
+
+            <x-export-button />
+            <x-print-button />
         </div>
     </x-content-header-section>
 
@@ -51,8 +54,8 @@
                 @foreach ($users as $index => $user)
                     <tr class="divide-x">
                         <x-td-slim-with-align align="center">{{ $index + 1 }}</x-td-slim-with-align>
-                        <x-td-slim-with-align align="center">{{ $user->user_code }}</x-td-slim-with-align>
-                        <x-td>{{ $user->name }}</x-td>
+                        <x-td-slim-with-align align="center">{{ strtoupper($user->user_code) }}</x-td-slim-with-align>
+                        <x-td>{{ ucwords($user->name) }}</x-td>
                         <x-td>{{ $user->roleName() }}</x-td>
                         <x-td>{{ $user->username }}</x-td>
                         <x-td>{{ $user->email }}</x-td>
@@ -74,10 +77,6 @@
             </tbody>
         </table>
     </x-table-wrapper>
-
-    {{-- <x-guest-view-modal :reqGuest="$reqGuest"></x-guest-view-modal> --}}
-
-    {{-- <livewire:live-guest-create wire:key="create-guest-component" /> --}}
 
     <livewire:user.create />
     <livewire:user.edit />
