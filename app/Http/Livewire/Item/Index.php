@@ -25,7 +25,8 @@ class Index extends Component
     public $itemMainId;
     public $itemSubId;
 
-    public $perPage = 20;
+    public $currentPage = 1;
+    public $perPage = 30;
 
     protected $listeners = [
         'itemCreated' => '$refresh',
@@ -40,7 +41,6 @@ class Index extends Component
         'itemSubUpdated' => '$refresh',
         'itemSubDeleted' => '$refresh',
     ];
-
 
     public function print()
     {
@@ -106,8 +106,7 @@ class Index extends Component
         $this->loadCategories();
 
         $itemSubIds = $this->itemMainId
-            ? (
-                $this->itemSubId
+            ? ($this->itemSubId
                 ? [$this->itemSubId]
                 : $this->itemMains->find($this->itemMainId)->itemSubs->pluck('id')
             ) : [];
@@ -126,20 +125,22 @@ class Index extends Component
                 $query->whereColumn('current_qty', '<=', 'reorder');
             })
             ->when(count($itemSubIds), fn ($q) => $q->whereIn('item_sub_id', $itemSubIds))
-            ->paginate($this->perPage);
+            ->paginate($this->currentPage * $this->perPage);
 
 
         return view('livewire.item.index', [
             'items' => $this->items,
         ]);
     }
-    
-    function updating() {
-        $this->reset('perPage');
+
+    function updating()
+    {
+        $this->reset('currentPage');
     }
 
-    function load() {
-        $this->perPage += 30;
+    function load()
+    {
+        $this->currentPage++;
     }
 
     public function loadCategories()
