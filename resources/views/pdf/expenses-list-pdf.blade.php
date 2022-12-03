@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
 
-    <title>Expense List</title>
+    <title>Expenses</title>
 
     <link rel="stylesheet" href="{{ asset('css/mpdf.css') }}">
 
@@ -16,7 +16,7 @@
     <x-header-mpdf appName="{{ config('app.name') }}" appAddress="{{ config('app.address') }}" />
 
     <div class="text-center mt-8">
-        <p>Expense List {{ isset($data['selected_type']) ? '(' . $data['selected_type'] . ')' : '' }}</p>
+        <p>Expenses {{ isset($data['selected_type']) ? '(' . $data['selected_type'] . ')' : '' }}</p>
     </div>
 
     <table border="1" style="width: 100%; border-collapse: collapse">

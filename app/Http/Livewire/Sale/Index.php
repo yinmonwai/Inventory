@@ -2,10 +2,12 @@
 
 namespace App\Http\Livewire\Sale;
 
+use App\Exports\SalesListExport;
 use App\Models\Sale;
 use App\Traits\WithPrinting;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Component;
+use Maatwebsite\Excel\Facades\Excel;
 
 class Index extends Component
 {
@@ -18,6 +20,19 @@ class Index extends Component
     public $sales;
 
     protected $listeners = ['reloadSales' => '$refresh'];
+
+    public function export()
+    {
+        $data['date_from'] = $this->fromDate;
+        $data['date_to'] = $this->toDate;
+        $data['sales'] = $this->sales;
+
+        $name = 'Sales-List';
+        $printOutTime = now()->format('Y_m_d_Hi');
+        $name = "{$printOutTime}_$name.xlsx";
+
+        return Excel::download(new SalesListExport($data), $name);
+    }
 
     public function print()
     {

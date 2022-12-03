@@ -2,10 +2,12 @@
 
 namespace App\Http\Livewire\Purchase;
 
+use App\Exports\PurchaseListExport;
 use App\Models\Purchase;
 use App\Traits\WithPrinting;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Component;
+use Maatwebsite\Excel\Facades\Excel;
 
 class Index extends Component
 {
@@ -15,8 +17,32 @@ class Index extends Component
     public $search = '';
     public $fromDate;
     public $toDate;
+    public $purchases;
 
     protected $listeners = ['reloadPurchases' => '$refresh'];
+
+    public function export()
+    {
+        $data['date_from'] = $this->fromDate;
+        $data['date_to'] = $this->toDate;
+        $data['purchases'] = $this->purchases;
+
+        $name = 'Purchases-List';
+        $printOutTime = now()->format('Y_m_d_Hi');
+        $name = "{$printOutTime}_$name.xlsx";
+
+        return Excel::download(new PurchaseListExport($data), $name);
+    }
+
+    public function print()
+    {
+        $data = [];
+        $data['date_from'] = $this->fromDate;
+        $data['date_to'] = $this->toDate;
+        $data['purchases'] = $this->purchases;
+
+        return $this->printToPDF('pdf.purchases-list-pdf', $data, today()->toDateString(), "Purchases-List", 'L');
+    }
 
     public function printInvoice(Purchase $purchase)
     {
@@ -44,8 +70,7 @@ class Index extends Component
 
     public function render()
     {
-        return view('livewire.purchase.index', [
-        'purchases' => Purchase::with('supplier')->when(strlen($this->search) > 1 ? $this->search : false, function ($query) {
+        $this->purchases = Purchase::with('supplier')->when(strlen($this->search) > 1 ? $this->search : false, function ($query) {
             $query->where(function ($query) {
                 $query->where('invoice_no', 'like', '%' . $this->search . '%')
                 ->orWhereHas('supplier', function ($query) {
@@ -55,7 +80,8 @@ class Index extends Component
         })
         ->whereDate('purchase_date', '>=', $this->fromDate)
         ->whereDate('purchase_date', '<=', $this->toDate)
-        ->get()
+        ->get();
+        return view('livewire.purchase.index', [
     ]);
     }
 }

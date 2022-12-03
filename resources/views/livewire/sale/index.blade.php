@@ -18,7 +18,7 @@
                     Sale</a>
             @endcan
 
-            {{-- <x-export-button /> --}}
+            <x-export-button />
             <x-print-button />
         </div>
     </x-content-header-section>
@@ -35,7 +35,6 @@
                 <x-th width="100px" align="center">Discount</x-th>
                 <x-th width="100px" align="center">Total</x-th>
                 <x-th width="200px"></x-th>
-
             </tr>
         </thead>
         <tbody class="bg-white">
