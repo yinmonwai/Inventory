@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Livewire\CreditReceivable;
 use App\Http\Livewire\Customer;
 use App\Http\Livewire\Expense;
 use App\Http\Livewire\ExpenseType;
@@ -34,6 +35,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/suppliers', Supplier\Index::class)->name('supplier.index')->middleware('permission:view suppliers');
 
+    Route::get('/credits', CreditReceivable\Index::class)->name('credit.index');
+
     Route::get('/expenses', Expense\Index::class)->name('expense.index')->middleware('permission:view expenses');
     Route::get('/expenses/types', ExpenseType\Index::class)->name('expense.type.index')->middleware('permission:view expenses');
 
@@ -48,6 +51,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/reports/expense-detail', Report\ExpenseDetail::class)->name('report.expense-detail');
         Route::get('/reports/expense-summary', Report\ExpenseSummary::class)->name('report.expense-summary');
         Route::get('/reports/profit-summary', Report\ProfitSummary::class)->name('report.profit-summary');
+        Route::get('/reports/credit-receivable-summary', Report\CreditReceivableSummary::class)->name('report.credit-receivable-summary');
+        Route::get('/reports/credit-payable-summary', Report\CreditPayableSummary::class)->name('report.credit-payable-summary');
     });
 
     Route::group(['middleware' => ['permission:view any users']], function () {

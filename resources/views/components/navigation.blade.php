@@ -20,6 +20,10 @@
         <x-nav-link :href="route('supplier.index')" :active="request()->routeIs('supplier.index')">Suppliers</x-nav-link>
     @endcan
 
+    {{-- @can('viewAny', App\Models\Supplier::class)
+        <x-nav-link :href="route('credit.index')" :active="request()->routeIs('credit.index')">Credits</x-nav-link>
+    @endcan --}}
+
     @can('viewAny', App\Models\Expense::class)
         <x-nav-link :href="route('expense.index')" :active="request()->routeIs('expense.index') || request()->routeIs('expense.*')">Expenses</x-nav-link>
     @endcan

@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class () extends Migration {
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('sales_credit_settles', function (Blueprint $table) {
+            $table->id();
+            $table->date('payment_date');
+            $table->foreignId('customer_id')->constrained()->restrictOnDelete();
+            $table->bigInteger('amount')->default(0);
+            $table->string('remark')->nullable();
+            $table->unsignedInteger('created_user_id');
+            $table->unsignedInteger('updated_user_id')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('sales_credit_settles');
+    }
+};
