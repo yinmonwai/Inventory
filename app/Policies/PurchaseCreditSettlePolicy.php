@@ -18,7 +18,9 @@ class PurchaseCreditSettlePolicy
      */
     public function viewAny(User $user)
     {
-        //
+        if ($user->can('view purchase credit settles')) {
+            return true;
+        }
     }
 
     /**
@@ -30,7 +32,9 @@ class PurchaseCreditSettlePolicy
      */
     public function view(User $user, PurchaseCreditSettle $purchaseCreditSettle)
     {
-        //
+        if ($user->can('view purchase credit settles')) {
+            return true;
+        }
     }
 
     /**
@@ -41,7 +45,9 @@ class PurchaseCreditSettlePolicy
      */
     public function create(User $user)
     {
-        //
+        if ($user->can('add purchase credit settle')) {
+            return true;
+        }
     }
 
     /**
@@ -53,7 +59,9 @@ class PurchaseCreditSettlePolicy
      */
     public function update(User $user, PurchaseCreditSettle $purchaseCreditSettle)
     {
-        //
+        if ($user->can('edit purchase credit settle')) {
+            return true;
+        }
     }
 
     /**
@@ -65,7 +73,9 @@ class PurchaseCreditSettlePolicy
      */
     public function delete(User $user, PurchaseCreditSettle $purchaseCreditSettle)
     {
-        //
+        if ($user->can('delete purchase credit settle')) {
+            return true;
+        }
     }
 
     /**
