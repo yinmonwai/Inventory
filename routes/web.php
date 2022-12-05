@@ -35,7 +35,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/suppliers', Supplier\Index::class)->name('supplier.index')->middleware('permission:view suppliers');
 
-    Route::get('/credits', CreditReceivable\Index::class)->name('credit.index');
+    // Route::get('/credits', CreditReceivable\Index::class)->name('credit.index');
 
     Route::get('/expenses', Expense\Index::class)->name('expense.index')->middleware('permission:view expenses');
     Route::get('/expenses/types', ExpenseType\Index::class)->name('expense.type.index')->middleware('permission:view expenses');
