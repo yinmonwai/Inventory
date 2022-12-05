@@ -11,7 +11,7 @@
                @click="show = true"
                @keydown="show = true"
                @keydown.tab="show = false"
-               @keydown.enter="$wire.setFirstResult().then(show = false)"
+               @keydown.enter.stop="$wire.setFirstResult().then(show = false)"
                @keydown.escape.window="show = false"
                x-ref="searchInput"
                autocomplete="off"

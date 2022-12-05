@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Livewire\CreditPayable;
 use App\Http\Livewire\CreditReceivable;
 use App\Http\Livewire\Customer;
 use App\Http\Livewire\Expense;
@@ -35,7 +36,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/suppliers', Supplier\Index::class)->name('supplier.index')->middleware('permission:view suppliers');
 
-    // Route::get('/credits', CreditReceivable\Index::class)->name('credit.index');
+    Route::get('/credits', CreditReceivable\Index::class)->name('credit.index');
+    Route::get('/credits/payables', CreditPayable\Index::class)->name('credit.payable.index');
 
     Route::get('/expenses', Expense\Index::class)->name('expense.index')->middleware('permission:view expenses');
     Route::get('/expenses/types', ExpenseType\Index::class)->name('expense.type.index')->middleware('permission:view expenses');

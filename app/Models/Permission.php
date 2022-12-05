@@ -51,6 +51,20 @@ class Permission extends \Spatie\Permission\Models\Permission
                 'delete supplier',
             ],
 
+            'sale credit' => [
+                'view sale credit settles',
+                'add sale credit settle',
+                'edit sale credit settle',
+                'delete sale credit settle',
+            ],
+
+            'purchase credit' => [
+                'view purchase credit settles',
+                'add purchase credit settle',
+                'edit purchase credit settle',
+                'delete purchase credit settle',
+            ],
+
             'expense' => [
                 'view expenses',
                 'add expense',

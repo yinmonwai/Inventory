@@ -25,8 +25,6 @@
 #StockOut -> id, store_id, date, item_id, price, qty, stockout_type_id, remark
 #StockTransfer -> id, from_store_id, to_store_id, item_id, qty
 #CashTransfer -> id, from_cash_bank_id, to_cash_bank_id, amount, remark
-#PurchaseOpeningCreditSettle -> id, date, supplier_id, cash_bank_id, amount, remark
-#SalesOpeningCreditSettle -> id, date, customer_id, cash_bank_id, amount, remark
 #PurchaseCreditSettle -> id, date, purchase_id, supplier_id, cash_bank_id, amount
 #SalesCreditSettle -> id, date, sales_id, customer_id, cash_bank_id, amount
 #BadDebts -> id, date, store_id, sales_id, customer_id, amount, remark

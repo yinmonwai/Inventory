@@ -11,8 +11,8 @@
 
 
         <div class="sm:ml-16 sm:flex-none">
-            <x-export-button></x-export-button>
-            <x-print-button></x-print-button>
+            {{-- <x-export-button></x-export-button>
+            <x-print-button></x-print-button> --}}
         </div>
     </x-content-header-section>
 

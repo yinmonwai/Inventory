@@ -18,7 +18,9 @@ class SalesCreditSettlePolicy
      */
     public function viewAny(User $user)
     {
-        //
+        if ($user->can('view sale credit settles')) {
+            return true;
+        }
     }
 
     /**
@@ -30,7 +32,9 @@ class SalesCreditSettlePolicy
      */
     public function view(User $user, SalesCreditSettle $salesCreditSettle)
     {
-        //
+        if ($user->can('view sale credit settles')) {
+            return true;
+        }
     }
 
     /**
@@ -41,7 +45,9 @@ class SalesCreditSettlePolicy
      */
     public function create(User $user)
     {
-        //
+        if ($user->can('add sale credit settle')) {
+            return true;
+        }
     }
 
     /**
@@ -53,7 +59,9 @@ class SalesCreditSettlePolicy
      */
     public function update(User $user, SalesCreditSettle $salesCreditSettle)
     {
-        //
+        if ($user->can('edit sale credit settle')) {
+            return true;
+        }
     }
 
     /**
@@ -65,7 +73,9 @@ class SalesCreditSettlePolicy
      */
     public function delete(User $user, SalesCreditSettle $salesCreditSettle)
     {
-        //
+        if ($user->can('delete sale credit settle')) {
+            return true;
+        }
     }
 
     /**
