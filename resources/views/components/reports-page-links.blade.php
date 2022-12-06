@@ -10,8 +10,8 @@
             <x-nav-sidebar-link :href="route('report.expense-detail')" :active="request()->routeIs('report.expense-detail')">Expense Detail</x-nav-sidebar-link>
             <x-nav-sidebar-link :href="route('report.expense-summary')" :active="request()->routeIs('report.expense-summary')">Expense Summary</x-nav-sidebar-link>
             <x-nav-sidebar-link :href="route('report.profit-summary')" :active="request()->routeIs('report.profit-summary')">Profit Summary</x-nav-sidebar-link>
-            <x-nav-sidebar-link :href="route('report.credit-receivable-summary')" :active="request()->routeIs('report.credit-receivable-summary')">Credit Receivable Summary</x-nav-sidebar-link>
-            <x-nav-sidebar-link :href="route('report.credit-payable-summary')" :active="request()->routeIs('report.credit-payable-summary')">Credit Payable Summary</x-nav-sidebar-link>
+            <x-nav-sidebar-link :href="route('report.credit-receivable-summary')" :active="request()->routeIs('report.credit-receivable-summary')">Receivable Summary</x-nav-sidebar-link>
+            <x-nav-sidebar-link :href="route('report.credit-payable-summary')" :active="request()->routeIs('report.credit-payable-summary')">Payable Summary</x-nav-sidebar-link>
         @endcan
     </div>
 </x-desktop-sidebar-section>

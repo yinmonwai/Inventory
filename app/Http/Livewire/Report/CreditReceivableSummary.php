@@ -2,13 +2,43 @@
 
 namespace App\Http\Livewire\Report;
 
+use App\Exports\ReceivableSummaryExport;
+use App\Traits\WithPrinting;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
+use Maatwebsite\Excel\Facades\Excel;
 
 class CreditReceivableSummary extends Component
 {
+    use WithPrinting;
+
+    public $receivables;
     public $date_from;
     public $date_to;
+
+    public function export()
+    {
+        $data['date_from'] = $this->date_from;
+        $data['date_to'] = $this->date_to;
+        $data['receivables'] = $this->receivables;
+
+        $name = 'Receivable-Summary-Report';
+        $printOutTime = now()->format('Y_m_d_Hi');
+        $name = "{$printOutTime}_$name.xlsx";
+
+        return Excel::download(new ReceivableSummaryExport($data), $name);
+    }
+
+    public function print()
+    {
+        $date = now()->format('Y-m-d');
+
+        $data['fromDate'] = $this->date_from;
+        $data['toDate'] = $this->date_to;
+        $data['receivables'] = $this->receivables;
+
+        return $this->printToPDF('pdf.credit-receivable-summary-pdf', $data, $date, 'Receivable-Summary', 'L');
+    }
 
     public function mount()
     {
@@ -19,7 +49,7 @@ class CreditReceivableSummary extends Component
     public function render()
     {
         return view('livewire.report.credit-receivable-summary', [
-            'receivables' => DB::select(
+            'receivables' => $this->receivables = DB::select(
                 "SELECT
 					id,
 					customer_name,
