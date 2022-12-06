@@ -2,22 +2,17 @@
 
 namespace App\Http\Livewire\User;
 
-use App\Models\Gender;
 use App\Models\Role;
-use App\Models\Honorific;
 use App\Models\User;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
-use Livewire\WithFileUploads;
 
 class Create extends Component
 {
     use AuthorizesRequests;
-    // use WithFileUploads;
 
     public $user;
-    // public $image;
     public $role;
     public $roles = [];
 
@@ -38,15 +33,14 @@ class Create extends Component
     protected $listeners = ['createUser'];
 
     protected $rules = [
-        // 'image' => 'nullable|image|max:512',
         'name' => 'required|string',
         'user_code' => 'required|string|unique:users,user_code',
         'username' => 'required|string',
-        'gender' => 'required|string',
-        'nrc' => 'required|string',
+        'gender' => 'nullable|string',
+        'nrc' => 'nullable|string',
         'dob' => 'nullable|date',
-        'email' => 'required|email|unique:users,email',
-        'phone' => 'required|string',
+        'email' => 'nullable|email|unique:users,email',
+        'phone' => 'nullable|string',
         'address' => 'nullable|string',
         'password' => 'required|string',
         'created_user_id' => 'required|integer'
@@ -59,12 +53,8 @@ class Create extends Component
         $validated['password'] = bcrypt($validated['password']);
 
         DB::transaction(function () use ($validated) {
-            // if ($this->image) {
-            //     $imagePath = $this->image->store('avatars');
-            //     $validated['image'] = $imagePath;
-            // }
             $user = User::create($validated);
-            // $user->assignRole($this->role);
+            $user->assignRole($this->role);
         });
 
 
@@ -79,7 +69,7 @@ class Create extends Component
         $this->resetValidation();
         $this->reset();
 
-        // $this->roles = Role::all('id', 'name');
+        $this->roles = Role::select('id', 'name')->orderBy('id')->get();
         $this->created_user_id = auth()->id();
         $this->showUserCreateForm = true;
     }

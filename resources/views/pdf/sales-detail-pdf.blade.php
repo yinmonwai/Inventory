@@ -52,6 +52,10 @@
                     </x-td-mpdf>
                 </tr>
             @endforeach
+                <tr>
+                    <x-td-mpdf align="right" colspan="4">Total</x-td-mpdf>
+                    <x-td-mpdf align="right">{{ number_format($data['saleDetails']->sum('total_sale'))}}</x-td-mpdf>
+                </tr>
         </tbody>
     </table>
     <x-mpdf-page-footer />

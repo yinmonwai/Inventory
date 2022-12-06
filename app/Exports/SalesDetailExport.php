@@ -31,6 +31,7 @@ class SalesDetailExport implements FromView, ShouldAutoSize, WithDefaultStyles, 
             ]
         ];
     }
+
     public function styles(Worksheet $sheet)
     {
         $sheet->getStyle('A1:B2')->applyFromArray([
@@ -45,6 +46,14 @@ class SalesDetailExport implements FromView, ShouldAutoSize, WithDefaultStyles, 
                 'horizontal' => Alignment::HORIZONTAL_RIGHT,
             ]
         ]);
+
+        $extraRow = $maxRow + 1;
+        $sheet->getStyle("A$extraRow:E$extraRow")->applyFromArray([
+            'alignment' => [
+                'horizontal' => Alignment::HORIZONTAL_RIGHT,
+            ]
+        ]);
+
     }
 
     public function columnFormats(): array

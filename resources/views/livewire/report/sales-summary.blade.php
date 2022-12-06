@@ -76,6 +76,11 @@
                     <x-td-slim-with-align align="right">{{ number_format($summary->total) }}</x-td-slim-with-align>
                 </tr>
             @endforeach
+
+            <tr class="divide-x">
+                <x-td-slim-with-align-font-bold align="right" colspan="10">Total</x-td-slim-with-align-font-bold>
+                <x-td-slim-with-align-font-bold align="right">{{ number_format($salesSummary->sum('total')) }}</x-td-slim-with-align>
+            </tr>
         </tbody>
     </x-sticky-table-wrapper>
 

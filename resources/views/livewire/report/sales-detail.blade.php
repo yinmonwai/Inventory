@@ -31,14 +31,18 @@
         </thead>
         <tbody class="bg-white">
             @foreach ($saleDetails as $index => $detail)
-                <tr class="divide-x hover:bg-gray-200 transition-colors ease-out duration-150 cursor-pointer">
+                <tr class="divide-x">
                     <x-td-slim-with-align align="center">{{ $index + 1 }}</x-td-slim-with-align>
                     <x-td-slim-with-align align="center">{{ $detail->item->item_code }}</x-td-slim-with-align>
                     <x-td>{{ $detail->item->item_name }}</x-td>
                     <x-td-slim-with-align align="center">{{ $detail->total_qty }}</x-td-slim-with-align>
-                    <x-td-slim-with-align align="right">{{ $detail->total_sale }}</x-td-slim-with-align>
+                    <x-td-slim-with-align align="right">{{ number_format($detail->total_sale) }}</x-td-slim-with-align>
                 </tr>
             @endforeach
+            <tr class="divide-x">
+                <x-td-slim-with-align-font-bold align="right" colspan="4">Total</x-td-slim-with-align-font-bold> 
+                <x-td-slim-with-align-font-bold align="right">{{ number_format($saleDetails->sum('total_sale'))}}</x-td-slim-with-align-font-bold>
+            </tr>
         </tbody>
     </x-sticky-table-wrapper>
 

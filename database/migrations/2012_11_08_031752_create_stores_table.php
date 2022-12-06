@@ -22,6 +22,8 @@ return new class () extends Migration {
             $table->string('address')->nullable();
             $table->boolean('is_visible')->default(false);
             $table->boolean('is_slip_printer')->default(false);
+            $table->unsignedInteger('created_user_id');
+            $table->unsignedInteger('updated_user_id')->nullable();
             $table->timestamps();
         });
     }
