@@ -18,7 +18,6 @@ class Index extends Component
 
     public $search = '';
     public $allCount = 0;
-    private $items;
     public $itemMains;
     public $reorderOnly = false;
 
@@ -47,7 +46,7 @@ class Index extends Component
         $date = now()->format('Y-m-d');
         $data = [
             'list_type' => $this->getListType(),
-            'items' => $this->items,
+            'items' => $this->items->get(),
         ];
 
         return $this->printToPDF('pdf.items-list-pdf', $data, $date, 'Items-List', 'L');
@@ -58,7 +57,7 @@ class Index extends Component
         $date = now()->format('Y-m-d');
         $data = [
             'list_type' => $this->getListType(),
-            'items' => $this->items,
+            'items' => $this->items->get(),
         ];
 
         $name = 'Items-List';
@@ -101,17 +100,14 @@ class Index extends Component
         $this->authorize('viewAny', Item::class);
     }
 
-    public function render()
+    function getItemsProperty()
     {
-        $this->loadCategories();
-
         $itemSubIds = $this->itemMainId
             ? ($this->itemSubId
                 ? [$this->itemSubId]
                 : $this->itemMains->find($this->itemMainId)->itemSubs->pluck('id')
             ) : [];
-
-        $this->items =  Item::orderBy('item_name')
+        return Item::orderBy('item_name')
             ->when(
                 $this->search && strlen($this->search) >= 2,
                 function ($query) {
@@ -124,12 +120,15 @@ class Index extends Component
             ->when($this->reorderOnly, function ($query) {
                 $query->whereColumn('current_qty', '<=', 'reorder');
             })
-            ->when(count($itemSubIds), fn ($q) => $q->whereIn('item_sub_id', $itemSubIds))
-            ->paginate($this->currentPage * $this->perPage);
+            ->when(count($itemSubIds), fn ($q) => $q->whereIn('item_sub_id', $itemSubIds));
+    }
 
+    public function render()
+    {
+        $this->loadCategories();
 
         return view('livewire.item.index', [
-            'items' => $this->items,
+            'items' => $this->items->paginate($this->currentPage * $this->perPage),
         ]);
     }
 
