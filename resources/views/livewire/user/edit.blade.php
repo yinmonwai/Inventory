@@ -1,4 +1,4 @@
-<x-modal wire:model="showUserUpdateForm" size="md2">
+<x-modal wire:model="showUserUpdateForm" size="xl">
     @if ($user)
         <x-slot name="modalHeader">
             <h1 class="text-2xl font-semibold">
@@ -16,20 +16,22 @@
                                                for="user.name"
                                                type="text" />
 
-                            {{-- <x-form-select-comp class="col-span-2" wire:model.defer="role" :options="$roles"
-                                                label="Role*"
-                                                optionValue="id"
-                                                optionDisplay="name"
-                                                for="role" /> --}}
 
                             <x-form-input-comp class="sm:col-span-2" wire:model.defer="username" label="Username*"
                                                for="username"
                                                type="text" />
 
-                            <x-form-input-comp class="sm:col-span-2" wire:model.defer="user_code" label="User Code*"
+                            <x-form-input-comp class="sm:col-span-1" wire:model.defer="user_code" label="User Code*"
                                                for="user_code"
                                                type="text" />
-                            <x-form-password-input-comp class="sm:col-span-2" wire:model.defer="password" label="Password*"
+
+                             <x-form-select-comp class="col-span-1" wire:model.defer="role" :options="$roles"
+                                                label="Role*"
+                                                optionValue="id"
+                                                optionDisplay="name"
+                                                for="role" />
+
+                            <x-form-password-input-comp class="sm:col-span-2" wire:model.defer="password" label="Password"
                                                         for="password"
                                                         type="password" />
 
@@ -41,27 +43,15 @@
                             <x-form-gender-select-comp class="col-span-2" wire:model.defer="gender" label="Gender"
                                                        for="gender" />
 
-                            {{-- <div class="col-span-2"></div> --}}
                             <x-form-input-comp class="sm:col-span-2" wire:model.defer="email" label="Email" for="email"
                                                type="email" />
 
                             <x-form-input-comp class="sm:col-span-2" wire:model.defer="phone" label="Phone" for="phone"
                                                type="text" />
-                            {{-- <div class="col-span-2"></div> --}}
 
                             <x-form-textarea-comp class="sm:col-span-6" wire:model.defer="address" label="Address" for="address"
                                                   rows="3"
                                                   type="text" />
-
-                            {{-- @if ($errors->any())
-                                <div class="alert alert-danger">
-                                    <ul>
-                                        @foreach ($errors->all() as $error)
-                                            <li>{{ $error }}</li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-                            @endif --}}
                         </div>
                     </div>
                 </div>

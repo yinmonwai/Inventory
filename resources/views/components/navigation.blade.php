@@ -48,12 +48,20 @@
                 class="w-full text-left px-4 py-2 text-sm leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
             Change Password
         </button>
-        <button type="button"
-                @click="$wire.emit('changePrintSetting'); open = false"
-                wire:click="$emit('changePrintSetting')"
-                class="w-full text-left px-4 py-2 text-sm leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
-            Printer Setting
-        </button>
+
+        @can('edit store')
+            <button type="button"
+                    @click="$wire.emit('changeStoreSetting'); open = false"
+                    class="w-full text-left px-4 py-2 text-sm leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
+                Store Setting
+            </button>
+
+            <button type="button"
+                    @click="$wire.emit('changePrintSetting'); open = false"
+                    class="w-full text-left px-4 py-2 text-sm leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
+                Printer Setting
+            </button>
+        @endcan
 
         <form method="POST" action="{{ route('logout') }}">
             @csrf

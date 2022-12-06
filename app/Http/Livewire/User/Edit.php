@@ -2,15 +2,12 @@
 
 namespace App\Http\Livewire\User;
 
-use App\Models\Gender;
 use App\Models\Role;
-use App\Models\Honorific;
 use App\Models\User;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
-use Livewire\WithFileUploads;
 
 class Edit extends Component
 {
@@ -41,15 +38,14 @@ class Edit extends Component
     protected function rules()
     {
         return [
-            // 'image' => 'nullable|image|max:512',
             'name' => 'required|string',
             'user_code' => 'required|string|unique:users,user_code,'.$this->user_id,
             'username' => 'required|string',
-            'gender' => 'required|string',
-            'nrc' => 'required|string',
+            'gender' => 'nullable|string',
+            'nrc' => 'nullable|string',
             'dob' => 'nullable|date',
-            'email' => 'required|email|unique:users,email,'.$this->user->id,
-            'phone' => 'required|string',
+            'email' => 'nullable|email|unique:users,email,'.$this->user->id,
+            'phone' => 'nullable|string',
             'address' => 'nullable|string',
             'password' => 'nullable|string',
             'updated_user_id' => 'required|integer'
@@ -69,17 +65,14 @@ class Edit extends Component
 
         try {
             DB::transaction(function () use ($validated) {
-                // $this->checkAndUpdateImage();
                 $this->user->update($validated);
-                // $this->user->syncRoles($this->role);
+                $this->user->syncRoles($this->role);
                 $this->showUserUpdateForm = false;
                 $this->emit('reloadUsers');
             });
         } catch (\Exception $e) {
             dd($e->getMessage());
         }
-
-        // return redirect()->route('users');
     }
 
     public function editUser(User $user)
@@ -92,12 +85,12 @@ class Edit extends Component
         $this->fill($user);
         $this->user_id = $user->id;
 
-        // $this->user = $user->load('roles');
+        $this->user = $user->load('roles');
         $this->user = $user;
-        // $this->role = $this->user->hasAnyRole(Role::all()) ? $this->user->roles->first()->id : null;
+        $this->role = $this->user->hasAnyRole(Role::all()) ? $this->user->roles->first()->id : null;
         $this->updated_user_id = auth()->id();
 
-        // $this->roles = Role::all('id', 'name');
+        $this->roles = Role::all('id', 'name');
 
         $this->showUserUpdateForm = true;
     }

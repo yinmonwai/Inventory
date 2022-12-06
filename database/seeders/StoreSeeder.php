@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Store;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class StoreSeeder extends Seeder
@@ -21,6 +20,7 @@ class StoreSeeder extends Seeder
             'store_name' => 'ရွှေငါးမောင်မောင် (လှိုင်သာယာ)',
             'address' => '၆၀၁ (ခ)၊ ဘိုးရာဇာလမ်း၊ ၇ ရက်ကွက်၊ လှိုင်သာယာ',
             'is_visible' => true,
+            'created_user_id' => 1,
         ]);
     }
 }

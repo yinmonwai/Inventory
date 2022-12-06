@@ -1,4 +1,4 @@
-<div class="relative flex items-start">
+<div {{ $attributes->merge(['class' => 'relative flex items-start'])}}>
     <div class="flex h-5 items-center">
         <input {{ $attributes->wire('model') }} id="{{ $for }}"
                {{ $isDisabled ? 'disabled' : '' }}

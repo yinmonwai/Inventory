@@ -41,5 +41,9 @@
                 <td>{{ $detail->total_sale }}</td>
             </tr>
         @endforeach
+        <tr height="30px">
+            <td colspan="4">Total</td>
+            <td>{{ $data['saleDetails']->sum('total_sale') }}</td>
+        </tr>
     </tbody>
 </table>

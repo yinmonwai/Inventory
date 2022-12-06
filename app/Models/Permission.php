@@ -81,9 +81,6 @@ class Permission extends \Spatie\Permission\Models\Permission
 
             'report' => [
                 'view reports',
-                // 'add report',
-                // 'edit report',
-                // 'delete report',
             ],
 
             'user' => [
@@ -98,7 +95,10 @@ class Permission extends \Spatie\Permission\Models\Permission
                 'view roles',
                 'add role',
                 'edit role',
-                // 'delete role',
+            ],
+
+            'store' => [
+                'edit store',
             ],
         ];
     }
