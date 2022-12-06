@@ -27,8 +27,8 @@
                     Add Sales Credit Payment
                 </button>
             @endcan
-            {{-- <x-export-button></x-export-button>
-            <x-print-button></x-print-button> --}}
+            <x-export-button></x-export-button>
+            <x-print-button></x-print-button>
         </div>
     </x-content-header-section>
 

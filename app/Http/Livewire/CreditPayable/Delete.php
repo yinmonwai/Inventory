@@ -28,7 +28,7 @@ class Delete extends Component
             });
         } catch (QueryException $queryException) {
             $this->showPcsDeleteModal = false;
-            $this->dispatchBrowserEvent('failure-notify', ['title' => "Sales Credit Payment Delete Unsuccessful", 'body' => "Cannot delete this record cause other related data exist. Please delete related data first to delete this record."]);
+            $this->dispatchBrowserEvent('failure-notify', ['title' => "Purchase Credit Payment Delete Unsuccessful", 'body' => "Cannot delete this record cause other related data exist. Please delete related data first to delete this record."]);
         } catch (\Exception $exception) {
             dd(get_class($exception));
         }

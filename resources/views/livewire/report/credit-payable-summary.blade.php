@@ -11,8 +11,8 @@
 
 
         <div class="sm:ml-16 sm:flex-none">
-            {{-- <x-export-button></x-export-button>
-            <x-print-button></x-print-button> --}}
+            <x-export-button></x-export-button>
+            <x-print-button></x-print-button>
         </div>
     </x-content-header-section>
 
@@ -22,7 +22,7 @@
                 <x-th width="80px">Sr. No</x-th>
                 <x-th>Supplier</x-th>
                 <x-th align="center" width="150px">Opening</x-th>
-                <x-th align="center" width="150px">Credit Sales</x-th>
+                <x-th align="center" width="150px">Credit Purchases</x-th>
                 <x-th align="center" width="150px">Payment</x-th>
                 <x-th align="center" width="150px">Closing</x-th>
             </tr>

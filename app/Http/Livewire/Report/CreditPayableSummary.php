@@ -2,13 +2,43 @@
 
 namespace App\Http\Livewire\Report;
 
+use App\Exports\PayableSummaryExport;
+use App\Traits\WithPrinting;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
+use Maatwebsite\Excel\Facades\Excel;
 
 class CreditPayableSummary extends Component
 {
+    use WithPrinting;
+
+    public $payables;
     public $date_from;
     public $date_to;
+
+    public function export()
+    {
+        $data['date_from'] = $this->date_from;
+        $data['date_to'] = $this->date_to;
+        $data['payables'] = $this->payables;
+
+        $name = 'Payable-Summary-Report';
+        $printOutTime = now()->format('Y_m_d_Hi');
+        $name = "{$printOutTime}_$name.xlsx";
+
+        return Excel::download(new PayableSummaryExport($data), $name);
+    }
+
+    public function print()
+    {
+        $date = now()->format('Y-m-d');
+
+        $data['fromDate'] = $this->date_from;
+        $data['toDate'] = $this->date_to;
+        $data['payables'] = $this->payables;
+
+        return $this->printToPDF('pdf.credit-payable-summary-pdf', $data, $date, 'Payables-Summary', 'L');
+    }
 
     public function mount()
     {
@@ -19,7 +49,7 @@ class CreditPayableSummary extends Component
     public function render()
     {
         return view('livewire.report.credit-payable-summary', [
-            'payables' => DB::select(
+            'payables' => $this->payables = DB::select(
                 "SELECT
 					id,
 					supplier_name,
@@ -82,7 +112,7 @@ class CreditPayableSummary extends Component
 								and payment_date <= '$this->date_to'
 							),
 							0
-						) payment
+						) as payment
 						from
 						suppliers
 					) x
