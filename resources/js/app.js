@@ -17,4 +17,6 @@ Alpine.plugin(intersect)
 Alpine.start();
 
 const toggle = (v = false) => self.spinner.classList.toggle('hidden', !v)
-addEventListener('click', (e) => e.target.hasAttribute('spin') && toggle(true))
+addEventListener('click', (e) => {
+    e.ctrlKey || e.shiftKey || e.altKey || e.target.hasAttribute('spin') && toggle(true)
+})
