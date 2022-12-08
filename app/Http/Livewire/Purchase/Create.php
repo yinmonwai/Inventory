@@ -115,8 +115,8 @@ class Create extends Component
                 ]);
 
                 $item = Item::find($detail['item_id']);
-                $item->increment('current_qty', $detail['qty']);
                 $item->update(['purchase_price' => $detail['price']]);
+                $item->increment('current_qty', $detail['qty']);
             }
 
 

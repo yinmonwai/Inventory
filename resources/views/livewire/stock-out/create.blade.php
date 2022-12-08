@@ -15,7 +15,7 @@
                             <x-form-datepicker-comp class="sm:col-span-2" wire:model.defer="stock_out_date" label="Stockout Date*"
                                                     for="stock_out_date" />
 
-                            <x-combobox class="col-span-2" wire:model="itemSearch" for="items" label="Item*">
+                            <x-combobox-v-error class="col-span-2" wire:model="itemSearch" for="item_id" label="Item*">
                                 @foreach ($items as $item)
                                     <li wire:key="{{ $item->id }}"
                                         @click='$wire.setItem({{ $item->id }}, "{{ $item->item_name }}").then(show = false)'
@@ -24,25 +24,25 @@
                                         <span class="block truncate">{{ $item->item_name }}</span>
                                     </li>
                                 @endforeach
-                            </x-combobox>
+                            </x-combobox-v-error>
 
                             <x-form-select-comp class="col-span-2" wire:model.defer="stockout_type_id" :options="$stockOutTypes"
                                                 label="Stockout Types*"
                                                 optionValue="id"
                                                 optionDisplay="stockout_type_name"
                                                 blankOption=" "
-                                                for="stockout_type_name" />
+                                                for="stockout_type_id" />
 
                             <x-form-input-comp class="col-span-2" wire:model.lazy="qty" label="Qty*"
                                                for="qty"
-                                               type="text" />
+                                               type="number" />
 
                             <x-form-input-comp class="col-span-2" wire:model.lazy="price" label="Cost*"
                                                for="price"
                                                type="text" />
 
                             <x-display-info-comp class="col-span-2" label="Amount"
-                                                 displayValue="{{ number_format($qty * $price, 0, '.', ',') }}" />
+                                                 displayValue="{{ number_format($qty * $price) }}" />
 
                             <x-form-textarea-comp class="sm:col-span-6" wire:model.defer="remark" label="Remark" for="remark"
                                                   rows="3"

@@ -118,7 +118,6 @@ class Create extends Component
             if (count($creatableSaleDetails) > 0) {
                 foreach ($creatableSaleDetails as $detail) {
                     SaleDetail::create([
-                        // 'sale_id' => $this->sale_id,
                         'sale_id' => $sale->id,
                         'item_id' => $detail['item_id'],
                         'purchase_price' => $detail['purchase_price'],
@@ -140,7 +139,6 @@ class Create extends Component
                 $this->reset('deletingSaleDetails');
             }
 
-            // $this->resetExcept([ 'sale_id', 'customers', 'paymentTypes']);
             $this->loadComponentData($sale);
             $this->isDirty = false;
         });
@@ -238,6 +236,7 @@ class Create extends Component
         $this->saleDetails = array_values($this->saleDetails);
         array_push($this->deletingSaleDetails, $this->deletingItem);
         $this->updateAmountAndTotal();
+        $this->selectedTableIndex = null;
         $this->isDirty = true;
         $this->showItemRemoveConfirmation = false;
     }

@@ -184,7 +184,6 @@
         </div>
     </div>
 
-    {{-- Item Remove Confirmation Modal --}}
     <div wire:key="1-item-remove-confirmation">
         <div x-data="{
             showItemRemoveConfirmation: @entangle('showItemRemoveConfirmation'),
@@ -287,7 +286,6 @@
             </div>
         </div>
     </div>
-
 
     <div wire:key="3-qty-edit-modal">
         <div x-data="{
