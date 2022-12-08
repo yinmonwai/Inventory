@@ -129,9 +129,9 @@ class Edit extends Component
                 }
             }
 
-            $purchaseableSaleDetails = array_filter($this->purchaseDetails, fn ($detail) => is_null($detail['purchase_detail_id']));
-            if (count($purchaseableSaleDetails) > 0) {
-                foreach ($purchaseableSaleDetails as $detail) {
+            $creatablePurchaseDetails = array_filter($this->purchaseDetails, fn ($detail) => is_null($detail['purchase_detail_id']));
+            if (count($creatablePurchaseDetails) > 0) {
+                foreach ($creatablePurchaseDetails as $detail) {
                     PurchaseDetail::create([
                         'purchase_id' => $this->purchase_id,
                         'item_id' => $detail['item_id'],
@@ -139,9 +139,9 @@ class Edit extends Component
                         'qty' => $detail['qty'],
                     ]);
 
-                    Item::find($detail['item_id']);
-                    $item->increment('current_qty', $diff);
+                    $item = Item::find($detail['item_id']);
                     $item->update([ 'purchase_price' => $detail['price'] ]);
+                    $item->increment('current_qty', $detail['qty']);
                 }
             }
 

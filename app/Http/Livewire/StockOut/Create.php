@@ -15,8 +15,8 @@ class Create extends Component
 
     public $stock_out_date;
     public $item_id;
-    public $qty;
-    public $price;
+    public $qty = 1;
+    public $price = 0;
     public $stockout_type_id;
     public $remark;
     public $created_user_id;
@@ -32,7 +32,7 @@ class Create extends Component
     protected $rules = [
         'stock_out_date' => 'required|date',
         'item_id' => 'required|integer',
-        'qty' => 'required|numeric',
+        'qty' => 'required|numeric|between:1,9999',
         'price' => 'required|numeric|between:0,999999999.99',
         'stockout_type_id' => 'required|integer',
         'remark' => 'nullable|string',
@@ -45,7 +45,8 @@ class Create extends Component
 
         DB::transaction(function () use ($validated) {
             StockOut::create($validated);
-            Item::find($validated['item_id'])->decrement('current_qty', $validated['qty']);
+            $item = Item::find($validated['item_id']);
+            $item->decrement('current_qty', $validated['qty']);
 
             $this->emit('stockoutCreated');
             $this->showStockoutCreateForm = false;
@@ -65,16 +66,33 @@ class Create extends Component
         $this->showStockoutCreateForm = true;
     }
 
+    public function updatedQty($val)
+    {
+        if (empty($val)) {
+            $this->qty = 1;
+        }
+    }
+
+    public function updatedPrice($val)
+    {
+        if (empty($val)) {
+            $this->price = 0;
+        }
+    }
+
     public function setFirstResult()
     {
         $item = $this->items->first();
         $this->itemSearch = $item->item_name;
+        $this->price = $item->sales_price;
         $this->item_id = $item->id;
     }
 
     public function setItem($id, $name)
     {
-        $this->itemSearch = $name;
+        $item = $this->items->where('id', $id)->first();
+        $this->itemSearch = $item->item_name;
+        $this->price = $item->sales_price;
         $this->item_id = $id;
     }
 
