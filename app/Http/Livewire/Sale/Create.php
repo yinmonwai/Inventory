@@ -167,8 +167,10 @@ class Create extends Component
 
     public function updatedPaymentTypeId()
     {
-        $this->reset('payment');
-        $this->checkAndNotifyOnCustomerCredit();
+        if ($this->payment_type_id == 2) {
+            $this->reset('payment');
+        }
+        $this->updateAmountAndTotal();
     }
 
     public function updatedCustomerId()
