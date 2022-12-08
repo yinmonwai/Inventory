@@ -229,12 +229,17 @@ class Edit extends Component
     {
         if ($this->original_payment_type_id == $this->payment_type_id) {
             $this->paymentTypeChanged = false;
-            // $this->isDirty = false;
-            $this->checkAndNotifyOnCustomerCredit();
+            if ($this->payment_type_id == 2) {
+                $this->payment = $this->original_payment;
+            }
+            $this->updateAmountAndTotal();
         } else {
             $this->paymentTypeChanged = true;
             $this->isDirty = true;
-            $this->checkAndNotifyOnCustomerCredit();
+            if ($this->payment_type_id == 2) {
+                $this->payment = $this->original_payment;
+            }
+            $this->updateAmountAndTotal();
         }
     }
 
