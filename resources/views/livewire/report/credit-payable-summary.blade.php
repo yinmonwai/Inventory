@@ -29,6 +29,9 @@
         </thead>
 
         <tbody class="bg-white">
+            @php
+                $total = 0;
+            @endphp
             @foreach ($payables as $index => $payble)
                 <tr class="divide-x" wire:key="{{ $payble->id }}">
                     <x-td-slim-with-align align="center">{{ $index + 1 }}</x-td-slim-with-align>
@@ -40,7 +43,14 @@
                         {{ number_format($payble->closing) }}
                     </x-td-slim-with-align>
                 </tr>
+                @php
+                    $total += $payble->closing;
+                @endphp
             @endforeach
+            <tr class="divide-x">
+                <x-td-slim-with-align-font-bold align="right" colspan="5">Total</x-td-slim-with-align-font-bold>
+                <x-td-slim-with-align-font-bold align="right">{{ number_format($total) }}</x-td-slim-with-align-font-bold>
+            </tr>
         </tbody>
     </x-sticky-table-wrapper>
 </x-page-layout>

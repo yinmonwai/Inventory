@@ -18,8 +18,14 @@ class CreditReceivableSummary extends Component
 
     public function export()
     {
+        $total = 0;
+        foreach ($this->receivables as $rec) {
+            $total += $rec['closing'];
+        }
+
         $data['date_from'] = $this->date_from;
         $data['date_to'] = $this->date_to;
+        $data['total'] = $total;
         $data['receivables'] = $this->receivables;
 
         $name = 'Receivable-Summary-Report';
@@ -31,10 +37,15 @@ class CreditReceivableSummary extends Component
 
     public function print()
     {
+        $total = 0;
+        foreach ($this->receivables as $rec) {
+            $total += $rec['closing'];
+        }
         $date = now()->format('Y-m-d');
 
         $data['fromDate'] = $this->date_from;
         $data['toDate'] = $this->date_to;
+        $data['total'] = $total;
         $data['receivables'] = $this->receivables;
 
         return $this->printToPDF('pdf.credit-receivable-summary-pdf', $data, $date, 'Receivable-Summary', 'L');

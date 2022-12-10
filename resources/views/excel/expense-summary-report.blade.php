@@ -37,5 +37,9 @@
                 <td>{{ $type->expenses->sum('amount') }} </td>
             </tr>
         @endforeach
+        <tr height="30px">
+            <td colspan="4">Total</td>
+            <td>{{ $data['total'] }}</td>
+        </tr>
     </tbody>
 </table>

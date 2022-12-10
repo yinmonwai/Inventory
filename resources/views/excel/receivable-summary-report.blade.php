@@ -44,5 +44,9 @@
                 <td align="right">{{ $receivable['closing'] }}</td>
             </tr>
         @endforeach
+        <tr height="30px">
+            <td colspan="5">Total</td>
+            <td>{{ $data['total'] }}</td>
+        </tr>
     </tbody>
 </table>

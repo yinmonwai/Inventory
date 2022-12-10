@@ -65,11 +65,16 @@
                     <x-td>{{ $summary->invoice_no }}</x-td>
                     <x-td>{{ $summary->supplier?->supplier_name }}</x-td>
                     <x-td>{{ $summary->purchase_date }}</x-td>
-                    <x-td-slim-with-align align="right">{{ number_format($summary->cash, 0, '.', ',') }}</x-td-slim-with-align>
-                    <x-td-slim-with-align align="right">{{ number_format($summary->credit, 0, '.', ',') }}</x-td-slim-with-align>
-                    <x-td-slim-with-align align="right">{{ number_format($summary->total_amount, 0, '.', ',') }}</x-td-slim-with-align>
+                    <x-td-slim-with-align align="right">{{ number_format($summary->cash) }}</x-td-slim-with-align>
+                    <x-td-slim-with-align align="right">{{ number_format($summary->credit) }}</x-td-slim-with-align>
+                    <x-td-slim-with-align align="right">{{ number_format($summary->total_amount) }}</x-td-slim-with-align>
                 </tr>
             @endforeach
+            <tr class="divide-x">
+                <x-td-slim-with-align-font-bold align="right" colspan="8">Total</x-td-slim-with-align-font-bold>
+                <x-td-slim-with-align-font-bold align="right">{{ number_format($purchaseSummary->sum('total_amount')) }}
+                </x-td-slim-with-align-font-bold>
+            </tr>
         </tbody>
     </x-sticky-table-wrapper>
 

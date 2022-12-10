@@ -45,6 +45,13 @@ class ReceivableSummaryExport implements FromView, ShouldAutoSize, WithDefaultSt
                 'horizontal' => Alignment::HORIZONTAL_RIGHT,
             ]
         ]);
+
+        $extraRow = $maxRow + 1;
+        $sheet->getStyle("A$extraRow:F$extraRow")->applyFromArray([
+            'alignment' => [
+                'horizontal' => Alignment::HORIZONTAL_RIGHT,
+            ]
+        ]);
     }
 
     public function columnFormats(): array

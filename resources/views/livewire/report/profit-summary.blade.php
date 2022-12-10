@@ -70,7 +70,7 @@
                     </x-td-slim-with-align>
                 </tr>
                 <tr class="divide-x">
-                    <x-td-with-align-no-bb align="center" colspan=3>
+                    <x-td-with-align-no-bb align="right" colspan=3>
                         <span class="font-bold">Profit</span>
                     </x-td-with-align-no-bb>
                     <x-td-slim-with-align-no-bb align="right"><span

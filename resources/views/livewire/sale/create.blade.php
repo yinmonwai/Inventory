@@ -55,8 +55,8 @@
                                 <x-th-slim-with-align align="left">Code</x-th-slim-with-align>
                                 <x-th>Item</x-th>
                                 <x-th-slim-with-align align="center" width="100px">Unit</x-th-slim-with-align>
-                                <x-th-slim-with-align align="center" width="150px">Price</x-th-slim-with-align>
                                 <x-th-slim-with-align align="center" width="100px">Qty</x-th-slim-with-align>
+                                <x-th-slim-with-align align="center" width="150px">Price</x-th-slim-with-align>
                                 <x-th-slim-with-align align="center" width="150px">Amount</x-th-slim-with-align>
                                 <x-th-slim-with-align align="center" width="150px">Discount</x-th-slim-with-align>
                                 <x-th-slim-with-align align="center" width="60px">
@@ -83,7 +83,7 @@
                                                    x-ref="codeInput"
                                                    x-trap.noreturn="scope"
                                                    @click="scope = true"
-                                                   @keydown.enter="$wire.addFirstItem().then(result => result ? $focus.focus($refs.priceInput) : '')"
+                                                   @keydown.enter="$wire.addFirstItem().then(result => result ? $focus.focus($refs.qtyInput) : '')"
                                                    placeholder="Item code or name..."
                                                    class="border-none focus:ring-transparent px-4 ring-0 w-full">
                                             @if ($items && $editingIndex == $index)
@@ -109,14 +109,14 @@
                                         {{ $detail['unit'] }}
                                     </x-td-slim>
                                     <x-td-input>
-                                        <input x-ref="priceInput" type="text" wire:model.lazy="saleDetails.{{ $index }}.price"
+                                        <input x-ref="qtyInput" type="text" wire:model.lazy="saleDetails.{{ $index }}.qty"
                                                onfocus="this.select()"
-                                               @keydown.enter="scope ? $focus.focus($refs.qtyInput) : scope = true"
+                                               @keydown.enter="scope ? $focus.focus($refs.priceInput) : scope = true"
                                                @click="scope = false; $focus.focus($event.target)"
                                                class="text-right border-none focus:ring-transparent px-4 ring-0 w-full">
                                     </x-td-input>
                                     <x-td-input>
-                                        <input x-ref="qtyInput" type="text" wire:model.lazy="saleDetails.{{ $index }}.qty"
+                                        <input x-ref="priceInput" type="text" wire:model.lazy="saleDetails.{{ $index }}.price"
                                                onfocus="this.select()"
                                                @keydown.enter="scope ? $focus.focus($refs.discInput) : scope = true"
                                                @click="scope = false; $focus.focus($event.target)"

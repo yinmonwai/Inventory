@@ -69,7 +69,7 @@
                 </x-td-mpdf>
             </tr>
             <tr>
-                <x-td-mpdf align="center" colspan=3><span>Profit</span></x-td-mpdf>
+                <x-td-mpdf align="right" colspan=3><span>Profit</span></x-td-mpdf>
                 <x-td-mpdf align="right">
                     <span>{{ number_format($data['profit'], 0, '.', ',') }}</span>
                 </x-td-mpdf>

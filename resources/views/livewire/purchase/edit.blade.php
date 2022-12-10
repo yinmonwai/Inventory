@@ -76,8 +76,8 @@
                                 <x-th-slim-with-align align="left">Code</x-th-slim-with-align>
                                 <x-th>Item</x-th>
                                 <x-th-slim-with-align align="center" width="100px">Unit</x-th-slim-with-align>
-                                <x-th-slim-with-align align="center" width="150px">Price</x-th-slim-with-align>
                                 <x-th-slim-with-align align="center" width="100px">Qty</x-th-slim-with-align>
+                                <x-th-slim-with-align align="center" width="150px">Price</x-th-slim-with-align>
                                 <x-th-slim-with-align align="center" width="150px">Amount</x-th-slim-with-align>
                                 <x-th-slim-with-align align="center" width="60px">
                                     <button type="button"
@@ -103,7 +103,7 @@
                                                    x-ref="codeInput"
                                                    x-trap.noreturn="scope"
                                                    @click="scope = true"
-                                                   @keydown.enter="$wire.addFirstItem().then(result => result ? $focus.focus($refs.priceInput) : '')"
+                                                   @keydown.enter="$wire.addFirstItem().then(result => result ? $focus.focus($refs.qtyInput) : '')"
                                                    placeholder="Item code or name..."
                                                    class="border-none focus:ring-transparent px-4 ring-0 w-full">
                                             @if ($items && $editingIndex == $index)
@@ -129,15 +129,15 @@
                                         {{ $detail['unit'] }}
                                     </x-td-slim>
                                     <x-td-input>
-                                        <input x-ref="priceInput" type="text"
-                                               wire:model.lazy="purchaseDetails.{{ $index }}.price"
+                                        <input x-ref="qtyInput" type="text" wire:model.lazy="purchaseDetails.{{ $index }}.qty"
                                                onfocus="this.select()"
-                                               @keydown.enter="scope ? $focus.focus($refs.qtyInput) : scope = true"
+                                               @keydown.enter="scope ? $focus.focus($refs.priceInput) : scope = true"
                                                @click="scope = false; $focus.focus($event.target)"
                                                class="text-right border-none focus:ring-transparent px-4 ring-0 w-full">
                                     </x-td-input>
                                     <x-td-input>
-                                        <input x-ref="qtyInput" type="text" wire:model.lazy="purchaseDetails.{{ $index }}.qty"
+                                        <input x-ref="priceInput" type="text"
+                                               wire:model.lazy="purchaseDetails.{{ $index }}.price"
                                                onfocus="this.select()"
                                                @keydown.enter="scope ? $wire.addNewRow('{{ $index }}').then(result => result ? '' : $focus.focus($refs.codeInput)) : scope = true"
                                                @click="scope = false; $focus.focus($event.target)"
@@ -166,21 +166,19 @@
                 </div>
             </div>
 
-            <div
-                 @click="scope = false; $focus.focus($event.target)"
-                 class="col-span-12 grid grid-cols-8 space-x-3">
+            <div @click="scope = false; $focus.focus($event.target)" class="col-span-12 grid grid-cols-8 space-x-3">
                 <div class="col-span-2">
                     @if ($supplier_id)
                         <div class="col-span-2 w-full">
                             <label class="block text-sm font-medium text-gray-700">Supplier Credit Detail</label>
                             <div class="flex flex-col h-9 mt-1 px-2.5 text-sm">
                                 <span>
-                                    <span class="text-xs font-semibold text-gray-500">Allowed Amt:
-                                    </span>{{ number_format($credit_amt) }}
+                                    <span class="text-xs font-semibold text-gray-500">Allowed Amt: </span>
+                                    {{ number_format($credit_amt) }}
                                 </span>
                                 <span>
-                                    <span class="text-xs font-semibold text-gray-500">Current Amt:
-                                    </span>{{ number_format($current_credit_amt) }}
+                                    <span class="text-xs font-semibold text-gray-500">Current Amt: </span>
+                                    {{ number_format($current_credit_amt) }}
                                 </span>
                             </div>
                         </div>
@@ -201,7 +199,6 @@
                 <x-display-info-comp class="col-span-1" label="Total"
                                      displayValue="{{ number_format($total, 0, '.', ',') }}" />
 
-                {{-- <x-form-money-input-with-disable-comp class="col-span-1" wire:model.lazy="payment" label="Payment" for="payment" --}}
                 <x-form-input-with-disable-comp class="col-span-1" wire:model.lazy="payment" label="Payment" for="payment"
                                                 isDisabled="{{ $payment_type_id == 2 ? '' : 'disabled' }}"
                                                 type="text" />

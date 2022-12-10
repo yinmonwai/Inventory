@@ -28,6 +28,9 @@
                 </tr>
             </thead>
             <tbody class="bg-white">
+                @php
+                    $total = 0;
+                @endphp
                 @foreach ($expenseTypes as $index => $type)
                     <tr
                         class="divide-x bg-white text-gray-900">
@@ -36,7 +39,15 @@
                         <x-td-slim-with-align align="right">{{ number_format($type->expenses->sum('amount'), 0, '.', ',') }}
                         </x-td-slim-with-align>
                     </tr>
+                    @php
+                        $total += $type->expenses->sum('amount');
+                    @endphp
                 @endforeach
+                <tr class="divide-x">
+                    <x-td-slim-with-align-font-bold align="right" colspan="2">Total</x-td-slim-with-align-font-bold>
+                    <x-td-slim-with-align-font-bold align="right">{{ number_format($total) }}
+                    </x-td-slim-with-align-font-bold>
+                </tr>
             </tbody>
         </x-sticky-table-wrapper>
     </div>

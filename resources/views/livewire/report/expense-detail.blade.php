@@ -47,10 +47,15 @@
                     <x-td-slim-with-align align="right">{{ number_format($expense->price, 0, '.', ',') }}
                     </x-td-slim-with-align>
                     <x-td-slim-with-align align="center">{{ $expense->qty }}</x-td-slim-with-align>
-                    <x-td-slim-with-align align="right">{{ number_format($expense->price * $expense->qty, 0, '.', ',') }}
+                    <x-td-slim-with-align align="right">{{ number_format($expense->amount) }}
                     </x-td-slim-with-align>
                 </tr>
             @endforeach
+            <tr class="divide-x">
+                <x-td-slim-with-align-font-bold align="right" colspan="7">Total</x-td-slim-with-align-font-bold>
+                <x-td-slim-with-align-font-bold align="right">{{ number_format($expenses->sum('amount')) }}
+                </x-td-slim-with-align-font-bold>
+            </tr>
         </tbody>
     </x-sticky-table-wrapper>
 </x-page-layout>

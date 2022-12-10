@@ -52,6 +52,10 @@
                     <x-td-mpdf align="right">{{ number_format($receivable['closing']) }}</x-td-mpdf>
                 </tr>
             @endforeach
+            <tr>
+                <x-td-mpdf align="right" colspan="5">Total</x-td-mpdf>
+                <x-td-mpdf align="right">{{ number_format($data['total']) }}</x-td-mpdf>
+            </tr>
         </tbody>
     </table>
     <x-mpdf-page-footer />
