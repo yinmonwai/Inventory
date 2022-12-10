@@ -51,6 +51,10 @@
                     </x-td-mpdf>
                 </tr>
             @endforeach
+            <tr>
+                <x-td-mpdf align="right" colspan="2">Total</x-td-mpdf>
+                <x-td-mpdf align="right">{{ number_format($data['total']) }}</x-td-mpdf>
+            </tr>
         </tbody>
     </table>
 

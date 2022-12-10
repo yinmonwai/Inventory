@@ -45,6 +45,13 @@ class PurchaseSummaryExport implements FromView, ShouldAutoSize, WithDefaultStyl
                 'horizontal' => Alignment::HORIZONTAL_RIGHT,
             ]
         ]);
+
+        $extraRow = $maxRow + 1;
+        $sheet->getStyle("A$extraRow:H$extraRow")->applyFromArray([
+            'alignment' => [
+                'horizontal' => Alignment::HORIZONTAL_RIGHT,
+            ]
+        ]);
     }
 
     public function columnFormats(): array

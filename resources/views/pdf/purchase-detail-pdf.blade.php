@@ -38,12 +38,12 @@
     <table border="1" style="width: 100%; border-collapse: collapse">
         <thead>
             <x-tr-mpdf-bg-primary>
-                <x-th-mpdf align="center">Sr. No</x-th-mpdf>
-                <x-th-mpdf>Purchase Date</x-th-mpdf>
+                <x-th-mpdf align="center" width="80px">Sr. No</x-th-mpdf>
+                <x-th-mpdf width="100px">Purchase Date</x-th-mpdf>
                 <x-th-mpdf>Item</x-th-mpdf>
-                <x-th-mpdf align="center">Price</x-th-mpdf>
-                <x-th-mpdf align="center">Qty</x-th-mpdf>
-                <x-th-mpdf align="center">Amount</x-th-mpdf>
+                <x-th-mpdf align="center" width="100px">Price</x-th-mpdf>
+                <x-th-mpdf align="center" width="80px">Qty</x-th-mpdf>
+                <x-th-mpdf align="center" width="100px">Amount</x-th-mpdf>
             </x-tr-mpdf-bg-primary>
         </thead>
         <tbody class="bg-white text-xs">
@@ -59,6 +59,10 @@
                     <x-td-mpdf align="right">{{ number_format($detail->amount) }} </x-td-mpdf>
                 </tr>
             @endforeach
+            <tr>
+                <x-td-mpdf align="right" colspan="5">Total</x-td-mpdf>
+                <x-td-mpdf align="right">{{ number_format($data['purchaseDetails']->sum('amount')) }}</x-td-mpdf>
+            </tr>
         </tbody>
     </table>
 

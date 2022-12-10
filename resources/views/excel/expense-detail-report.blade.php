@@ -45,9 +45,13 @@
                 <td>{{ $expense->description }}</td>
                 <td>{{ $expense->price }}</td>
                 <td>{{ $expense->qty }}</td>
-                <td>{{ $expense->price * $expense->qty }}
+                <td>{{ $expense->amount }}
                 </td>
             </tr>
         @endforeach
+        <tr height="30px">
+            <td colspan="7">Total</td>
+            <td>{{ $data['expenses']->sum('amount') }}</td>
+        </tr>
     </tbody>
 </table>

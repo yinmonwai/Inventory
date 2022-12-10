@@ -38,15 +38,30 @@ class ProfitSummaryExport implements FromView, ShouldAutoSize, WithDefaultStyles
             'alignment' => ['horizontal' => Alignment::HORIZONTAL_CENTER],
         ]);
 
-        $maxRow = count($this->data['expenses']) + 5;
+        $range = 0;
+        if (count($this->data['incomes']) > count($this->data['expenses'])) {
+            $range = count($this->data['incomes']);
+        } else {
+            $range = count($this->data['expenses']);
+        }
 
-        $sheet->getStyle("C6:C$maxRow")->applyFromArray([
+        $maxRow = $range + 6;
+
+        $sheet->getStyle("D6:D$maxRow")->applyFromArray([
             'alignment' => [
                 'horizontal' => Alignment::HORIZONTAL_RIGHT,
             ]
         ]);
 
-        $sheet->getStyle("F6:F$maxRow")->applyFromArray([
+        $sheet->getStyle("H6:H$maxRow")->applyFromArray([
+            'alignment' => [
+                'horizontal' => Alignment::HORIZONTAL_RIGHT,
+            ]
+        ]);
+
+        $extraRow = $maxRow + 1;
+        $exExtraRow = $extraRow + 1;
+        $sheet->getStyle("A$extraRow:H$exExtraRow")->applyFromArray([
             'alignment' => [
                 'horizontal' => Alignment::HORIZONTAL_RIGHT,
             ]

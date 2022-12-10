@@ -36,13 +36,17 @@
     <tbody>
         @foreach ($data['payables'] as $index => $payable)
             <tr height="30px">
-                <td align="center">{{ $index + 1 }}</td>
+                <td>{{ $index + 1 }}</td>
                 <td>{{ $payable['supplier_name'] }}</td>
-                <td align="right">{{ $payable['opening'] }}</td>
-                <td align="right">{{ $payable['credit_purchases'] }}</td>
-                <td align="right">{{ $payable['payment'] }}</td>
-                <td align="right">{{ $payable['closing'] }}</td>
+                <td>{{ $payable['opening'] }}</td>
+                <td>{{ $payable['credit_purchases'] }}</td>
+                <td>{{ $payable['payment'] }}</td>
+                <td>{{ $payable['closing'] }}</td>
             </tr>
         @endforeach
+        <tr height="30px">
+            <td colspan="5">Total</td>
+            <td>{{ $data['total'] }}</td>
+        </tr>
     </tbody>
 </table>

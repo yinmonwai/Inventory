@@ -58,7 +58,7 @@
                 </tr>
             @endforeach
             <tr height="30px">
-                <td colspan="7">Total</td>
+                <td colspan="7" style="text-align: right">Total</td>
                 <td colspan="1">
                     {{ $expenses->sum('amount') }}
                 </td>

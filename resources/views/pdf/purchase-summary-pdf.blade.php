@@ -61,6 +61,10 @@
                     <x-td-mpdf align="right">{{ number_format($summary->total_amount, 0, '.', ',') }}</x-td-mpdf>
                 </tr>
             @endforeach
+            <tr>
+                <x-td-mpdf align="right" colspan="7">Total</x-td-mpdf>
+                <x-td-mpdf align="right">{{ number_format($data['purchaseSummary']->sum('total_amount')) }}</x-td-mpdf>
+            </tr>
         </tbody>
     </table>
 

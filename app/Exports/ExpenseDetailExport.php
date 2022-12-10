@@ -44,6 +44,13 @@ class ExpenseDetailExport implements FromView, ShouldAutoSize, WithDefaultStyles
                 'horizontal' => Alignment::HORIZONTAL_RIGHT,
             ]
         ]);
+
+        $extraRow = $maxRow + 1;
+        $sheet->getStyle("A$extraRow:H$extraRow")->applyFromArray([
+            'alignment' => [
+                'horizontal' => Alignment::HORIZONTAL_RIGHT,
+            ]
+        ]);
     }
 
     public function columnFormats(): array

@@ -71,7 +71,7 @@
                         </tr>
                     @endforeach
                     <tr>
-                        <x-td-mpdf colspan="7" align="center"><span>Total</span>
+                        <x-td-mpdf colspan="7" align="right"><span>Total</span>
                         </x-td-mpdf>
                         <x-td-mpdf colspan="1" align="right">
                             <span>

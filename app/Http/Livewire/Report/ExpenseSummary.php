@@ -21,8 +21,13 @@ class ExpenseSummary extends Component
 
     public function export()
     {
+        $total = 0;
+        foreach ($this->expenseTypes as $index => $type) {
+            $total += $type->expenses->sum('amount');
+        }
         $data['date_from'] = $this->fromDate;
         $data['date_to'] = $this->toDate;
+        $data['total'] = $total;
         $data['expenseTypes'] = $this->expenseTypes;
 
         $name = 'Expense-Summary-Report';
@@ -35,9 +40,14 @@ class ExpenseSummary extends Component
     public function print()
     {
         $date = now()->format('Y-m-d');
+        $total = 0;
+        foreach ($this->expenseTypes as $index => $type) {
+            $total += $type->expenses->sum('amount');
+        }
         $data = [
             'fromDate' => $this->fromDate,
             'toDate' => $this->toDate,
+            'total' => $total,
             'expenseTypes' => $this->expenseTypes,
         ];
 

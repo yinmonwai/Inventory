@@ -55,12 +55,16 @@
                     <x-td-mpdf align="left">{{ $expense->expense_date }}</x-td-mpdf>
                     <x-td-mpdf align="left">{{ $expense->expenseType->expense_type_name }}</x-td-mpdf>
                     <x-td-mpdf align="left">{{ $expense->description }}</x-td-mpdf>
-                    <x-td-mpdf align="right">{{ number_format($expense->price, 0, '.', ',') }}</x-td-mpdf>
+                    <x-td-mpdf align="right">{{ number_format($expense->price) }}</x-td-mpdf>
                     <x-td-mpdf align="center">{{ $expense->qty }}</x-td-mpdf>
-                    <x-td-mpdf align="right">{{ number_format($expense->price * $expense->qty, 0, '.', ',') }}
+                    <x-td-mpdf align="right">{{ number_format($expense->price * $expense->qty) }}
                     </x-td-mpdf>
                 </tr>
             @endforeach
+            <tr>
+                <x-td-mpdf align="right" colspan="7">Total</x-td-mpdf>
+                <x-td-mpdf align="right">{{ number_format($data['expenses']->sum('amount')) }}</x-td-mpdf>
+            </tr>
         </tbody>
     </table>
 

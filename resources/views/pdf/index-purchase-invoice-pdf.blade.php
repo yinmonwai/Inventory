@@ -46,9 +46,9 @@
             <x-tr-mpdf-bg-primary>
                 <x-th-mpdf width="50px">No</x-th-mpdf>
                 <x-th-mpdf>Item</x-th-mpdf>
-                <x-th-mpdf align="right">Price</x-th-mpdf>
-                <x-th-mpdf align="center">Qty</x-th-mpdf>
-                <x-th-mpdf align="right">Amount</x-th-mpdf>
+                <x-th-mpdf align="center" width="80px">Qty</x-th-mpdf>
+                <x-th-mpdf align="right" width="100px">Price</x-th-mpdf>
+                <x-th-mpdf align="right" width="100px">Amount</x-th-mpdf>
             </x-tr-mpdf-bg-primary>
         </thead>
         <tbody class="bg-white text-xs">
@@ -56,8 +56,8 @@
                 <tr>
                     <x-td-mpdf align="center">{{ $index + 1 }}</x-td-mpdf>
                     <x-td-mpdf>{{ $detail->item->item_name }}</x-td-mpdf>
-                    <x-td-mpdf align="right">{{ number_format($detail->price, 0, '.', ',') }}</x-td-mpdf>
                     <x-td-mpdf align="center">{{ $detail->qty }}</x-td-mpdf>
+                    <x-td-mpdf align="right">{{ number_format($detail->price, 0, '.', ',') }}</x-td-mpdf>
                     <x-td-mpdf align="right">{{ number_format($detail->price * $detail->qty, 0, '.', ',') }}</x-td-mpdf>
                 </tr>
             @endforeach
@@ -70,7 +70,7 @@
                 <x-td-mpdf style="border: none" colspan="4" align="right"> Discount:</x-td-mpdf>
                 <x-td-mpdf style="border: none" align="right">{{ number_format($data['discount_amount'], 0, '.', ',') }}</x-td-mpdf>
             </tr>
-            <tr style="">
+            <tr>
                 <x-td-mpdf style="border: none" colspan="4" align="right">Tax:</x-td-mpdf>
                 <x-td-mpdf style="border-top: none; border-right: none; border-left: none" align="right">
                     {{ number_format($data['tax_amount'], 0, '.', ',') }}

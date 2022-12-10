@@ -18,8 +18,14 @@ class CreditPayableSummary extends Component
 
     public function export()
     {
+        $total = 0;
+        foreach ($this->payables as $payable) {
+            $total += $payable['closing'];
+        }
+
         $data['date_from'] = $this->date_from;
         $data['date_to'] = $this->date_to;
+        $data['total'] = $total;
         $data['payables'] = $this->payables;
 
         $name = 'Payable-Summary-Report';
@@ -31,10 +37,15 @@ class CreditPayableSummary extends Component
 
     public function print()
     {
+        $total = 0;
+        foreach ($this->payables as $payable) {
+            $total += $payable['closing'];
+        }
         $date = now()->format('Y-m-d');
 
         $data['fromDate'] = $this->date_from;
         $data['toDate'] = $this->date_to;
+        $data['total'] = $total;
         $data['payables'] = $this->payables;
 
         return $this->printToPDF('pdf.credit-payable-summary-pdf', $data, $date, 'Payables-Summary', 'L');

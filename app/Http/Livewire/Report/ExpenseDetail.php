@@ -7,6 +7,7 @@ use App\Models\Expense;
 use App\Models\ExpenseType;
 use App\Traits\WithPrinting;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -68,6 +69,7 @@ class ExpenseDetail extends Component
     protected function loadExpenseDetails()
     {
         $this->expenses = Expense::with('expenseType')
+        ->select('*', DB::raw('price * qty as amount'))
         ->whereDate('expense_date', '>=', $this->fromDate)
         ->whereDate('expense_date', '>=', $this->toDate)
         ->when($this->selectedExpenseTypeId, function ($query) {
