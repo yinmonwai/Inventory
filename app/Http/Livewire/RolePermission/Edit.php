@@ -5,6 +5,7 @@ namespace App\Http\Livewire\RolePermission;
 use App\Models\Permission;
 use App\Models\Role;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Support\Str;
 use Livewire\Component;
 
 class Edit extends Component
@@ -13,6 +14,7 @@ class Edit extends Component
 
     public ?Role $role = null;
     public $selectedRolePermissions = [];
+    public $selectGroup;
     public $showRoleEditForm = false;
 
     protected $listeners = ['editRole'];
@@ -30,12 +32,22 @@ class Edit extends Component
 
         $this->role->update();
 
-        if ($this->selectedRolePermissions) {
-            $this->role->syncPermissions($this->selectedRolePermissions);
-        }
+        $this->role->syncPermissions($this->selectedRolePermissions);
 
-        $this->emit('roleUpdated');
+        $this->emit('reloadRoles');
         $this->closeShowRoleEditForm();
+    }
+
+    public function updated($key, $value)
+    {
+        $explode = Str::of($key)->explode('.');
+        if ($explode[0] === 'selectGroup' && $value) {
+            $permissionIds = Permission::where('group_name', $value)->pluck('id')->map(fn ($id) => (string) $id)->toArray();
+            $this->selectedRolePermissions = array_values(array_unique(array_merge_recursive($this->selectedRolePermissions, $permissionIds)));
+        } elseif ($explode[0] === 'selectGroup' && $value === false) {
+            $permissionIds = Permission::where('group_name', $explode[1])->pluck('id')->map(fn ($id) => (string) $id)->toArray();
+            $this->selectedRolePermissions = array_values(array_merge(array_diff($this->selectedRolePermissions, $permissionIds)));
+        }
     }
 
     public function closeShowRoleEditForm()
@@ -55,7 +67,7 @@ class Edit extends Component
     {
         $this->authorize('edit role');
         $this->role = $role;
-        $this->selectedRolePermissions = $role->permissions->pluck('id');
+        $this->selectedRolePermissions = $role->permissions->pluck('id')->toArray();
         $this->showRoleEditForm = true;
     }
 

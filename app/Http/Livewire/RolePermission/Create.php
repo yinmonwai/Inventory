@@ -5,6 +5,7 @@ namespace App\Http\Livewire\RolePermission;
 use App\Models\Permission;
 use App\Models\Role;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Support\Str;
 use Livewire\Component;
 
 class Create extends Component
@@ -13,6 +14,7 @@ class Create extends Component
 
     public ?Role $role = null;
     public $selectedRolePermissions = [];
+    public $selectGroup;
     public $showRoleCreateForm = false;
 
     protected $listeners = ['createRole'];
@@ -27,12 +29,22 @@ class Create extends Component
 
         $this->role->save();
 
-        if ($this->selectedRolePermissions) {
-            $this->role->syncPermissions($this->selectedRolePermissions);
-        }
+        $this->role->syncPermissions($this->selectedRolePermissions);
 
-        $this->emit('roleCreated');
+        $this->emit('reloadRoles');
         $this->closeShowRoleCreateForm();
+    }
+
+    public function updated($key, $value)
+    {
+        $explode = Str::of($key)->explode('.');
+        if ($explode[0] === 'selectGroup' && $value) {
+            $permissionIds = Permission::where('group_name', $value)->pluck('id')->map(fn ($id) => (string) $id)->toArray();
+            $this->selectedRolePermissions = array_values(array_unique(array_merge_recursive($this->selectedRolePermissions, $permissionIds)));
+        } elseif ($explode[0] === 'selectGroup' && $value === false) {
+            $permissionIds = Permission::where('group_name', $explode[1])->pluck('id')->map(fn ($id) => (string) $id)->toArray();
+            $this->selectedRolePermissions = array_merge(array_diff($this->selectedRolePermissions, $permissionIds));
+        }
     }
 
 
