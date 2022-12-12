@@ -51,17 +51,6 @@ class DatabaseSeeder extends Seeder
         $this->call(UserSeeder::class);
 
         // Roles & Permissions
-        $permissions = Permission::defaultPermissions();
-
-        foreach ($permissions as $key => $permission) {
-            foreach ($permission as $perm) {
-                Permission::firstOrCreate([
-                    'name' => $perm,
-                    'group_name' => $key
-                ]);
-            }
-        }
-
         $roles = Role::defaultRoles();
         foreach ($roles as $role) {
             $role = Role::firstOrCreate(['name' => $role]);
@@ -76,16 +65,9 @@ class DatabaseSeeder extends Seeder
         $role = Role::where('name', 'Owner')->orWhere('name', 'Admin')->orWhere('name', 'Super Admin')->first();
         $user = User::first();
         $user->assignRole($role);
-        $permissions = Permission::defaultPermissions();
 
-        foreach ($permissions as $key => $permission) {
-            foreach ($permission as $perm) {
-                Permission::firstOrCreate([
-                    'name' => $perm,
-                    'group_name' => $key
-                ]);
-            }
-        }
+
+        $this->call(PermissionSeeder::class);
 
         $roles = Role::defaultRoles();
         foreach ($roles as $role) {

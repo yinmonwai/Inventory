@@ -92,7 +92,7 @@
                                                         @if ($items)
                                                             @foreach ($items as $item)
                                                                 <li class="hover:bg-gray-100 px-3 py-2 cursor-pointer"
-                                                                    @click="$wire.addItem('{{ $item->id }}').then($focus.focus($refs.priceInput))">
+                                                                    @click="$wire.addItem('{{ $item->id }}').then($focus.focus($refs.qtyInput))">
                                                                     {{ $item->item_code }} &nbsp; | &nbsp; {{ $item->item_name }}</li>
                                                             @endforeach
                                                         @endif

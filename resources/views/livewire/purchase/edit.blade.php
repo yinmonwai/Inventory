@@ -39,17 +39,6 @@
                                          displayValue="{{ $supplier_name }}" />
                 @endif
 
-                {{-- @if ($transactionCompleted)
-                    <x-display-info-comp class="col-span-2" label="Due Date"
-                                         displayValue="{{ $due_date }}" />
-                @else --}}
-                {{-- <x-form-onlydate-picker-comp wire:key="2-due_date" class="col-span-2"
-                                             isDisabled="{{ false }}"
-                                             wire:model.lazy="due_date"
-                                             label="Due Date"
-                                             for="due_date" /> --}}
-                {{-- @endif --}}
-
                 <x-form-select-comp class="col-span-2" wire:model="payment_type_id" :options="$paymentTypes" optionValue="id"
                                     :isDisabled="false"
                                     optionDisplay="payment_type_name" label="Payment Type*" for="payment_type_id" />
@@ -112,7 +101,7 @@
                                                         @if ($items)
                                                             @foreach ($items as $item)
                                                                 <li class="hover:bg-gray-100 px-3 py-2 cursor-pointer"
-                                                                    @click="$wire.addItem('{{ $item->id }}').then($focus.focus($refs.priceInput))">
+                                                                    @click="$wire.addItem('{{ $item->id }}').then($focus.focus($refs.qtyInput))">
                                                                     {{ $item->item_code }} &nbsp; | &nbsp; {{ $item->item_name }}</li>
                                                             @endforeach
                                                         @endif
@@ -204,16 +193,6 @@
                                                 type="text" />
 
             </div>
-
-            @if ($errors->any())
-                <div class="alert alert-danger">
-                    <ul>
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
 
             <div class="col-span-12 flex justify-between">
                 <div class="flex font-extrabold h-full items-center text-red-400">

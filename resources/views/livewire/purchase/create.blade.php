@@ -52,16 +52,6 @@
                 <x-form-select-comp class="col-span-2" wire:model="payment_type_id" :options="$paymentTypes" optionValue="id"
                                     :isDisabled="false"
                                     optionDisplay="payment_type_name" label="Payment Type*" for="payment_type_id" />
-
-                {{-- <div class="col-span-2">
-                    <label for="print" class="block text-sm font-medium text-gray-700" style="visibility: hidden">Print</label>
-                    <div class="mt-1">
-                        <button {{ isset($purchase_id) ? '' : 'disabled' }} type="button" @click="$wire.print().then(open)"
-                                class="h-full w-full inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md disabled:bg-gray-300 disabled:text-gray-500 enabled:text-white enabled:bg-primary enabled:hover:bg-blue-900 focus:outline-none">
-                            Print
-                        </button>
-                    </div>
-                </div> --}}
             </div>
         </x-content-header-section>
 
@@ -110,7 +100,7 @@
                                                         @if ($items)
                                                             @foreach ($items as $item)
                                                                 <li class="hover:bg-gray-100 px-3 py-2 cursor-pointer"
-                                                                    @click="$wire.addItem('{{ $item->id }}').then($focus.focus($refs.priceInput))">
+                                                                    @click="$wire.addItem('{{ $item->id }}').then($focus.focus($refs.qtyInput))">
                                                                     {{ $item->item_code }} &nbsp; | &nbsp; {{ $item->item_name }}</li>
                                                             @endforeach
                                                         @endif
@@ -118,14 +108,16 @@
                                                 </div>
                                             @endif
                                         </div>
-
                                     </x-td-input>
+
                                     <x-td>
                                         {{ $detail['item_name'] }}
                                     </x-td>
+
                                     <x-td-slim>
                                         {{ $detail['unit'] }}
                                     </x-td-slim>
+
                                     <x-td-input>
                                         <input x-ref="qtyInput" type="text" wire:model.lazy="purchaseDetails.{{ $index }}.qty"
                                                onfocus="this.select()"
@@ -199,7 +191,6 @@
                 <x-display-info-comp class="col-span-1" label="Total"
                                      displayValue="{{ number_format($total, 0, '.', ',') }}" />
 
-                {{-- <x-form-money-input-with-disable-comp class="col-span-1" wire:model.lazy="payment" label="Payment" for="payment" --}}
                 <x-form-input-with-disable-comp class="col-span-1" wire:model.lazy="payment" label="Payment" for="payment"
                                                 isDisabled="{{ $payment_type_id == 2 ? '' : 'disabled' }}"
                                                 type="text" />
@@ -220,7 +211,6 @@
 							$wire.redirectToHome();
 						}
 					})"
-                        {{-- .then($wire.redirectToHome())" --}}
                         {{ $isDirty ? '' : 'disabled' }}
                         class="ml-3 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md disabled:bg-gray-300 disabled:text-gray-500 enabled:text-white enabled:bg-primary enabled:hover:bg-blue-900 focus:outline-none">
                     Save
