@@ -39,6 +39,8 @@
     @can('viewAny', App\Models\User::class)
         <x-nav-link :href="route('user.index')" :active="request()->routeIs('user') || request()->routeIs('user.*')">Users</x-nav-link>
     @endcan
+    
+    <livewire:database-download />
 </div>
 
 <div class="ml-4 flex items-center md:ml-6">

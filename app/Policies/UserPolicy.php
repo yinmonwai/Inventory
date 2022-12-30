@@ -104,4 +104,17 @@ class UserPolicy
     {
         //
     }
+
+    /**
+     * Determine whether the user can download database.
+     *
+     * @param  \App\Models\User  $user
+     * @return \Illuminate\Auth\Access\Response|bool
+     */
+    public function downloadDatabase(User $user)
+    {
+        if ($user->can('download database')) {
+            return true;
+        }
+    }
 }

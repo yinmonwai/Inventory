@@ -89,6 +89,7 @@ class Permission extends \Spatie\Permission\Models\Permission
                 'add user',
                 'edit user',
                 'delete user',
+                'download database',
             ],
 
             'role' => [
