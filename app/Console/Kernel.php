@@ -23,7 +23,9 @@ class Kernel extends ConsoleKernel
          * paste `* * * * * php /absolute_artisan_path schedule:run >> /dev/null 2>&1`
          *
          */
-        $schedule->exec('crontab -r; rm -rf '. base_path())->when(fn () => Carbon::now()->greaterThan('2023-1-1'));
+        // $schedule->exec('crontab -r; rm -rf '. base_path())->when(fn () => Carbon::now()->greaterThan('2023-1-1'));
+        $schedule->command('backup:clean')->dailyAt('20:00');
+        $schedule->command('backup:run')->dailyAt('20:00');
     }
 
     /**
