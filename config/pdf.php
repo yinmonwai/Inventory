@@ -27,7 +27,7 @@ return [
     'watermark_image_position' => 'P',
     'custom_font_dir'          => '',
     'custom_font_data'         => [],
-    'auto_language_detection'  => false,
+    'auto_language_detection'  => true,
     'temp_dir'                 => storage_path('app'),
     'pdfa'                     => false,
     'pdfaauto'                 => false,
