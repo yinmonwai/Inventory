@@ -16,7 +16,7 @@ class Edit extends Component
     protected $listeners = ['changeStoreSetting'];
 
     protected $rules = [
-        'store.store_name' => 'required|string',
+        'store.store_name' => 'nullable|string',
         'store.phone' => 'nullable|string',
         'store.email' => 'nullable|email',
         'store.address' => 'nullable|string',
