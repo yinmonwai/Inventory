@@ -159,7 +159,7 @@ class Create extends Component
         $supplier = Supplier::find($this->supplier_id);
         if ($supplier) {
             $this->fill($supplier);
-            $this->due_date = Carbon::parse($this->sale_date)->addDays($this->credit_day);
+            $this->due_date = Carbon::parse($this->purchase_date)->addDays($this->credit_day);
         // $this->checkAndNotifyOnSupplierCredit();
         } else {
             $this->reset(['credit_day', 'credit_amt', 'current_credit_amt', 'due_date', 'supplier_id', 'creditAmountWarning']);
