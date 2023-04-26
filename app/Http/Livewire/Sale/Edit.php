@@ -109,36 +109,55 @@ class Edit extends Component
 
         $validatedSale = $this->validateSale();
 
-        DB::transaction(function () use ($validatedSale) {
+        // DB::transaction(function () use ($validatedSale) {
             Sale::find($this->sale_id)->update($validatedSale);
 
-            $updatableSaleDetails = array_filter($this->saleDetails, fn ($detail) => !is_null($detail['sale_detail_id']));
-            if (count($updatableSaleDetails) > 0) {
-                foreach ($updatableSaleDetails as $detail) {
-                    SaleDetail::find($detail['sale_detail_id'])->update([
-                        'price' => $detail['price'],
-                        'qty' => $detail['qty'],
-                        'discount_amount' => $detail['discount_amount'],
-                    ]);
-                    Item::find($detail['item_id'])->increment('current_qty', ($detail['original_qty'] - $detail['qty']));
-                }
-            }
+            // $updatableSaleDetails = array_filter($this->saleDetails, fn ($detail) => !is_null($detail['sale_detail_id']));
+            // if (count($updatableSaleDetails) > 0) {
+            //     foreach ($updatableSaleDetails as $detail) {
+            //         SaleDetail::find($detail['sale_detail_id'])->update([
+            //             'price' => $detail['price'],
+            //             'qty' => $detail['qty'],
+            //             'discount_amount' => $detail['discount_amount'],
+            //         ]);
+            //         Item::find($detail['item_id'])->increment('current_qty', ($detail['original_qty'] - $detail['qty']));
+            //     }
+            // }
 
-            $creatableSaleDetails = array_filter($this->saleDetails, fn ($detail) => is_null($detail['sale_detail_id']));
-            if (count($creatableSaleDetails) > 0) {
-                foreach ($creatableSaleDetails as $detail) {
-                    SaleDetail::create([
-                        'sale_id' => $this->sale_id,
-                        'item_id' => $detail['item_id'],
-                        'purchase_price' => $detail['purchase_price'],
-                        'original_price' => $detail['original_price'],
-                        'price' => $detail['price'],
-                        'qty' => $detail['qty'],
-                        'discount_amount' => $detail['discount_amount'],
-                    ]);
+            // $creatableSaleDetails = array_filter($this->saleDetails, fn ($detail) => is_null($detail['sale_detail_id']));
+            // if (count($creatableSaleDetails) > 0) {
+            //     foreach ($creatableSaleDetails as $detail) {
+            //         SaleDetail::create([
+            //             'sale_id' => $this->sale_id,
+            //             'item_id' => $detail['item_id'],
+            //             'purchase_price' => $detail['purchase_price'],
+            //             'original_price' => $detail['original_price'],
+            //             'price' => $detail['price'],
+            //             'qty' => $detail['qty'],
+            //             'discount_amount' => $detail['discount_amount'],
+            //         ]);
 
-                    Item::find($detail['item_id'])->decrement('current_qty', $detail['qty']);
-                }
+            //         Item::find($detail['item_id'])->decrement('current_qty', $detail['qty']);
+            //     }
+            // }
+            foreach ($this->saleDetails as $detail) {
+                $saleDetail = SaleDetail::find($detail['sale_detail_id']);
+                $fields = [
+                    'sale_id' => $this->sale_id,
+                    'item_id' => $detail['item_id'],
+                    'purchase_price' => $detail['purchase_price'],
+                    'original_price' => $detail['original_price'],
+                    'price' => $detail['price'],
+                    'qty' => $detail['qty'],
+                    'discount_amount' => $detail['discount_amount'],
+                ];
+                if ($saleDetail) {
+                    $saleDetail->item->increment('current_qty', $detail['qty']);
+
+                    $saleDetail->update($fields);
+                } else SaleDetail::create($fields);
+
+                Item::find($detail['item_id'])->decrement('current_qty', $detail['qty']);
             }
 
             if (count($this->deletingSaleDetails) > 0) {
@@ -182,7 +201,7 @@ class Edit extends Component
 
             $this->resetExcept([ 'sale_id', 'customers', 'paymentTypes']);
             $this->loadComponentData(Sale::find($this->sale_id));
-        });
+        // });
     }
 
     public function updatedPayment()
@@ -386,7 +405,7 @@ class Edit extends Component
 
     protected function setItem($item)
     {
-        $this->saleDetails[$this->editingIndex]['sale_detail_id'] = null;
+        // $this->saleDetails[$this->editingIndex]['sale_detail_id'] = null;
         $this->saleDetails[$this->editingIndex]['item_id'] = $item->id;
         $this->saleDetails[$this->editingIndex]['item_code'] = $item->item_code;
         $this->saleDetails[$this->editingIndex]['item_name'] = $item->item_name;

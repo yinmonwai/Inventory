@@ -75,20 +75,21 @@
                         <tbody
                                class="bg-white">
                            @foreach ($saleDetails as $index => $detail)
-                                <tr class="divide-x">
+                                <tr class="divide-x" x-data>
                                     <x-td-input class="w-60">
                                         <div class="relative">
                                             <input type="text" wire:model="saleDetails.{{ $index }}.item_code"
-                                                   {{ $detail['item_id'] ? 'disabled' : '' }}
+                                                   {{-- {{ $detail['item_id'] ? 'disabled' : '' }} --}}
                                                    x-ref="codeInput"
-                                                   x-trap.noreturn="scope"
+                                                   {{-- x-trap.noreturn="scope" --}}
                                                    @click="scope = true"
+                                                   @focus="$el.select()"
                                                    @keydown.enter="$wire.addFirstItem().then(result => result ? $focus.focus($refs.qtyInput) : '')"
                                                    placeholder="Item code or name..."
                                                    class="border-none focus:ring-transparent px-4 ring-0 w-full">
                                             @if ($items && $editingIndex == $index)
                                                 <div
-                                                     class="absolute bg-white border max-h-56 inset-x-0 overflow-y-auto py-2 rounded-md">
+                                                     class="z-10 absolute bg-white border max-h-56 inset-x-0 overflow-y-auto py-2 rounded-md">
                                                     <ul>
                                                         @if ($items)
                                                             @foreach ($items as $item)
