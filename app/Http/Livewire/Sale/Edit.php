@@ -7,6 +7,7 @@ use App\Models\Item;
 use App\Models\PaymentType;
 use App\Models\Sale;
 use App\Models\SaleDetail;
+use App\Models\SaleEditLog;
 use App\Traits\WithInvoicing;
 use App\Traits\WithPrinting;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
@@ -109,8 +110,29 @@ class Edit extends Component
 
         $validatedSale = $this->validateSale();
 
-        // DB::transaction(function () use ($validatedSale) {
-            Sale::find($this->sale_id)->update($validatedSale);
+        DB::transaction(function () use ($validatedSale) {
+            $sale = Sale::find($this->sale_id);
+            SaleEditLog::create([
+                ...$sale->only([
+                    'store_id',
+                    'sale_date',
+                    'invoice_no',
+                    'customer_id',
+                    'sub_total',
+                    'discount',
+                    'discount_amount',
+                    'tax',
+                    'tax_amount',
+                    'total',
+                    'due_date',
+                    'is_paid',
+                    'payment_date',
+                    'payment_type_id',
+                ]),
+                'edited_date' => today()->toDateString(),
+                'created_user_id' => auth()->id(),
+            ]);
+            $sale->update($validatedSale);
 
             // $updatableSaleDetails = array_filter($this->saleDetails, fn ($detail) => !is_null($detail['sale_detail_id']));
             // if (count($updatableSaleDetails) > 0) {
@@ -201,7 +223,7 @@ class Edit extends Component
 
             $this->resetExcept([ 'sale_id', 'customers', 'paymentTypes']);
             $this->loadComponentData(Sale::find($this->sale_id));
-        // });
+        });
     }
 
     public function updatedPayment()
