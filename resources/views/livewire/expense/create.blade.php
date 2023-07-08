@@ -41,15 +41,13 @@
 
                             <x-form-input-comp class="col-span-1" wire:model.lazy="qty" label="Qty"
                                                for="qty"
-                                               type="text" />
+                                               type="number" />
 
                             <x-form-input-comp class="col-span-1" wire:model.lazy="price" label="Price*"
                                                for="price"
-                                               type="text" />
+                                               type="number" />
 
-
-                            <x-display-info-comp class="col-span-2" label="Amount"
-                                                 displayValue="{{ number_format($qty * $price, 0, '.', ',') }}" />
+                            <x-display-info-comp class="col-span-2" label="Amount" displayValue="{{ $qty && $price ? number_format($qty * $price, 0, '.', ',') : ($qty ?: $price ?: '0') }}"/>
 
                             <x-form-textarea-comp class="sm:col-span-8" wire:model.defer="description" label="Description" for="description"
                                                   rows="3"
