@@ -56,7 +56,7 @@ class Index extends Component
 
     public function updatedSelectedExpenseTypeId()
     {
-        $this->selectedExpenseTypeName = $this->expenseTypes->where('id', $this->selectedExpenseTypeId)->first()->expense_type_name;
+        $this->selectedExpenseTypeName = $this->expenseTypes->where('id', $this->selectedExpenseTypeId)->first()?->expense_type_name;
     }
 
     public function mount()
