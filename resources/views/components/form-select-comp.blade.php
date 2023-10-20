@@ -4,20 +4,21 @@
         <label for="{{ $for }}" class="block text-sm font-medium text-gray-700"> {{ $label }} </label>
     </div>
     <div
-         @class([
-             'mt-1',
-             'flex items-center space-x-3' => isset($valueDisplay),
-         ])>
+        @class([
+            'mt-1',
+            'flex items-center space-x-3' => isset($valueDisplay),
+        ])>
         <div class="flex">
             <select {{ $attributes->wire('model') }} id="{{ $for }}" name="{{ $for }}"
-                    {{ $isDisabled ? 'disabled' : '' }}
-                    @class([
-                        'block w-full focus:border-primary focus:ring-primary sm:text-sm',
-                        'focus-within:z-10 rounded-none rounded-l-md' => isset($labelButton),
-                        'rounded-md' => !isset($labelButton),
-                        'border-red-400 z-10' => $errors->has($for),
-                        'border-gray-300' => !$errors->has($for),
-                    ])>
+                {{ $isDisabled ? 'disabled' : '' }}
+                tabindex="-1"
+                @class([
+                    'block w-full focus:border-primary focus:ring-primary sm:text-sm',
+                    'focus-within:z-10 rounded-none rounded-l-md' => isset($labelButton),
+                    'rounded-md' => !isset($labelButton),
+                    'border-red-400 z-10' => $errors->has($for),
+                    'border-gray-300' => !$errors->has($for),
+                ])>
                 @if ($blankOption)
                     <option value="">{{ $blankOption }}</option>
                 @endif
@@ -32,7 +33,7 @@
             @endisset
         </div>
         @isset($valueDisplay)
-            <div class="px-3 py-2 rounded-md sm:text-sm">
+            <div class="rounded-md px-3 py-2 sm:text-sm">
                 <span>{{ $valueDisplay }}</span>
             </div>
         @endisset

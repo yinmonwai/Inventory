@@ -1,5 +1,6 @@
 <?php
 
+
 namespace App\Http\Livewire\Sale;
 
 use App\Models\CashBank;
@@ -23,9 +24,10 @@ class Create extends Component
     public $customers;
     public $paymentTypes;
     public $itemSearch = '';
-    public $items;
+    // public $items;
     public $saleDetails = [];
 
+	public $rowId = 1;
 
     // Sales Table Fill
     public $sale_id;
@@ -53,7 +55,7 @@ class Create extends Component
     public $credit_amt = 0;
     public $current_credit_amt = 0;
 
-    public $editingIndex;
+    public $editingIndex = 0;
     public $editingKey;
 
     public $isDirty = false;
@@ -236,9 +238,10 @@ class Create extends Component
         }
     }
 
-    public function addItem(Item $item)
+    public function addItem(Item $item, $index)
     {
         $this->isDirty = true;
+		$this->editingIndex = $index;
         return $this->setItem($item);
     }
 
@@ -281,27 +284,61 @@ class Create extends Component
 
     public function render()
     {
-        if (strlen($this->itemSearch) > 1) {
-            $filteringIds = [];
-            if (count($this->saleDetails) > 0) {
-                $new = array_column($this->saleDetails, 'item_id');
-                $filteringIds = array_filter($new, fn ($item) => !empty($item));
-            }
-            $this->items = Item::where(function ($query) {
-                $query->where('item_code', 'like', $this->itemSearch. '%')
-                ->orWhere('item_name', 'like', $this->itemSearch . '%');
-            })
-                ->whereNotIn('id', $filteringIds)
-                ->get();
-        } else {
-            $this->items = null;
-        }
+        // if (strlen($this->itemSearch) > 1) {
+        //     $filteringIds = [];
+        //     if (count($this->saleDetails) > 0) {
+        //         $new = array_column($this->saleDetails, 'item_id');
+        //         $filteringIds = array_filter($new, fn ($item) => !empty($item));
+        //     }
+        //     $this->items = Item::where(function ($query) {
+        //         $query->where('item_code', 'like', $this->itemSearch. '%')
+        //         ->orWhere('item_name', 'like', $this->itemSearch . '%');
+        //     })
+        //         ->whereNotIn('id', $filteringIds)
+        //         ->get();
+        // } else {
+        //     $this->items = null;
+        // }
 
-        return view('livewire.sale.create');
+        // if (strlen($this->itemSearch) > 1) {
+            // $filteringIds = [];
+            // if (count($this->saleDetails) > 0) {
+            //     $new = array_column($this->saleDetails, 'item_id');
+            //     $filteringIds = array_filter($new, fn ($item) => !empty($item));
+            // }
+            // $this->items = Item::where(function ($query) {
+            //     $query->where('item_code', 'like', $this->itemSearch. '%')
+            //     ->orWhere('item_name', 'like', $this->itemSearch . '%');
+            // })
+            //     ->whereNotIn('id', $filteringIds)
+            //     ->get();
+        // } else {
+        //     $this->items = null;
+        // }
+
+        return view('livewire.sale.create', [
+			'items' => $this->items
+		]);
     }
+
+	public function getItemsProperty()
+	{
+		$filteringIds = [];
+		if (count($this->saleDetails) > 0) {
+			$new = array_column($this->saleDetails, 'item_id');
+			$filteringIds = array_filter($new, fn ($item) => !empty($item));
+		}
+		return Item::where(function ($query) {
+			$query->where('item_code', 'like', $this->itemSearch. '%')
+			->orWhere('item_name', 'like', $this->itemSearch . '%');
+		})
+			->whereNotIn('id', $filteringIds)
+			->get();
+	}
 
     protected function setItem($item)
     {
+        $this->saleDetails[$this->editingIndex]['rowId'] = $this->rowId++;
         $this->saleDetails[$this->editingIndex]['item_id'] = $item->id;
         $this->saleDetails[$this->editingIndex]['item_code'] = $item->item_code;
         $this->saleDetails[$this->editingIndex]['item_name'] = $item->item_name;
@@ -319,6 +356,7 @@ class Create extends Component
     protected function pushEmptyRow()
     {
         array_push($this->saleDetails, [
+			'rowId' => $this->rowId,
             'sale_detail_id' => '',
             'item_id' => '',
             'item_code' => '',

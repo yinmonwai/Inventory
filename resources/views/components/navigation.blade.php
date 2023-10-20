@@ -1,4 +1,4 @@
-<div wire:ignore class="flex-1 flex space-x-3">
+<div wire:ignore class="flex flex-1 space-x-3">
     @can('viewAny', App\Models\Sale::class)
         <x-nav-link :href="route('home')" :active="request()->routeIs('home') || request()->routeIs('home.*')">Sales</x-nav-link>
         <x-nav-link :href="route('tablet.sale.create')" :active="request()->routeIs('tablet.sale.create') || request()->routeIs('tablet.sale.*')">Tablet Sales</x-nav-link>
@@ -39,7 +39,7 @@
     @can('viewAny', App\Models\User::class)
         <x-nav-link :href="route('user.index')" :active="request()->routeIs('user') || request()->routeIs('user.*')">Users</x-nav-link>
     @endcan
-    
+
     <livewire:database-download />
 </div>
 
@@ -47,20 +47,20 @@
     <!-- Profile dropdown -->
     <x-profile-dropdown>
         <button type="button" wire:click="$emit('changePassword', '{{ auth()->id() }}')"
-                class="w-full text-left px-4 py-2 text-sm leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
+            class="w-full px-4 py-2 text-left text-sm leading-5 text-gray-700 transition duration-150 ease-in-out hover:bg-gray-100 focus:bg-gray-100 focus:outline-none">
             Change Password
         </button>
 
         @can('edit store')
             <button type="button"
-                    @click="$wire.emit('changeStoreSetting'); open = false"
-                    class="w-full text-left px-4 py-2 text-sm leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
+                @click="$wire.emit('changeStoreSetting'); open = false"
+                class="w-full px-4 py-2 text-left text-sm leading-5 text-gray-700 transition duration-150 ease-in-out hover:bg-gray-100 focus:bg-gray-100 focus:outline-none">
                 Store Setting
             </button>
 
             <button type="button"
-                    @click="$wire.emit('changePrintSetting'); open = false"
-                    class="w-full text-left px-4 py-2 text-sm leading-5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 transition duration-150 ease-in-out">
+                @click="$wire.emit('changePrintSetting'); open = false"
+                class="w-full px-4 py-2 text-left text-sm leading-5 text-gray-700 transition duration-150 ease-in-out hover:bg-gray-100 focus:bg-gray-100 focus:outline-none">
                 Printer Setting
             </button>
         @endcan
@@ -68,10 +68,10 @@
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <x-dropdown-link
-                             role="menuitem"
-                             tabindex="-1"
-                             :href="route('logout')"
-                             onclick="event.preventDefault();
+                role="menuitem"
+                tabindex="-1"
+                :href="route('logout')"
+                onclick="event.preventDefault();
 														this.closest('form').submit();">
                 {{ __('Sign Out') }}
             </x-dropdown-link>
