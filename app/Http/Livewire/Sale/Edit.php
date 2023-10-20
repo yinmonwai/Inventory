@@ -22,51 +22,85 @@ class Edit extends Component
     use WithPrinting;
 
     public $customers;
-    public $paymentTypes;
-    public $itemSearch = '';
-    public $items;
-    public $saleDetails = [];
 
+    public $paymentTypes;
+
+    public $itemSearch = '';
+
+    // public $items;
+
+    public $saleDetails = [];
 
     // Sales Table Fill
     public $sale_id;
+
     public $store_id;
+
     public $sale_date;
+
     public $invoice_no;
+
     public $customer_id;
+
     public $original_customer_id;
+
     public $due_date;
+
     public $is_paid;
+
     public $payment_date;
+
     public $payment_type_id;
+
     public $original_payment_type_id;
+
     public $sub_total = 0;
+
     public $discount = 0;
+
     public $discount_amount = 0;
+
     public $tax = 0;
+
     public $tax_amount = 0;
+
     public $total = 0;
+
     public $original_total = 0;
+
     public $payment = 0;
+
     public $original_payment = 0;
+
     public $created_user_id;
+
     public $updated_user_id;
 
     // Customer fills
     public $customer_name;
+
     public $credit_day;
+
     public $credit_amt = 0;
+
     public $current_credit_amt = 0;
 
     public $editingIndex;
+
     public $editingKey;
+
     public $deletingItem;
+
     public $deletingIndex;
+
     public $deletingSaleDetails = [];
 
     public $isDirty = false;
+
     public $customerChanged = false;
+
     public $paymentTypeChanged = false;
+
     public $showItemRemoveConfirmation = false;
 
     public $creditAmountWarning;
@@ -174,12 +208,15 @@ class Edit extends Component
                     'discount_amount' => $detail['discount_amount'],
                 ];
                 if ($saleDetail) {
-                    $saleDetail->item->increment('current_qty', $detail['qty']);
+                    // $saleDetail->item->increment('current_qty', $detail['qty']);
+                    $saleDetail->item->increment('current_qty', $detail['original_qty']);
+                    $saleDetail->item->decrement('current_qty', $detail['qty']);
 
                     $saleDetail->update($fields);
-                } else SaleDetail::create($fields);
-
-                Item::find($detail['item_id'])->decrement('current_qty', $detail['qty']);
+                } else {
+                    SaleDetail::create($fields);
+                    Item::find($detail['item_id'])->decrement('current_qty', $detail['qty']);
+                }
             }
 
             if (count($this->deletingSaleDetails) > 0) {
@@ -198,7 +235,7 @@ class Edit extends Component
             } else {
                 if ($this->customerChanged) {
                     if ($this->original_customer_id) {
-                        if (!$this->paymentTypeChanged) {
+                        if (! $this->paymentTypeChanged) {
                             Customer::find($this->original_customer_id)->decrement('current_credit_amt', $this->original_total - $this->original_payment);
                         }
                     }
@@ -221,7 +258,7 @@ class Edit extends Component
                 }
             }
 
-            $this->resetExcept([ 'sale_id', 'customers', 'paymentTypes']);
+            $this->resetExcept(['sale_id', 'customers', 'paymentTypes']);
             $this->loadComponentData(Sale::find($this->sale_id));
         });
     }
@@ -230,7 +267,6 @@ class Edit extends Component
     {
         $this->isDirty = true;
     }
-
 
     public function updatedSaleDate()
     {
@@ -307,23 +343,23 @@ class Edit extends Component
         }
 
         if ($this->editingKey === 'price') {
-            if (empty($val) || !is_numeric($val)) {
+            if (empty($val) || ! is_numeric($val)) {
                 $this->saleDetails[$this->editingIndex]['price'] = 0;
-            };
+            }
         }
 
         if ($this->editingKey === 'qty') {
-            if (empty($val) || !is_numeric($val)) {
+            if (empty($val) || ! is_numeric($val)) {
                 $this->saleDetails[$this->editingIndex]['qty'] = 1;
-            };
+            }
         }
 
         if ($this->editingKey === 'discount_amount') {
-            if (empty($val) || !is_numeric($val)) {
+            if (empty($val) || ! is_numeric($val)) {
                 $this->saleDetails[$this->editingIndex]['discount_amount'] = 0;
             } else {
                 $this->saleDetails[$this->editingIndex]['discount_amount'] = $this->saleDetails[$this->editingIndex]['discount_amount'];
-            };
+            }
         }
 
         $this->isDirty = true;
@@ -358,21 +394,23 @@ class Edit extends Component
         $this->isDirty = true;
     }
 
-
     public function addFirstItem()
     {
         if ($this->items && $this->items->count() > 0) {
             $item = $this->items->first();
             $this->isDirty = true;
+
             return $this->setItem($item);
         } else {
             return false;
         }
     }
 
-    public function addItem(Item $item)
+    public function addItem(Item $item, $index)
     {
         $this->isDirty = true;
+        $this->editingIndex = $index;
+
         return $this->setItem($item);
     }
 
@@ -406,23 +444,41 @@ class Edit extends Component
 
     public function render()
     {
-        if (strlen($this->itemSearch) > 1) {
-            $filteringIds = [];
-            if (count($this->saleDetails) > 0) {
-                $new = array_column($this->saleDetails, 'item_id');
-                $filteringIds = array_filter($new, fn ($item) => !empty($item));
-            }
-            $this->items = Item::where(function ($query) {
-                $query->where('item_code', 'like', $this->itemSearch. '%')
-                ->orWhere('item_name', 'like', $this->itemSearch . '%');
-            })
-                ->whereNotIn('id', $filteringIds)
-                ->get();
-        } else {
-            $this->items = null;
+        // if (strlen($this->itemSearch) > 1) {
+        //     $filteringIds = [];
+        //     if (count($this->saleDetails) > 0) {
+        //         $new = array_column($this->saleDetails, 'item_id');
+        //         $filteringIds = array_filter($new, fn ($item) => ! empty($item));
+        //     }
+        //     $this->items = Item::where(function ($query) {
+        //         $query->where('item_code', 'like', $this->itemSearch.'%')
+        //         ->orWhere('item_name', 'like', $this->itemSearch.'%');
+        //     })
+        //         ->whereNotIn('id', $filteringIds)
+        //         ->get();
+        // } else {
+        //     $this->items = null;
+        // }
+
+        return view('livewire.sale.edit', [
+            'items' => $this->items,
+        ]);
+    }
+
+    public function getItemsProperty()
+    {
+        $filteringIds = [];
+        if (count($this->saleDetails) > 0) {
+            $new = array_column($this->saleDetails, 'item_id');
+            $filteringIds = array_filter($new, fn ($item) => ! empty($item));
         }
 
-        return view('livewire.sale.edit');
+        return Item::where(function ($query) {
+            $query->where('item_code', 'like', $this->itemSearch.'%')
+            ->orWhere('item_name', 'like', $this->itemSearch.'%');
+        })
+            ->whereNotIn('id', $filteringIds)
+            ->get();
     }
 
     protected function setItem($item)
@@ -439,6 +495,7 @@ class Edit extends Component
         $this->saleDetails[$this->editingIndex]['discount_amount'] = 0;
         $this->reset('itemSearch');
         $this->updateAmountAndTotal();
+
         return true;
     }
 
@@ -466,7 +523,7 @@ class Edit extends Component
         $this->sub_total = 0;
         $this->total = 0;
         foreach ($this->saleDetails	as  $pd) {
-            $this->sub_total+= ($pd['price'] * $pd['qty']) - $pd['discount_amount'];
+            $this->sub_total += ($pd['price'] * $pd['qty']) - $pd['discount_amount'];
         }
 
         $this->tax_amount = round(($this->sub_total * $this->tax) / 100);
@@ -531,7 +588,7 @@ class Edit extends Component
     protected function removeEmptySaleDetails()
     {
         $filtered = array_filter($this->saleDetails, function ($detail) {
-            return !empty($detail['item_id']);
+            return ! empty($detail['item_id']);
         });
 
         $this->saleDetails = [];
@@ -580,6 +637,7 @@ class Edit extends Component
         foreach ($this->saleDetails as $detail) {
             $td += $detail['discount_amount'];
         }
+
         return $td * -1;
     }
 }

@@ -23,7 +23,7 @@
 
     <div class="relative mt-1 rounded-md shadow-sm">
         <input style="font-size: 1rem; cursor: pointer; text-align: left;" x-ref="arrivalDatePicker"
-            tabindex="-1"
+            {{-- tabindex="-1" --}}
             {{ $isDisabled ? 'disabled' : '' }}
             class="block w-full rounded-md border-gray-300 py-2 pl-3 shadow-sm focus:border-primary focus:ring-primary sm:text-sm">
         <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">

@@ -17,14 +17,19 @@ class Index extends Component
     use WithPrinting;
 
     public $search = '';
+
     public $allCount = 0;
+
     public $itemMains;
+
     public $reorderOnly = false;
 
     public $itemMainId;
+
     public $itemSubId;
 
     public $currentPage = 1;
+
     public $perPage = 30;
 
     protected $listeners = [
@@ -72,7 +77,7 @@ class Index extends Component
         if ($main = $this->itemMains->find($this->itemMainId)) {
             $list_type = $main->item_main_name;
             if ($sub = $main?->itemSubs->find($this->itemSubId)) {
-                $list_type .= ' - ' . $sub->item_sub_name;
+                $list_type .= ' - '.$sub->item_sub_name;
             }
         } else {
             $list_type = 'All';
@@ -100,20 +105,21 @@ class Index extends Component
         $this->authorize('viewAny', Item::class);
     }
 
-    function getItemsProperty()
+    public function getItemsProperty()
     {
         $itemSubIds = $this->itemMainId
             ? ($this->itemSubId
                 ? [$this->itemSubId]
                 : $this->itemMains->find($this->itemMainId)->itemSubs->pluck('id')
             ) : [];
+
         return Item::orderBy('item_name')
             ->when(
                 $this->search && strlen($this->search) >= 2,
                 function ($query) {
                     $query->where(function ($query) {
-                        $query->where('item_code', 'like', $this->search . '%');
-                        $query->orWhere('item_name', 'like', '%' . $this->search . '%');
+                        $query->where('item_code', 'like', $this->search.'%');
+                        $query->orWhere('item_name', 'like', '%'.$this->search.'%');
                     });
                 }
             )
@@ -132,12 +138,12 @@ class Index extends Component
         ]);
     }
 
-    function updating()
+    public function updating()
     {
         $this->reset('currentPage');
     }
 
-    function load()
+    public function load()
     {
         $this->currentPage++;
     }

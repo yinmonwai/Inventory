@@ -19,51 +19,85 @@ class Edit extends Component
     use WithPrinting;
 
     public $suppliers;
-    public $paymentTypes;
-    public $itemSearch = '';
-    public $items;
-    public $purchaseDetails = [];
 
+    public $paymentTypes;
+
+    public $itemSearch = '';
+
+    // public $items;
+
+    public $purchaseDetails = [];
 
     // Purchase Table Fill
     public $purchase_id;
+
     public $store_id;
+
     public $purchase_date;
+
     public $invoice_no;
+
     public $supplier_id;
+
     public $original_supplier_id;
+
     public $due_date;
+
     public $is_paid;
+
     public $payment_date;
+
     public $payment_type_id;
+
     public $original_payment_type_id;
+
     public $sub_total = 0;
+
     public $discount = 0;
+
     public $discount_amount = 0;
+
     public $tax = 0;
+
     public $tax_amount = 0;
+
     public $total = 0;
+
     public $original_total = 0;
+
     public $payment = 0;
+
     public $original_payment = 0;
+
     public $created_user_id;
+
     public $updated_user_id;
 
     // Supplier fills
     public $supplier_name;
+
     public $credit_day;
+
     public $credit_amt = 0;
+
     public $current_credit_amt = 0;
 
     public $editingIndex;
+
     public $editingKey;
+
     public $deletingItem;
+
     public $deletingIndex;
+
     public $deletingPurchaseDetails = [];
 
     public $isDirty = false;
+
     public $supplierChanged = false;
+
     public $paymentTypeChanged = false;
+
     public $showItemRemoveConfirmation = false;
 
     public $transactionCompleted = false;
@@ -109,7 +143,7 @@ class Edit extends Component
         DB::transaction(function () use ($validatedPurchase) {
             Purchase::find($this->purchase_id)->update($validatedPurchase);
 
-            $updatablePurchaseDetails = array_filter($this->purchaseDetails, fn ($detail) => !is_null($detail['purchase_detail_id']));
+            $updatablePurchaseDetails = array_filter($this->purchaseDetails, fn ($detail) => ! is_null($detail['purchase_detail_id']));
             if (count($updatablePurchaseDetails) > 0) {
                 foreach ($updatablePurchaseDetails as $detail) {
                     PurchaseDetail::find($detail['purchase_detail_id'])->update([
@@ -125,7 +159,7 @@ class Edit extends Component
                     }
                     $item = Item::find($detail['item_id']);
                     $item->increment('current_qty', $diff);
-                    $item->update([ 'purchase_price' => $detail['price'] ]);
+                    $item->update(['purchase_price' => $detail['price']]);
                 }
             }
 
@@ -140,7 +174,7 @@ class Edit extends Component
                     ]);
 
                     $item = Item::find($detail['item_id']);
-                    $item->update([ 'purchase_price' => $detail['price'] ]);
+                    $item->update(['purchase_price' => $detail['price']]);
                     $item->increment('current_qty', $detail['qty']);
                 }
             }
@@ -162,7 +196,7 @@ class Edit extends Component
                 } else {
                     if ($this->supplierChanged) {
                         if ($this->original_supplier_id) {
-                            if (!$this->paymentTypeChanged) {
+                            if (! $this->paymentTypeChanged) {
                                 Supplier::find($this->original_supplier_id)->decrement('current_credit_amt', $this->original_total - $this->original_payment);
                             }
                         }
@@ -186,7 +220,7 @@ class Edit extends Component
                 }
             }
 
-            $this->resetExcept([ 'purchase_id', 'suppliers', 'paymentTypes']);
+            $this->resetExcept(['purchase_id', 'suppliers', 'paymentTypes']);
             $this->loadComponentData(Purchase::find($this->purchase_id));
         });
     }
@@ -195,7 +229,6 @@ class Edit extends Component
     {
         $this->isDirty = true;
     }
-
 
     public function updatedSaleDate()
     {
@@ -218,9 +251,9 @@ class Edit extends Component
         }
 
         if ($this->original_supplier_id == $this->customer_id) {
-            $this->customerChanged = false;
+            $this->supplierChanged = false;
         } else {
-            $this->customerChanged = true;
+            $this->supplierChanged = true;
             $this->isDirty = true;
         }
     }
@@ -265,23 +298,23 @@ class Edit extends Component
         }
 
         if ($this->editingKey === 'price') {
-            if (empty($val) || !is_numeric($val)) {
+            if (empty($val) || ! is_numeric($val)) {
                 $this->purchaseDetails[$this->editingIndex]['price'] = 0;
-            };
+            }
         }
 
         if ($this->editingKey === 'qty') {
-            if (empty($val) || !is_numeric($val)) {
+            if (empty($val) || ! is_numeric($val)) {
                 $this->purchaseDetails[$this->editingIndex]['qty'] = 1;
-            };
+            }
         }
 
         if ($this->editingKey === 'discount_amount') {
-            if (empty($val) || !is_numeric($val)) {
+            if (empty($val) || ! is_numeric($val)) {
                 $this->purchaseDetails[$this->editingIndex]['discount_amount'] = 0;
             } else {
                 $this->purchaseDetails[$this->editingIndex]['discount_amount'] = $this->purchaseDetails[$this->editingIndex]['discount_amount'] * -1;
-            };
+            }
         }
 
         $this->isDirty = true;
@@ -321,6 +354,7 @@ class Edit extends Component
         if ($this->items && $this->items->count() > 0) {
             $item = $this->items->first();
             $this->isDirty = true;
+
             return $this->setItem($item);
         } else {
             return false;
@@ -330,6 +364,7 @@ class Edit extends Component
     public function addItem(Item $item)
     {
         $this->isDirty = true;
+
         return $this->setItem($item);
     }
 
@@ -362,29 +397,35 @@ class Edit extends Component
 
     public function render()
     {
-        if (strlen($this->itemSearch) > 1) {
-            $filteringIds = [];
-            if (count($this->purchaseDetails) > 0) {
-                $new = array_column($this->purchaseDetails, 'item_id');
-                $filteringIds = array_filter($new, fn ($item) => !empty($item));
-            }
-            $this->items = Item::where(function ($query) {
-                $query->where('item_code', 'like', $this->itemSearch. '%')
-                ->orWhere('item_name', 'like', $this->itemSearch . '%');
-            })
-                ->whereNotIn('id', $filteringIds)
-                ->get();
-        } else {
-            $this->items = null;
+        return view('livewire.purchase.edit', [
+            'items' => $this->items,
+        ]);
+    }
+
+    public function getItemsProperty()
+    {
+        // if (strlen($this->itemSearch) > 1) {
+        $filteringIds = [];
+        if (count($this->purchaseDetails) > 0) {
+            $new = array_column($this->purchaseDetails, 'item_id');
+            $filteringIds = array_filter($new, fn ($item) => ! empty($item));
         }
 
-        return view('livewire.purchase.edit');
+        return Item::where(function ($query) {
+            $query->where('item_code', 'like', $this->itemSearch.'%')
+            ->orWhere('item_name', 'like', $this->itemSearch.'%');
+        })
+                ->whereNotIn('id', $filteringIds)
+                ->get();
+        // } else {
+        //     $this->items = null;
+        // }
     }
 
     protected function removeEmptyPurchaseDetails()
     {
         $filtered = array_filter($this->purchaseDetails, function ($detail) {
-            return !empty($detail['item_id']);
+            return ! empty($detail['item_id']);
         });
 
         $this->purchaseDetails = [];
@@ -400,7 +441,7 @@ class Edit extends Component
         $this->sub_total = 0;
         $this->total = 0;
         foreach ($this->purchaseDetails	as  $pd) {
-            $this->sub_total+= $pd['price'] * $pd['qty'];
+            $this->sub_total += $pd['price'] * $pd['qty'];
         }
 
         $this->tax_amount = round(($this->sub_total * $this->tax) / 100);
@@ -473,6 +514,7 @@ class Edit extends Component
         $this->purchaseDetails[$this->editingIndex]['qty'] = 1;
         $this->reset('itemSearch');
         $this->updateAmountAndTotal();
+
         return true;
     }
 
@@ -501,7 +543,7 @@ class Edit extends Component
         if ($purchase->supplier_id) {
             $this->fill(Supplier::find($purchase->supplier_id));
         } else {
-            $this->supplier_name = "Main Store";
+            $this->supplier_name = 'Main Store';
         }
     }
 

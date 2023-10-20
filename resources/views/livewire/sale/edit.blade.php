@@ -85,31 +85,27 @@
                             @foreach ($saleDetails as $index => $detail)
                                 <tr class="divide-x" x-data>
                                     <x-td-input class="w-60">
-                                        <div class="relative">
-                                            <input type="text" wire:model="saleDetails.{{ $index }}.item_code"
-                                                {{-- {{ $detail['item_id'] ? 'disabled' : '' }} --}}
-                                                x-ref="codeInput"
-                                                {{-- x-trap.noreturn="scope" --}}
-                                                @click="scope = true"
-                                                @focus="$el.select()"
-                                                @keydown.enter="$wire.addFirstItem().then(result => result ? $focus.focus($refs.qtyInput) : '')"
-                                                placeholder="Item code or name..."
-                                                class="w-full border-none px-4 ring-0 focus:ring-transparent">
-                                            @if ($items && $editingIndex == $index)
-                                                <div
-                                                    class="absolute inset-x-0 z-10 max-h-56 overflow-y-auto rounded-md border bg-white py-2">
-                                                    <ul>
-                                                        @if ($items)
-                                                            @foreach ($items as $item)
-                                                                <li class="cursor-pointer px-3 py-2 hover:bg-gray-100"
-                                                                    @click="$wire.addItem('{{ $item->id }}').then($focus.focus($refs.priceInput))">
-                                                                    {{ $item->item_code }} &nbsp; | &nbsp; {{ $item->item_name }}</li>
-                                                            @endforeach
-                                                        @endif
-                                                    </ul>
-                                                </div>
+                                        <x-combobox-2 tabindex="-1" wire:model="saleDetails.{{ $index }}.item_code" for="stockIn.item_name">
+                                            @if ($items)
+                                                @if ($items?->count() > 0)
+                                                    @foreach ($items as $item)
+                                                        <x-combobox-2-item
+                                                            wire:key="{{ $item->id }}"
+                                                            x-on:click="$wire.addItem({{ $item->id }}, {{ $index }}).then(close($refs.input))"
+                                                            x-on:keydown.enter.prevent.stop="$wire.addItem({{ $item->id }}, {{ $index }}).then(close($refs.input))">
+                                                            {{ $item->item_code }} &nbsp; | &nbsp; {{ $item->item_name }}
+                                                        </x-combobox-2-item>
+                                                    @endforeach
+                                                @else
+                                                    <li class="relative cursor-default select-none py-2 pl-3 pr-9 text-gray-900 hover:bg-gray-100" role="No result">
+                                                        <span class="block truncate">
+                                                            No result for "{{ $itemSearch }}"
+                                                        </span>
+                                                    </li>
+                                                @endif
                                             @endif
-                                        </div>
+                                        </x-combobox-2>
+
 
                                     </x-td-input>
                                     <x-td>

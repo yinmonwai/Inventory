@@ -18,42 +18,67 @@ class Create extends Component
     use WithPrinting;
 
     public $suppliers;
-    public $paymentTypes;
-    public $itemSearch = '';
-    public $items;
-    public $purchaseDetails = [];
 
+    public $paymentTypes;
+
+    public $itemSearch = '';
+
+    // public $items;
+
+    public $purchaseDetails = [];
 
     // Purchase Table Fill
     public $purchase_id;
+
     public $store_id;
+
     public $purchase_date;
+
     public $invoice_no;
+
     public $supplier_id;
+
     public $due_date;
+
     public $is_paid;
+
     public $payment_date;
+
     public $payment_type_id;
+
     public $sub_total = 0;
+
     public $discount = 0;
+
     public $discount_amount = 0;
+
     public $tax = 0;
+
     public $tax_amount = 0;
+
     public $total = 0;
+
     public $payment = 0;
+
     public $created_user_id;
+
     public $updated_user_id;
 
     // Supplier fills
     public $supplier_name;
+
     public $credit_day;
+
     public $credit_amt = 0;
+
     public $current_credit_amt = 0;
 
     public $editingIndex;
+
     public $editingKey;
 
     public $isDirty = false;
+
     public $transactionCompleted = false;
 
     public $creditAmountWarning;
@@ -119,15 +144,15 @@ class Create extends Component
                 $item->increment('current_qty', $detail['qty']);
             }
 
-
             if ($this->payment_type_id == 2) {
                 $supplier = Supplier::find($validatedPurchase['supplier_id']);
                 $supplier->increment('current_credit_amt', $validatedPurchase['total'] - $validatedPurchase['payment']);
             }
 
-            $this->resetExcept([ 'purchase_id', 'suppliers', 'paymentTypes', 'purchaseDetails', 'supplier_name']);
+            $this->resetExcept(['purchase_id', 'suppliers', 'paymentTypes', 'purchaseDetails', 'supplier_name']);
             $this->loadComponentData($purchase);
             $this->transactionCompleted = true;
+
             return $this->print();
         });
     }
@@ -177,23 +202,23 @@ class Create extends Component
         }
 
         if ($this->editingKey === 'price') {
-            if (empty($val) || !is_numeric($val)) {
-                $this->saleDetails[$this->editingIndex]['price'] = 0;
-            };
+            if (empty($val) || ! is_numeric($val)) {
+                $this->purchaseDetails[$this->editingIndex]['price'] = 0;
+            }
         }
 
         if ($this->editingKey === 'qty') {
-            if (empty($val) || !is_numeric($val)) {
+            if (empty($val) || ! is_numeric($val)) {
                 $this->purchaseDetails[$this->editingIndex]['qty'] = 1;
-            };
+            }
         }
 
         if ($this->editingKey === 'discount_amount') {
-            if (empty($val) || !is_numeric($val)) {
+            if (empty($val) || ! is_numeric($val)) {
                 $this->purchaseDetails[$this->editingIndex]['discount_amount'] = 0;
             } else {
                 $this->purchaseDetails[$this->editingIndex]['discount_amount'] = $this->purchaseDetails[$this->editingIndex]['discount_amount'] * -1;
-            };
+            }
         }
 
         $this->updateAmountAndTotal();
@@ -205,21 +230,23 @@ class Create extends Component
         $this->purchaseDetails = array_values($this->purchaseDetails);
     }
 
-
     public function addFirstItem()
     {
         if ($this->items && $this->items->count() > 0) {
             $item = $this->items->first();
             $this->isDirty = true;
+
             return $this->setItem($item);
         } else {
             return false;
         }
     }
 
-    public function addItem(Item $item)
+    public function addItem(Item $item, $index)
     {
         $this->isDirty = true;
+        $this->editingIndex = $index;
+
         return $this->setItem($item);
     }
 
@@ -251,7 +278,7 @@ class Create extends Component
         $this->store_id = app('Store')->store_id;
 
         if (app('Store')->store_type_id == 2) {
-            $this->supplier_name = "Default Supplier";
+            $this->supplier_name = 'Default Supplier';
         }
 
         $this->purchase_date = today()->toDateString();
@@ -266,23 +293,29 @@ class Create extends Component
 
     public function render()
     {
-        if (strlen($this->itemSearch) > 1) {
-            $filteringIds = [];
-            if (count($this->purchaseDetails) > 0) {
-                $new = array_column($this->purchaseDetails, 'item_id');
-                $filteringIds = array_filter($new, fn ($item) => !empty($item));
-            }
-            $this->items = Item::where(function ($query) {
-                $query->where('item_code', 'like', $this->itemSearch. '%')
-                ->orWhere('item_name', 'like', $this->itemSearch . '%');
-            })
-                ->whereNotIn('id', $filteringIds)
-                ->get();
-        } else {
-            $this->items = null;
+        return view('livewire.purchase.create', [
+            'items' => $this->items,
+        ]);
+    }
+
+    public function getItemsProperty()
+    {
+        // if (strlen($this->itemSearch) > 1) {
+        $filteringIds = [];
+        if (count($this->purchaseDetails) > 0) {
+            $new = array_column($this->purchaseDetails, 'item_id');
+            $filteringIds = array_filter($new, fn ($item) => ! empty($item));
         }
 
-        return view('livewire.purchase.create');
+        return Item::where(function ($query) {
+            $query->where('item_code', 'like', $this->itemSearch.'%')
+            ->orWhere('item_name', 'like', $this->itemSearch.'%');
+        })
+                ->whereNotIn('id', $filteringIds)
+                ->get();
+        // } else {
+        //     $this->items = null;
+        // }
     }
 
     protected function setItem($item)
@@ -295,6 +328,7 @@ class Create extends Component
         $this->purchaseDetails[$this->editingIndex]['qty'] = 1;
         $this->reset('itemSearch');
         $this->updateAmountAndTotal();
+
         return true;
     }
 
@@ -319,7 +353,7 @@ class Create extends Component
         $this->sub_total = 0;
         $this->total = 0;
         foreach ($this->purchaseDetails	as  $pd) {
-            $this->sub_total+= $pd['price'] * $pd['qty'];
+            $this->sub_total += $pd['price'] * $pd['qty'];
         }
 
         $this->tax_amount = round(($this->sub_total * $this->tax) / 100);
@@ -384,7 +418,7 @@ class Create extends Component
     protected function removeEmptyPurchaseDetails()
     {
         $filtered = array_filter($this->purchaseDetails, function ($detail) {
-            return !empty($detail['item_id']);
+            return ! empty($detail['item_id']);
         });
 
         $this->purchaseDetails = [];
@@ -395,7 +429,9 @@ class Create extends Component
     protected function loadComponentData($purchase)
     {
         $this->fill($purchase);
-        $this->sale_id = $purchase->id;
+
+        $this->purchase_id = $purchase->id;
+
         if ($purchase->supplier_id) {
             $this->fill(Supplier::find($purchase->supplier_id));
         }

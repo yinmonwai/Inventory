@@ -1,9 +1,13 @@
 @props(['label', 'for', 'isDisabled' => false])
 
 <div x-data="{
+    isDisabled: '{{ $isDisabled }}',
+
     show: false,
 
     toggle() {
+        {{-- if (this.isDisabled && !this.show) return; --}}
+
         if (this.show) {
             return this.close()
         }

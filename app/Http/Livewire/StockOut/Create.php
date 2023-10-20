@@ -14,15 +14,23 @@ class Create extends Component
     use AuthorizesRequests;
 
     public $stock_out_date;
+
     public $item_id;
+
     public $qty = 1;
+
     public $price = 0;
+
     public $stockout_type_id;
+
     public $remark;
+
     public $created_user_id;
 
     public $stockOutTypes = [];
+
     public $items;
+
     public $itemSearch = '';
 
     public $showStockoutCreateForm = false;
@@ -80,7 +88,7 @@ class Create extends Component
         }
     }
 
-    public function setFirstResult()
+    public function addFirstItem()
     {
         $item = $this->items->first();
         $this->itemSearch = $item->item_name;
@@ -88,7 +96,8 @@ class Create extends Component
         $this->item_id = $item->id;
     }
 
-    public function setItem($id, $name)
+    // public function setItem($id, $name)
+    public function addItem($id, $name)
     {
         $item = $this->items->where('id', $id)->first();
         $this->itemSearch = $item->item_name;
@@ -99,11 +108,12 @@ class Create extends Component
     public function render()
     {
         if ($this->showStockoutCreateForm) {
-            $this->items = Item::select('id', 'item_name')
+            $this->items = Item::select('id', 'item_name', 'item_code')
+            // $this->items = Item::query()
             ->when(strlen($this->itemSearch) > 2 ? $this->itemSearch : false, function ($query) {
                 $query->where(function ($query) {
-                    $query->where('item_name', 'like', '%' . $this->itemSearch . '%')
-                    ->orWhere('item_code', 'like', $this->itemSearch . '%');
+                    $query->where('item_name', 'like', '%'.$this->itemSearch.'%')
+                    ->orWhere('item_code', 'like', $this->itemSearch.'%');
                 });
             })
             ->orderBy('item_name')

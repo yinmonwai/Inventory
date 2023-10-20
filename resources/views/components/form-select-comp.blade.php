@@ -11,7 +11,7 @@
         <div class="flex">
             <select {{ $attributes->wire('model') }} id="{{ $for }}" name="{{ $for }}"
                 {{ $isDisabled ? 'disabled' : '' }}
-                tabindex="-1"
+                {{-- tabindex="-1" --}}
                 @class([
                     'block w-full focus:border-primary focus:ring-primary sm:text-sm',
                     'focus-within:z-10 rounded-none rounded-l-md' => isset($labelButton),

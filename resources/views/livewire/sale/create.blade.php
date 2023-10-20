@@ -88,7 +88,7 @@
                             @foreach ($saleDetails as $index => $detail)
                                 <tr class="divide-x">
                                     <x-td-input class="w-60">
-                                        <x-combobox-2 tabindex="-1" wire:model="saleDetails.{{ $index }}.item_code" for="stockIn.item_name">
+                                        <x-combobox-2 wire:model="saleDetails.{{ $index }}.item_code" for="saleDetails.item_code">
                                             @if ($items)
                                                 @if ($items?->count() > 0)
                                                     @foreach ($items as $item)

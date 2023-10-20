@@ -14,19 +14,29 @@ class Edit extends Component
     use AuthorizesRequests;
 
     public $stockout_id;
+
     public $stock_out_date;
+
     public $item_id;
+
     public $original_item_id;
+
     public $qty;
+
     public $price;
+
     public $stockout_type_id;
+
     public $remark;
+
     public $updated_user_id;
 
     public $original_stock_out_qty;
 
     public $stockOutTypes = [];
+
     public $items;
+
     public $itemSearch = '';
 
     public $showStockoutEditForm = false;
@@ -85,19 +95,17 @@ class Edit extends Component
 
         $this->stockOutTypes = StockoutType::all('id', 'stockout_type_name');
 
-
-
         $this->showStockoutEditForm = true;
     }
 
-    public function setFirstResult()
+    public function addFirstItem()
     {
         $item = $this->items->first();
         $this->itemSearch = $item->item_name;
         $this->item_id = $item->id;
     }
 
-    public function setItem($id, $name)
+    public function addItem($id, $name)
     {
         $this->itemSearch = $name;
         $this->item_id = $id;
@@ -106,9 +114,10 @@ class Edit extends Component
     public function render()
     {
         if ($this->showStockoutEditForm) {
-            $this->items = Item::select('id', 'item_name')
+            $this->items = Item::select('id', 'item_name', 'item_code')
             ->when(strlen($this->itemSearch) > 2 ? $this->itemSearch : false, function ($query) {
-                $query->where('item_name', 'like', '%' . $this->itemSearch . '%');
+                $query->where('item_name', 'like', '%'.$this->itemSearch.'%')
+                    ->orWhere('item_code', 'like', $this->itemSearch.'%');
             })
             ->orderBy('item_name')
             ->get();

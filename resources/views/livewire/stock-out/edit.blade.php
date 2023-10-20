@@ -13,9 +13,9 @@
                         <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
 
                             <x-form-datepicker-comp class="sm:col-span-2" wire:model.defer="stock_out_date" label="Stockout Date"
-                                                    for="stock_out_date" />
+                                for="stock_out_date" />
 
-                            <x-combobox class="col-span-2" wire:model="itemSearch" for="items" label="Item*">
+                            {{-- <x-combobox class="col-span-2" wire:model="itemSearch" for="items" label="Item*">
                                 @foreach ($items as $item)
                                     <li wire:key="{{ $item->id }}"
                                         @click="$wire.setItem({{ $item->id }}, '{{ $item->item_name }}').then(show = false)"
@@ -24,29 +24,48 @@
                                         <span class="block truncate">{{ $item->item_name }}</span>
                                     </li>
                                 @endforeach
-                            </x-combobox>
+                            </x-combobox> --}}
+
+                            <x-combobox-form class="col-span-2" wire:model="itemSearch" for="item_id" label="Item*">
+                                @if ($items?->count() > 0)
+                                    @foreach ($items as $item)
+                                        <x-combobox-2-item
+                                            wire:key="{{ $item->id }}"
+                                            x-on:click="$wire.addItem({{ $item->id }}, '{{ $item->item_name }}').then(close($refs.input))"
+                                            x-on:keydown.enter.prevent.stop="$wire.addItem({{ $item->id }}, '{{ $item->item_name }}').then(close($refs.input))">
+                                            {{ $item->item_code }} &nbsp; | &nbsp; {{ $item->item_name }}
+                                        </x-combobox-2-item>
+                                    @endforeach
+                                @else
+                                    <li class="relative cursor-default select-none py-2 pl-3 pr-9 text-gray-900 hover:bg-gray-100" role="No result">
+                                        <span class="block truncate">
+                                            No result for "{{ $itemSearch }}"
+                                        </span>
+                                    </li>
+                                @endif
+                            </x-combobox-form>
 
                             <x-form-select-comp class="col-span-2" wire:model.defer="stockout_type_id" :options="$stockOutTypes"
-                                                label="Stockout Types*"
-                                                optionValue="id"
-                                                optionDisplay="stockout_type_name"
-                                                for="stockout_type_id" />
+                                label="Stockout Types*"
+                                optionValue="id"
+                                optionDisplay="stockout_type_name"
+                                for="stockout_type_id" />
 
                             <x-form-input-comp class="col-span-2" wire:model.lazy="qty" label="Qty*"
-                                               for="qty"
-                                               type="text" />
+                                for="qty"
+                                type="text" />
 
                             <x-form-input-comp class="col-span-2" wire:model.lazy="price" label="Cost*"
-                                               for="price"
-                                               type="text" />
+                                for="price"
+                                type="text" />
 
 
                             <x-display-info-comp class="col-span-2" label="Amount"
-                                                 displayValue="{{ number_format($qty * $price, 0, '.', ',') }}" />
+                                displayValue="{{ number_format($qty * $price, 0, '.', ',') }}" />
 
                             <x-form-textarea-comp class="sm:col-span-6" wire:model.defer="remark" label="Remark" for="remark"
-                                                  rows="3"
-                                                  type="text" />
+                                rows="3"
+                                type="text" />
 
 
                             @if ($errors->any())
@@ -66,7 +85,7 @@
 
         <x-slot name="modalAction">
             <button type="submit" wire:click="update"
-                    class="ml-3 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                class="ml-3 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
                 Update
             </button>
         </x-slot>
