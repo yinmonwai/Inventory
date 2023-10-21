@@ -55,27 +55,28 @@ class Edit extends Component
 
     public function update()
     {
-        $validated = $this->validate();
-        DB::transaction(function () use ($validated) {
+        DB::transaction(function () {
+            $validated = $this->validate();
+
             $stockout = StockOut::find($this->stockout_id);
 
             $stockout->update($validated);
 
             if ($this->original_item_id == $validated['item_id']) {
-                if ($validated['qty'] > $this->original_stock_out_qty) {
-                    $decrementingQty = $validated['qty'] - $this->original_stock_out_qty;
-                    Item::find($validated['item_id'])->decrement('current_qty', $decrementingQty);
-                } elseif ($validated['qty'] < $this->original_stock_out_qty) {
-                    $incrementingQty = $this->original_stock_out_qty - $validated['qty'];
-                    Item::find($validated['item_id'])->increment('current_qty', $incrementingQty);
-                }
+                $item = Item::find($validated['item_id']);
+
+                $item->increment('current_qty', $this->original_stock_out_qty);
+
+                $item->decrement('current_qty', $validated['qty']);
             } else {
                 Item::find($this->original_item_id)->increment('current_qty', $this->original_stock_out_qty);
+
                 Item::find($validated['item_id'])->decrement('current_qty', $validated['qty']);
             }
 
             $this->emit('stockoutUpdated');
-            $this->showStockoutEditForm = false;
+
+            $this->reset();
         });
     }
 
@@ -114,13 +115,15 @@ class Edit extends Component
     public function render()
     {
         if ($this->showStockoutEditForm) {
-            $this->items = Item::select('id', 'item_name', 'item_code')
-            ->when(strlen($this->itemSearch) > 2 ? $this->itemSearch : false, function ($query) {
-                $query->where('item_name', 'like', '%'.$this->itemSearch.'%')
-                    ->orWhere('item_code', 'like', $this->itemSearch.'%');
-            })
-            ->orderBy('item_name')
-            ->get();
+            if (strlen($this->itemSearch) > 1) {
+                $this->items = Item::where(function ($query) {
+                    $query->where('item_code', 'like', $this->itemSearch.'%')
+                    ->orWhere('item_name', 'like', $this->itemSearch.'%');
+                })
+                    ->get();
+            } else {
+                $this->items = null;
+            }
         }
 
         return view('livewire.stock-out.edit');

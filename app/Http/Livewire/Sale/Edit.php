@@ -27,7 +27,7 @@ class Edit extends Component
 
     public $itemSearch = '';
 
-    // public $items;
+    public $items;
 
     public $saleDetails = [];
 
@@ -168,34 +168,6 @@ class Edit extends Component
             ]);
             $sale->update($validatedSale);
 
-            // $updatableSaleDetails = array_filter($this->saleDetails, fn ($detail) => !is_null($detail['sale_detail_id']));
-            // if (count($updatableSaleDetails) > 0) {
-            //     foreach ($updatableSaleDetails as $detail) {
-            //         SaleDetail::find($detail['sale_detail_id'])->update([
-            //             'price' => $detail['price'],
-            //             'qty' => $detail['qty'],
-            //             'discount_amount' => $detail['discount_amount'],
-            //         ]);
-            //         Item::find($detail['item_id'])->increment('current_qty', ($detail['original_qty'] - $detail['qty']));
-            //     }
-            // }
-
-            // $creatableSaleDetails = array_filter($this->saleDetails, fn ($detail) => is_null($detail['sale_detail_id']));
-            // if (count($creatableSaleDetails) > 0) {
-            //     foreach ($creatableSaleDetails as $detail) {
-            //         SaleDetail::create([
-            //             'sale_id' => $this->sale_id,
-            //             'item_id' => $detail['item_id'],
-            //             'purchase_price' => $detail['purchase_price'],
-            //             'original_price' => $detail['original_price'],
-            //             'price' => $detail['price'],
-            //             'qty' => $detail['qty'],
-            //             'discount_amount' => $detail['discount_amount'],
-            //         ]);
-
-            //         Item::find($detail['item_id'])->decrement('current_qty', $detail['qty']);
-            //     }
-            // }
             foreach ($this->saleDetails as $detail) {
                 $saleDetail = SaleDetail::find($detail['sale_detail_id']);
                 $fields = [
@@ -208,13 +180,13 @@ class Edit extends Component
                     'discount_amount' => $detail['discount_amount'],
                 ];
                 if ($saleDetail) {
-                    // $saleDetail->item->increment('current_qty', $detail['qty']);
                     $saleDetail->item->increment('current_qty', $detail['original_qty']);
                     $saleDetail->item->decrement('current_qty', $detail['qty']);
 
                     $saleDetail->update($fields);
                 } else {
                     SaleDetail::create($fields);
+
                     Item::find($detail['item_id'])->decrement('current_qty', $detail['qty']);
                 }
             }
@@ -394,22 +366,27 @@ class Edit extends Component
         $this->isDirty = true;
     }
 
-    public function addFirstItem()
+    public function addFirstItem($index)
     {
+        $this->editingIndex = $index;
+
         if ($this->items && $this->items->count() > 0) {
             $item = $this->items->first();
             $this->isDirty = true;
 
             return $this->setItem($item);
-        } else {
-            return false;
+        } elseif (! $this->itemSearch && $this->saleDetails[$index]['item_code']) {
+            return true;
         }
+
+        return false;
     }
 
     public function addItem(Item $item, $index)
     {
-        $this->isDirty = true;
         $this->editingIndex = $index;
+
+        $this->isDirty = true;
 
         return $this->setItem($item);
     }
@@ -444,41 +421,23 @@ class Edit extends Component
 
     public function render()
     {
-        // if (strlen($this->itemSearch) > 1) {
-        //     $filteringIds = [];
-        //     if (count($this->saleDetails) > 0) {
-        //         $new = array_column($this->saleDetails, 'item_id');
-        //         $filteringIds = array_filter($new, fn ($item) => ! empty($item));
-        //     }
-        //     $this->items = Item::where(function ($query) {
-        //         $query->where('item_code', 'like', $this->itemSearch.'%')
-        //         ->orWhere('item_name', 'like', $this->itemSearch.'%');
-        //     })
-        //         ->whereNotIn('id', $filteringIds)
-        //         ->get();
-        // } else {
-        //     $this->items = null;
-        // }
-
-        return view('livewire.sale.edit', [
-            'items' => $this->items,
-        ]);
-    }
-
-    public function getItemsProperty()
-    {
-        $filteringIds = [];
-        if (count($this->saleDetails) > 0) {
-            $new = array_column($this->saleDetails, 'item_id');
-            $filteringIds = array_filter($new, fn ($item) => ! empty($item));
+        if (strlen($this->itemSearch) > 1) {
+            $filteringIds = [];
+            if (count($this->saleDetails) > 0) {
+                $new = array_column($this->saleDetails, 'item_id');
+                $filteringIds = array_filter($new, fn ($item) => ! empty($item));
+            }
+            $this->items = Item::where(function ($query) {
+                $query->where('item_code', 'like', $this->itemSearch.'%')
+                ->orWhere('item_name', 'like', $this->itemSearch.'%');
+            })
+                ->whereNotIn('id', $filteringIds)
+                ->get();
+        } else {
+            $this->items = null;
         }
 
-        return Item::where(function ($query) {
-            $query->where('item_code', 'like', $this->itemSearch.'%')
-            ->orWhere('item_name', 'like', $this->itemSearch.'%');
-        })
-            ->whereNotIn('id', $filteringIds)
-            ->get();
+        return view('livewire.sale.edit');
     }
 
     protected function setItem($item)

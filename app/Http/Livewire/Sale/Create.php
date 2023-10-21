@@ -25,7 +25,8 @@ class Create extends Component
 
     public $itemSearch = '';
 
-    // public $items;
+    public $items;
+
     public $saleDetails = [];
 
     // Sales Table Fill
@@ -65,6 +66,8 @@ class Create extends Component
 
     public $updated_user_id;
 
+    public $printInvoice = true;
+
     // Customer fills
     public $customer_name;
 
@@ -74,7 +77,7 @@ class Create extends Component
 
     public $current_credit_amt = 0;
 
-    public $editingIndex = 0;
+    public $editingIndex;
 
     public $editingKey;
 
@@ -96,6 +99,11 @@ class Create extends Component
     public function redirectToHome()
     {
         return redirect()->route('home');
+    }
+
+    public function redirectToNewSale()
+    {
+        return redirect()->route('home.create');
     }
 
     public function print()
@@ -178,6 +186,11 @@ class Create extends Component
         }
     }
 
+    public function updatedPrintInvoice($v)
+    {
+        session(['printInvoice' => (bool) $v]);
+    }
+
     public function updatedTax()
     {
         $this->updateAmountAndTotal();
@@ -247,22 +260,27 @@ class Create extends Component
         $this->saleDetails = array_values($this->saleDetails);
     }
 
-    public function addFirstItem()
+    public function addFirstItem($index)
     {
+        $this->editingIndex = $index;
+
         if ($this->items && $this->items->count() > 0) {
             $item = $this->items->first();
             $this->isDirty = true;
 
             return $this->setItem($item);
-        } else {
-            return false;
+        } elseif (! $this->itemSearch && $this->saleDetails[$index]['item_code']) {
+            return true;
         }
+
+        return false;
     }
 
     public function addItem(Item $item, $index)
     {
-        $this->isDirty = true;
         $this->editingIndex = $index;
+
+        $this->isDirty = true;
 
         return $this->setItem($item);
     }
@@ -306,25 +324,25 @@ class Create extends Component
 
     public function render()
     {
-        return view('livewire.sale.create', [
-            'items' => $this->items,
-        ]);
-    }
+        $this->printInvoice = (bool) session('printInvoice', true);
 
-    public function getItemsProperty()
-    {
-        $filteringIds = [];
-        if (count($this->saleDetails) > 0) {
-            $new = array_column($this->saleDetails, 'item_id');
-            $filteringIds = array_filter($new, fn ($item) => ! empty($item));
+        if (strlen($this->itemSearch) > 1) {
+            $filteringIds = [];
+            if (count($this->saleDetails) > 0) {
+                $new = array_column($this->saleDetails, 'item_id');
+                $filteringIds = array_filter($new, fn ($item) => ! empty($item));
+            }
+            $this->items = Item::where(function ($query) {
+                $query->where('item_code', 'like', $this->itemSearch.'%')
+                ->orWhere('item_name', 'like', $this->itemSearch.'%');
+            })
+                ->whereNotIn('id', $filteringIds)
+                ->get();
+        } else {
+            $this->items = null;
         }
 
-        return Item::where(function ($query) {
-            $query->where('item_code', 'like', $this->itemSearch.'%')
-            ->orWhere('item_name', 'like', $this->itemSearch.'%');
-        })
-            ->whereNotIn('id', $filteringIds)
-            ->get();
+        return view('livewire.sale.create');
     }
 
     protected function setItem($item)

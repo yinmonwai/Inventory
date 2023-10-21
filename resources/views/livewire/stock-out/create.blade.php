@@ -22,7 +22,7 @@
                                             wire:key="{{ $item->id }}"
                                             x-on:click="$wire.addItem({{ $item->id }}, '{{ $item->item_name }}').then(close($refs.input))"
                                             x-on:keydown.enter.prevent.stop="$wire.addItem({{ $item->id }}, '{{ $item->item_name }}').then(close($refs.input))">
-                                            {{ $item->item_code }} &nbsp; | &nbsp; {{ $item->item_name }}
+                                            <span class="block truncate">{{ $item->item_name }}</span>
                                         </x-combobox-2-item>
                                     @endforeach
                                 @else
@@ -33,17 +33,6 @@
                                     </li>
                                 @endif
                             </x-combobox-form>
-
-                            {{-- <x-combobox-v-error class="col-span-2" wire:model="itemSearch" for="item_id" label="Item*">
-                                @foreach ($items as $item)
-                                    <li wire:key="{{ $item->id }}"
-                                        @click='$wire.setItem({{ $item->id }}, "{{ $item->item_name }}").then(show = false)'
-                                        class="relative cursor-default hover:text-white hover:bg-primary select-none py-2 pl-3 pr-9 text-gray-900"
-                                        role="item" tabindex="-1">
-                                        <span class="block truncate">{{ $item->item_name }}</span>
-                                    </li>
-                                @endforeach
-                            </x-combobox-v-error> --}}
 
                             <x-form-select-comp class="col-span-2" wire:model.defer="stockout_type_id" :options="$stockOutTypes"
                                 label="Stockout Types*"

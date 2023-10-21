@@ -5,16 +5,22 @@
 
     <div
         x-data="{
+            confirm: @entangle('showItemRemoveConfirmation'),
+            current: null,
             focusables() {
-                    return [...$el.querySelectorAll('.must-focus')]
-                },
-                firstFocusable() { return this.focusables()[0] },
-                lastFocusable() { return this.focusables().slice(-1)[0] },
-                nextFocusable() { return this.focusables()[this.nextFocusableIndex()] || this.firstFocusable() },
-                prevFocusable() { return this.focusables()[this.prevFocusableIndex()] || this.lastFocusable() },
-                nextFocusableIndex() { return (this.focusables().indexOf(document.activeElement) + 1) % (this.focusables().length + 1) },
-                prevFocusableIndex() { return Math.max(0, this.focusables().indexOf(document.activeElement)) - 1 },
-        }">
+                return [...$el.querySelectorAll('.must-focus')]
+            },
+            firstFocusable() { return this.focusables()[0] },
+            lastFocusable() { return this.focusables().slice(-1)[0] },
+            nextFocusable() { return this.focusables()[this.nextFocusableIndex()] || this.firstFocusable() },
+            prevFocusable() { return this.focusables()[this.prevFocusableIndex()] || this.lastFocusable() },
+            nextFocusableIndex() { return (this.focusables().indexOf(document.activeElement) + 1) % (this.focusables().length + 1) },
+            prevFocusableIndex() { return Math.max(0, this.focusables().indexOf(document.activeElement)) - 1 },
+            focusById(id) { return document.getElementById(id)?.focus() },
+        }"
+        @keydown.escape.window="confirm = false"
+        @keydown.prevent.enter.window="$wire.addNewRowToBottom().then(() => setTimeout(() => lastFocusable().focus(), 100))"
+        x-init="$nextTick(() => { focusById('code_0') })">
 
         <x-content-header-section>
             <div class="grid grid-cols-12 gap-x-8 gap-y-6 w-full">
@@ -69,6 +75,7 @@
                     <table class="min-w-full border-separate " style="border-spacing: 0">
                         <thead class="bg-gray-50">
                             <tr class="divide-x">
+                                <x-th-slim-with-align width="80px" align="right">Sr No.</x-th-slim-with-align>
                                 <x-th-slim-with-align align="left">Code</x-th-slim-with-align>
                                 <x-th>Item</x-th>
                                 <x-th-slim-with-align align="center" width="100px">Unit</x-th-slim-with-align>
@@ -77,13 +84,10 @@
                                 <x-th-slim-with-align align="center" width="150px">Amount</x-th-slim-with-align>
                                 <x-th-slim-with-align align="center" width="60px">
                                     <button type="button"
-                                        tabindex="-1"
-                                        x-on:click="$wire.addNewRowToBottom().then(() => setTimeout(() => lastFocusable().focus(), 100))"
-                                        class="rounded-md bg-gray-200 p-1 enabled:hover:bg-gray-300">
-                                        <svg class="h-5 w-5 text-gray-500" xmlns="http://www.w3.org/2000/svg"
-                                            viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                                            <path
-                                                d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
+                                        @click="await $wire.addNewRowToBottom().then(() => setTimeout(() => lastFocusable().focus(), 100))"
+                                        class="enabled:hover:bg-gray-300 bg-gray-200 p-1 rounded-md">
+                                        <svg class="h-5 text-gray-500 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                            <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
                                         </svg>
                                     </button>
                                 </x-th-slim-with-align>
@@ -93,55 +97,77 @@
                             class="bg-white">
                             @foreach ($purchaseDetails as $index => $detail)
                                 <tr class="divide-x">
+                                    <x-td-slim-nopadding align="right">{{ $loop->index + 1 }}</x-td-slim-nopadding>
+
                                     <x-td-input class="w-60">
-                                        <x-combobox-2 isDisabled="{{ $detail['purchase_detail_id'] ? true : false }}" wire:model="purchaseDetails.{{ $index }}.item_code" for="purchaseDetails.item_name">
-                                            @if ($items)
-                                                @if ($items?->count() > 0)
-                                                    @foreach ($items as $item)
-                                                        <x-combobox-2-item
-                                                            wire:key="{{ $item->id }}"
-                                                            x-on:click="$wire.addItem({{ $item->id }}, {{ $index }}).then(close($refs.input))"
-                                                            x-on:keydown.enter.prevent.stop="$wire.addItem({{ $item->id }}, {{ $index }}).then(close($refs.input))">
-                                                            {{ $item->item_code }} &nbsp; | &nbsp; {{ $item->item_name }}
-                                                        </x-combobox-2-item>
-                                                    @endforeach
-                                                @else
-                                                    <li class="relative cursor-default select-none py-2 pl-3 pr-9 text-gray-900 hover:bg-gray-100" role="No result">
-                                                        <span class="block truncate">
-                                                            No result for "{{ $itemSearch }}"
-                                                        </span>
-                                                    </li>
-                                                @endif
+                                        <x-combobox-2
+                                            wire:model="purchaseDetails.{{ $index }}.item_code"
+                                            isDisabled="{{ $detail['purchase_detail_id'] ? true : false }}"
+                                            @keydown.enter.prevent.stop="() => {
+                                                if ('{{ $items?->count() > 0 }}') {
+                                                    $wire.addFirstItem({{ $index }}).then(close($refs.input))
+                                                } else {
+                                                    focusById('qty_{{ $index }}')
+                                                }
+                                            }"
+                                            @keydown.prevent.up="focusById('code_{{ $index - 1 }}')"
+                                            @keydown.down="() => {
+                                                if ('{{ $items?->count() > 0 }}') {
+                                                    show = true;
+                                                    $focus.within($refs.results).first()
+                                                } else {
+                                                    focusById('code_{{ $index + 1 }}')
+                                                }
+                                            }"
+                                            @keydown.prevent.left=""
+                                            @keydown.prevent.right="focusById('qty_{{ $index }}')"
+                                            for="code_{{ $index }}">
+                                            @if ($items?->count() > 0)
+                                                @foreach ($items as $item)
+                                                    <x-combobox-2-item wire:key="{{ $item->id }}" x-on:click="$wire.addItem({{ $item->id }}, {{ $index }}).then(close($refs.input))" x-on:keydown.enter.prevent.stop="$wire.addItem({{ $item->id }}, {{ $index }}).then(close($refs.input))">
+                                                        {{ $item->item_code }} &nbsp; | &nbsp; {{ $item->item_name }}
+                                                    </x-combobox-2-item>
+                                                @endforeach
+                                            @else
+                                                <li class="relative cursor-default select-none py-2 pl-3 pr-9 text-gray-900 hover:bg-gray-100" role="No result">
+                                                    <span class="block truncate">
+                                                        No result for "{{ $itemSearch }}"
+                                                    </span>
+                                                </li>
                                             @endif
                                         </x-combobox-2>
                                     </x-td-input>
-                                    <x-td>
-                                        {{ $detail['item_name'] }}
-                                    </x-td>
-                                    <x-td-slim>
-                                        {{ $detail['unit'] }}
-                                    </x-td-slim>
+
+                                    <x-td-slim-nopadding>{{ $detail['item_name'] }}</x-td-slim-nopadding>
+
+                                    <x-td-slim-nopadding>{{ $detail['unit'] }}</x-td-slim-nopadding>
+
                                     <x-td-input>
-                                        <input x-ref="qtyInput" type="text" wire:model.lazy="purchaseDetails.{{ $index }}.qty"
-                                            onfocus="this.select()"
-                                            @keydown.enter="scope ? $focus.focus($refs.priceInput) : scope = true"
-                                            @click="scope = false; $focus.focus($event.target)"
+                                        <input autocomplete="off" id="qty_{{ $index }}" type="text" wire:model.lazy="purchaseDetails.{{ $index }}.qty"
+                                            @focus="$el.select(); current = $el"
+                                            @keydown.prevent.enter.stop="focusById('price_{{ $index }}')"
+                                            @keydown.prevent.up="focusById('qty_{{ $index - 1 }}')"
+                                            @keydown.prevent.down="focusById('qty_{{ $index + 1 }}')"
+                                            @keydown.prevent.left="focusById('code_{{ $index }}')"
+                                            @keydown.prevent.right="focusById('price_{{ $index }}')"
                                             class="text-right border-none focus:ring-transparent px-4 ring-0 w-full">
                                     </x-td-input>
                                     <x-td-input>
-                                        <input x-ref="priceInput" type="text"
-                                            wire:model.lazy="purchaseDetails.{{ $index }}.price"
-                                            onfocus="this.select()"
-                                            @keydown.enter="scope ? $wire.addNewRow('{{ $index }}').then(result => result ? '' : $focus.focus($refs.codeInput)) : scope = true"
-                                            @click="scope = false; $focus.focus($event.target)"
+                                        <input autocomplete="off" id="price_{{ $index }}" type="text" wire:model.lazy="purchaseDetails.{{ $index }}.price"
+                                            @focus="$el.select(); current = $el"
+                                            @keydown.prevent.enter.stop="await $wire.addNewRow('{{ $index }}').then(() => setTimeout(() => lastFocusable().focus(), 100))"
+                                            @keydown.prevent.up="focusById('price_{{ $index - 1 }}')"
+                                            @keydown.prevent.down="focusById('price_{{ $index + 1 }}')"
+                                            @keydown.prevent.left="focusById('qty_{{ $index }}')"
+                                            @keydown.prevent.right="focusById('disc_{{ $index }}')"
                                             class="text-right border-none focus:ring-transparent px-4 ring-0 w-full">
                                     </x-td-input>
-                                    <x-td-slim-with-align align="right">
+                                    <x-td-slim-nopadding align="right">
                                         {{ !empty($detail['qty']) ? $detail['qty'] * $detail['price'] : $detail['price'] }}
-                                    </x-td-slim-with-align>
+                                    </x-td-slim-nopadding>
 
                                     <x-td-slim-nopadding align="center">
-                                        <button type="button"
+                                        <button type="button" tabindex="-1"
                                             wire:click="removeFromPurchase('{{ $index }}')"
                                             class="enabled:hover:bg-gray-200 p-1 rounded-md">
                                             <svg class="h-5 text-gray-500 w-5" xmlns="http://www.w3.org/2000/svg"
@@ -241,12 +267,12 @@
 
                     <div class="py-3 bg-gray-200 px-6">
                         <div class="flex justify-end space-x-3 bg-gray-200">
-                            <button wire:click="doNotDeleteItem" type="button"
-                                class="inline-flex items-center rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none">
+                            <button id="no" @keydown.prevent.right="$focus.focus(self.yes)" @keydown.prevent.left="$focus.focus(self.yes)" wire:keydown.enter.stop="doNotDeleteItem" wire:click="doNotDeleteItem" type="button"
+                                class="inline-flex items-center rounded border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-4 focus:ring-offset-2 focus:ring-red-500">
                                 No
                             </button>
-                            <button type="button" wire:click="deleteItem"
-                                class="inline-flex items-center rounded border border-transparent bg-primary px-2.5 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none">
+                            <button id="yes" @keydown.prevent.right="$focus.focus(self.no)" @keydown.prevent.left="$focus.focus(self.no)" x-effect="confirm && $focus.focus($el)" type="button" wire:keydown.enter.stop="deleteItem" wire:click="deleteItem"
+                                class="inline-flex items-center rounded border border-transparent bg-primary px-2.5 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-blue-900 focus:outline-none focus:ring-4 focus:ring-offset-2 focus:ring-red-500">
                                 Yes
                             </button>
                         </div>

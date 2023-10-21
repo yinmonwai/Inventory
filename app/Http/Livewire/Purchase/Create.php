@@ -23,7 +23,7 @@ class Create extends Component
 
     public $itemSearch = '';
 
-    // public $items;
+    public $items;
 
     public $purchaseDetails = [];
 
@@ -230,22 +230,27 @@ class Create extends Component
         $this->purchaseDetails = array_values($this->purchaseDetails);
     }
 
-    public function addFirstItem()
+    public function addFirstItem($index)
     {
+        $this->editingIndex = $index;
+
         if ($this->items && $this->items->count() > 0) {
             $item = $this->items->first();
             $this->isDirty = true;
 
             return $this->setItem($item);
-        } else {
-            return false;
+        } elseif (! $this->itemSearch && $this->purchaseDetails[$index]['item_code']) {
+            return true;
         }
+
+        return false;
     }
 
     public function addItem(Item $item, $index)
     {
-        $this->isDirty = true;
         $this->editingIndex = $index;
+
+        $this->isDirty = true;
 
         return $this->setItem($item);
     }
@@ -293,29 +298,23 @@ class Create extends Component
 
     public function render()
     {
-        return view('livewire.purchase.create', [
-            'items' => $this->items,
-        ]);
-    }
-
-    public function getItemsProperty()
-    {
-        // if (strlen($this->itemSearch) > 1) {
-        $filteringIds = [];
-        if (count($this->purchaseDetails) > 0) {
-            $new = array_column($this->purchaseDetails, 'item_id');
-            $filteringIds = array_filter($new, fn ($item) => ! empty($item));
-        }
-
-        return Item::where(function ($query) {
-            $query->where('item_code', 'like', $this->itemSearch.'%')
-            ->orWhere('item_name', 'like', $this->itemSearch.'%');
-        })
+        if (strlen($this->itemSearch) > 1) {
+            $filteringIds = [];
+            if (count($this->purchaseDetails) > 0) {
+                $new = array_column($this->purchaseDetails, 'item_id');
+                $filteringIds = array_filter($new, fn ($item) => ! empty($item));
+            }
+            $this->items = Item::where(function ($query) {
+                $query->where('item_code', 'like', $this->itemSearch.'%')
+                ->orWhere('item_name', 'like', $this->itemSearch.'%');
+            })
                 ->whereNotIn('id', $filteringIds)
                 ->get();
-        // } else {
-        //     $this->items = null;
-        // }
+        } else {
+            $this->items = null;
+        }
+
+        return view('livewire.purchase.create');
     }
 
     protected function setItem($item)

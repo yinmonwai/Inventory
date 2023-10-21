@@ -113,7 +113,7 @@ class Index extends Component
                 : $this->itemMains->find($this->itemMainId)->itemSubs->pluck('id')
             ) : [];
 
-        return Item::orderBy('item_name')
+        return Item::orderBy('item_code')
             ->when(
                 $this->search && strlen($this->search) >= 2,
                 function ($query) {
