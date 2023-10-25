@@ -17,6 +17,7 @@
             nextFocusableIndex() { return (this.focusables().indexOf(document.activeElement) + 1) % (this.focusables().length + 1) },
             prevFocusableIndex() { return Math.max(0, this.focusables().indexOf(document.activeElement)) - 1 },
             focusById(id) { return document.getElementById(id)?.focus() },
+            getElmById(id) { return document.getElementById(id) }
         }"
         @keydown.escape.window="confirm = false"
         @keydown.prevent.enter.window="$wire.addNewRowToBottom().then(() => setTimeout(() => lastFocusable().focus(), 100))"
@@ -95,9 +96,9 @@
                                             isDisabled="{{ $detail['sale_detail_id'] ? true : false }}"
                                             @keydown.enter.prevent.stop="() => {
                                                 if ('{{ $items?->count() > 0 }}') {
-                                                    $wire.addFirstItem({{ $index }}).then(close($refs.input))
-                                                } else {
-                                                    focusById('qty_{{ $index }}')
+                                                    $wire.addFirstItem({{ $index }}).then(() => {
+                                                        setTimeout(() => close(getElmById('qty_{{ $index }}')), 100);
+                                                    })
                                                 }
                                             }"
                                             @keydown.prevent.up="focusById('code_{{ $index - 1 }}')"
@@ -115,7 +116,13 @@
                                             for="code_{{ $index }}">
                                             @if ($items?->count() > 0)
                                                 @foreach ($items as $item)
-                                                    <x-combobox-2-item wire:key="{{ $item->id }}" x-on:click="$wire.addItem({{ $item->id }}, {{ $index }}).then(close($refs.input))" x-on:keydown.enter.prevent.stop="$wire.addItem({{ $item->id }}, {{ $index }}).then(close($refs.input))">
+                                                    <x-combobox-2-item wire:key="{{ $item->id }}"
+                                                        x-on:click="$wire.addItem({{ $item->id }}, {{ $index }}).then(() => {
+                                                            setTimeout(() => close(getElmById('qty_{{ $index }}')), 100);
+                                                        })"
+                                                        x-on:keydown.enter.prevent.stop="$wire.addItem({{ $item->id }}, {{ $index }}).then(() => {
+                                                            setTimeout(() => close(getElmById('qty_{{ $index }}')), 100);
+                                                            })">
                                                         {{ $item->item_code }} &nbsp; | &nbsp; {{ $item->item_name }}
                                                     </x-combobox-2-item>
                                                 @endforeach
