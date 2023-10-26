@@ -103,7 +103,6 @@
                                     <x-td-input class="w-60">
                                         <x-combobox-2
                                             wire:model="purchaseDetails.{{ $index }}.item_code"
-                                            isDisabled="{{ $detail['purchase_detail_id'] ? true : false }}"
                                             @keydown.enter.prevent.stop="() => {
                                                 if ('{{ $items?->count() > 0 }}') {
                                                     $wire.addFirstItem({{ $index }}).then(() => {

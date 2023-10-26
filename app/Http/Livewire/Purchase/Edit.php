@@ -143,39 +143,42 @@ class Edit extends Component
         DB::transaction(function () use ($validatedPurchase) {
             Purchase::find($this->purchase_id)->update($validatedPurchase);
 
-            $updatablePurchaseDetails = array_filter($this->purchaseDetails, fn ($detail) => ! is_null($detail['purchase_detail_id']));
-            if (count($updatablePurchaseDetails) > 0) {
-                foreach ($updatablePurchaseDetails as $detail) {
-                    PurchaseDetail::find($detail['purchase_detail_id'])->update([
-                        'price' => $detail['price'],
-                        'qty' => $detail['qty'],
-                    ]);
+            foreach ($this->purchaseDetails as $detail) {
+                $purchaseDetail = PurchaseDetail::find($detail['purchase_detail_id']);
 
-                    $diff = 0;
-                    if ($detail['original_qty'] > $detail['qty']) {
-                        $diff = ($detail['original_qty'] - $detail['qty']) * -1;
-                    } elseif ($detail['original_qty'] < $detail['qty']) {
-                        $diff = $detail['qty'] - $detail['original_qty'];
+                $fields = [
+                    'purchase_id' => $this->purchase_id,
+                    'item_id' => $detail['item_id'],
+                    'price' => $detail['price'],
+                    'qty' => $detail['qty'],
+                ];
+
+                if ($purchaseDetail) {
+                    if ($purchaseDetail->item_id != $detail['item_id']) {
+                        $purchaseDetail->item->decrement('current_qty', $detail['original_qty']);
+
+                        $item = Item::find($detail['item_id']);
+
+                        $item->increment('current_qty', $detail['qty']);
+
+                        $item->update(['purchase_price' => $detail['price']]);
+                    } else {
+                        $purchaseDetail->item->decrement('current_qty', $detail['original_qty']);
+
+                        $purchaseDetail->item->increment('current_qty', $detail['qty']);
+
+                        $purchaseDetail->item->update(['purchase_price' => $detail['price']]);
                     }
-                    $item = Item::find($detail['item_id']);
-                    $item->increment('current_qty', $diff);
-                    $item->update(['purchase_price' => $detail['price']]);
-                }
-            }
 
-            $creatablePurchaseDetails = array_filter($this->purchaseDetails, fn ($detail) => is_null($detail['purchase_detail_id']));
-            if (count($creatablePurchaseDetails) > 0) {
-                foreach ($creatablePurchaseDetails as $detail) {
-                    PurchaseDetail::create([
-                        'purchase_id' => $this->purchase_id,
-                        'item_id' => $detail['item_id'],
-                        'price' => $detail['price'],
-                        'qty' => $detail['qty'],
-                    ]);
+                    $purchaseDetail->update($fields);
+                } else {
+                    PurchaseDetail::create($fields);
 
                     $item = Item::find($detail['item_id']);
-                    $item->update(['purchase_price' => $detail['price']]);
+
                     $item->increment('current_qty', $detail['qty']);
+
+                    $item->update(['purchase_price' => $detail['price']]);
                 }
             }
 
@@ -503,7 +506,7 @@ class Edit extends Component
 
     protected function setItem($item)
     {
-        $this->purchaseDetails[$this->editingIndex]['purchase_detail_id'] = null;
+        // $this->purchaseDetails[$this->editingIndex]['purchase_detail_id'] = null;
         $this->purchaseDetails[$this->editingIndex]['item_id'] = $item->id;
         $this->purchaseDetails[$this->editingIndex]['item_code'] = $item->item_code;
         $this->purchaseDetails[$this->editingIndex]['item_name'] = $item->item_name;

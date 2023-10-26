@@ -170,6 +170,7 @@ class Edit extends Component
 
             foreach ($this->saleDetails as $detail) {
                 $saleDetail = SaleDetail::find($detail['sale_detail_id']);
+
                 $fields = [
                     'sale_id' => $this->sale_id,
                     'item_id' => $detail['item_id'],
@@ -179,9 +180,19 @@ class Edit extends Component
                     'qty' => $detail['qty'],
                     'discount_amount' => $detail['discount_amount'],
                 ];
+
                 if ($saleDetail) {
-                    $saleDetail->item->increment('current_qty', $detail['original_qty']);
-                    $saleDetail->item->decrement('current_qty', $detail['qty']);
+                    if ($saleDetail->item_id != $detail['item_id']) {
+                        $saleDetail->item->increment('current_qty', $detail['original_qty']);
+
+                        $item = Item::find($detail['item_id']);
+
+                        $item->decrement('current_qty', $detail['qty']);
+                    } else {
+                        $saleDetail->item->increment('current_qty', $detail['original_qty']);
+
+                        $saleDetail->item->decrement('current_qty', $detail['qty']);
+                    }
 
                     $saleDetail->update($fields);
                 } else {
